@@ -10,7 +10,14 @@
   const FRASES = [
     [/\b(tipo c|type c|usb c|usbc|tipo-c)\b/g, 'usb-c'],
     [/\b(usb a|usba|tipo a)\b/g, 'usb-a'],
+    [/\b(micro sd|micro-sd|microsd|tarjeta de memoria|tarjeta sd|memoria sd)\b/g, 'microsd'],
     [/\b(micro usb|microusb|micro-usb)\b/g, 'micro'],
+    [/\b(camara web|web cam)\b/g, 'webcam'],
+    [/\b(tv box|tvbox|tv stick|fire tv)\b/g, 'tvbox'],
+    [/\b(smart watch|reloj inteligente)\b/g, 'smartwatch'],
+    [/\b(smart band|pulsera inteligente)\b/g, 'smartband'],
+    [/\b(disco solido|disco rigido|disco duro)\b/g, 'disco'],
+    [/\b(mouse pad|mousepad|pad mouse)\b/g, 'mousepad'],
     [/\b(powerbank|power-bank|bateria externa|bateria portatil|cargador portatil)\b/g, 'power bank'],
     [/\b(barra de sonido|soundbar)\b/g, 'barra'],
     [/\b(secador de pelo|seca pelo|secapelo|secapelos|hair dryer|hairdryer)\b/g, 'secador'],
@@ -39,9 +46,28 @@
     ['secador', 'secadores'],
     ['joystick', 'joistick', 'yostick', 'mando', 'gamepad'],
     ['ps4', 'playstation', 'play'],
-    ['tira', 'tiras', 'led', 'leds'],
+    ['tira', 'tiras'],
+    ['led', 'leds'],
     ['neon', 'neones'],
-    ['pendrive', 'pendrives', 'pen', 'memoria']
+    ['pendrive', 'pendrives', 'pen'],
+    ['microsd', 'memoria', 'memorias', 'sd'],
+    ['mouse', 'mouses', 'mause', 'raton'],
+    ['teclado', 'teclados', 'keyboard'],
+    ['router', 'routers', 'modem', 'repetidor', 'extensor'],
+    ['mousepad', 'pad'],
+    ['camara', 'camaras', 'seguridad', 'vigilancia'],
+    ['webcam', 'webcams'],
+    ['reloj', 'relojes', 'smartwatch', 'smartband', 'pulsera', 'band'],
+    ['microfono', 'microfonos', 'mic', 'corbatero'],
+    ['disco', 'discos', 'ssd', 'hdd'],
+    ['alexa', 'echo'],
+    ['tvbox', 'roku'],
+    ['tv', 'tele', 'televisor', 'television'],
+    ['consola', 'consolas', 'retro'],
+    ['gamer', 'gaming', 'juegos'],
+    ['silla', 'sillas'],
+    ['inflador', 'compresor', 'compressor'],
+    ['destornillador', 'atornillador']
   ];
   const SINONIMOS = new Map();
   GRUPOS.forEach((g) => g.forEach((w) => SINONIMOS.set(w, g)));
@@ -97,15 +123,17 @@
     const variantes = SINONIMOS.get(t) || [t];
     let mejor = 0;
     for (const [campo, palabras] of Object.entries(campos)) {
-      for (const w of palabras) {
+      palabras.forEach((w, posicion) => {
         for (const v of variantes) {
           let s = 0;
           if (w === v) s = PESOS[campo];
           else if (v.length >= 2 && w.startsWith(v)) s = PESOS[campo] * 0.8;
           else if (v.length >= 4 && w.includes(v)) s = PESOS[campo] * 0.5;
+          if (s && v !== t) s *= 0.85; // un sinónimo pesa un poco menos que la palabra exacta
+          if (s && campo === 'nombre' && posicion === 0) s += 3; // la primera palabra del nombre dice qué es el producto
           if (s > mejor) mejor = s;
         }
-      }
+      });
     }
     if (!mejor && t.length >= 4 && /^[a-zñ]+$/.test(t)) {
       // Tolerancia a errores de tipeo (solo palabras comunes, no códigos como usb-c o 20w)
