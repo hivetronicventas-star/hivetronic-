@@ -1024,3 +1024,6 @@ html.sin-scroll .wa-flotante { display: none; }
 .boton-ig:hover { filter: brightness(1.08); }
 .boton-ig .icono-ig { width: 20px; height: 20px; flex-shrink: 0; }
 @media (max-width: 900px) { .banda-acciones { width: 100%; flex-direction: column; } }
+/* Evita desbordes en pantallas angostas (ficha de producto) */
+.formas-entrega, .calculadora-envio { grid-template-columns: minmax(0, 1fr); }
+.formas-entrega > *, .calculadora-envio > * { min-width: 0; }
