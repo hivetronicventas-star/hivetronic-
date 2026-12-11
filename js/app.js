@@ -38,10 +38,12 @@
     else if (p0 === 'arrepentimiento') window.Views.arrepentimiento(vista);
     else if (p0 === 'black' && window.Max) window.Max.black(vista);
     else if (p0 === 'admin' && window.Admin) window.Admin.render(vista, p1, params.get('editar'));
+    else if (window.Novedades && window.Novedades.rutas && typeof window.Novedades.rutas[p0] === 'function') window.Novedades.rutas[p0](vista, { partes, params, ruta });
     else window.Views.noEncontrado(vista);
 
     window.Views.nav();
     if (window.Max) window.Max.despues(vista);
+    try { document.dispatchEvent(new CustomEvent('hivetronic:vista', { detail: { ruta, partes, params, vista } })); } catch (e) { console.warn(e); }
     // Volver arriba al cambiar de pantalla (no al cambiar filtros de la misma)
     const base = ruta;
     if (base !== rutaAnterior) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
