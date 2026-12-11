@@ -132,6 +132,32 @@
     const banners = cfg.banners || [];
 
     main.innerHTML = `
+      ${window.Max ? window.Max.heroHTML() : ''}
+
+      <ul class="beneficios">
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h16v13H3zM19 13h5l4 4v5h-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="23" r="2.6" fill="var(--blanco)" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="23" r="2.6" fill="var(--blanco)" stroke="currentColor" stroke-width="2"/></svg><div><strong>${window.Pricing.gratisDesde(cfg) ? 'Envío gratis' : 'Envíos'}</strong><span>${window.Pricing.gratisDesde(cfg) ? `desde ${plata(cfg.envio.gratisDesde)}` : 'a todo el país'}</span></div></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13l2-7h20l2 7M4 13h24v13H4zM12 26v-7h8v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><div><strong>Retiro sin cargo</strong><span>en nuestro depósito de Berazategui</span></div></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s9-8.6 9-16a9 9 0 0 0-18 0c0 7.4 9 16 9 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><strong>Puntos de encuentro</strong><span>${esc((cfg.entregas.puntosEncuentro || []).filter((x) => x.id !== 'otro').map((x) => x.nombre).join(', '))}</span></div></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27l2-6a11 11 0 1 1 4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 12c.4 3.4 3 6.4 6.6 7.3l1.6-1.4 2.3 1.2-.5 2.1c-5.2.4-11-4.7-10.6-10.2l2.1-.5 1.2 2.3z" fill="currentColor"/></svg><div><strong>Atención por WhatsApp</strong><span>${esc(cfg.tienda.whatsapp)}</span></div></li>
+      </ul>
+
+      <section class="categorias-destacadas" aria-labelledby="titulo-cats">
+        <h2 id="titulo-cats" class="visualmente-oculto">Categorías</h2>
+        ${S.categorias
+          .map((c) => {
+            const n = S.productosDe(c.id).length;
+            const ejemplo = S.productosDe(c.id).filter((p) => p.imagen && !/-caja/.test(p.imagen)).sort((a, b) => (b.vendidos || 0) - (a.vendidos || 0))[0];
+            return `<a class="cat-tile" href="#/c/${encodeURIComponent(c.id)}" style="--cat:${esc(c.color)}">
+              <span class="cat-nombre">${esc(c.nombre)}</span>
+              <span class="cat-cantidad">${n} ${n === 1 ? 'producto' : 'productos'}</span>
+              <span class="cat-arte">${ejemplo ? Art.producto(ejemplo) : Art.svg({ tipo: c.icono, color: '#F4F4F8', acento: c.color })}</span>
+            </a>`;
+          })
+          .join('')}
+      </section>
+
+      ${window.Max ? window.Max.teaserBlackHTML() : ''}
+
       <section class="vidriera" aria-roledescription="carrusel" aria-label="Promociones">
         <div class="vidriera-pista">
           ${banners
@@ -157,29 +183,8 @@
         </div>` : ''}
       </section>
 
-      <ul class="beneficios">
-        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h16v13H3zM19 13h5l4 4v5h-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="23" r="2.6" fill="var(--blanco)" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="23" r="2.6" fill="var(--blanco)" stroke="currentColor" stroke-width="2"/></svg><div><strong>${window.Pricing.gratisDesde(cfg) ? 'Envío gratis' : 'Envíos'}</strong><span>${window.Pricing.gratisDesde(cfg) ? `desde ${plata(cfg.envio.gratisDesde)}` : 'a todo el país'}</span></div></li>
-        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13l2-7h20l2 7M4 13h24v13H4zM12 26v-7h8v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><div><strong>Retiro sin cargo</strong><span>en nuestro depósito de Berazategui</span></div></li>
-        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s9-8.6 9-16a9 9 0 0 0-18 0c0 7.4 9 16 9 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><strong>Puntos de encuentro</strong><span>${esc((cfg.entregas.puntosEncuentro || []).filter((x) => x.id !== 'otro').map((x) => x.nombre).join(', '))}</span></div></li>
-        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27l2-6a11 11 0 1 1 4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 12c.4 3.4 3 6.4 6.6 7.3l1.6-1.4 2.3 1.2-.5 2.1c-5.2.4-11-4.7-10.6-10.2l2.1-.5 1.2 2.3z" fill="currentColor"/></svg><div><strong>Atención por WhatsApp</strong><span>${esc(cfg.tienda.whatsapp)}</span></div></li>
-      </ul>
-
-      <section class="categorias-destacadas" aria-labelledby="titulo-cats">
-        <h2 id="titulo-cats" class="visualmente-oculto">Categorías</h2>
-        ${S.categorias
-          .map((c) => {
-            const n = S.productosDe(c.id).length;
-            const ejemplo = S.productosDe(c.id).filter((p) => p.imagen && !/-caja/.test(p.imagen)).sort((a, b) => (b.vendidos || 0) - (a.vendidos || 0))[0];
-            return `<a class="cat-tile" href="#/c/${encodeURIComponent(c.id)}" style="--cat:${esc(c.color)}">
-              <span class="cat-nombre">${esc(c.nombre)}</span>
-              <span class="cat-cantidad">${n} ${n === 1 ? 'producto' : 'productos'}</span>
-              <span class="cat-arte">${ejemplo ? Art.producto(ejemplo) : Art.svg({ tipo: c.icono, color: '#F4F4F8', acento: c.color })}</span>
-            </a>`;
-          })
-          .join('')}
-      </section>
-
       ${fila('Ofertas', ofertas, '#/ofertas', 'Ver todas las ofertas')}
+      ${window.Max ? window.Max.bandaAsistenteHTML() : ''}
       ${top.length >= 3 ? fila('Los más vendidos', top, '#/todo?orden=vendidos', 'Ver ranking completo') : ''}
       ${filasCategorias.map(({ c, lista }) => fila(c.nombre, lista.slice(0, 10), `#/c/${encodeURIComponent(c.id)}`, `Ver ${c.nombre.toLowerCase()}`)).join('')}
       <section class="banda-contacto">
@@ -195,6 +200,7 @@
       ${vistos.length ? fila('Vistos recientemente', vistos) : ''}
     `;
     iniciarCarrusel(main);
+    if (window.Max) window.Max.iniciarHero(main);
   }
 
   function iniciarCarrusel(main) {
@@ -935,6 +941,7 @@
     const ruta = location.hash;
     const hayOfertas = S.productos.some((p) => S.enOferta(p));
     el.innerHTML = `
+      ${window.Max ? `<li><a href="#/black" class="nav-black ${ruta.startsWith('#/black') ? 'activo' : ''}">Black</a></li>` : ''}
       ${hayOfertas ? `<li><a href="#/ofertas" class="nav-oferta ${ruta.startsWith('#/ofertas') ? 'activo' : ''}">Ofertas</a></li>` : ''}
       ${S.categorias.map((c) => `<li><a href="#/c/${encodeURIComponent(c.id)}" class="${ruta.startsWith('#/c/' + c.id) ? 'activo' : ''}" style="--cat:${esc(c.color)}">${esc(c.nombre)}</a></li>`).join('')}
       <li><a href="#/todo" class="${ruta.startsWith('#/todo') ? 'activo' : ''}">Todo</a></li>`;

@@ -15,6 +15,7 @@
   function render() {
     const { ruta, partes, params } = rutaActual();
     // Cada pantalla recibe un contenedor nuevo (así no se acumulan eventos)
+    if (window.Max) window.Max.antes();
     const viejo = $('#vista');
     const vista = document.createElement('div');
     vista.id = 'vista';
@@ -35,10 +36,12 @@
     else if (p0 === 'pedido') window.Views.pedidoConfirmado(vista, p1);
     else if (p0 === 'ayuda') window.Views.ayuda(vista);
     else if (p0 === 'arrepentimiento') window.Views.arrepentimiento(vista);
+    else if (p0 === 'black' && window.Max) window.Max.black(vista);
     else if (p0 === 'admin' && window.Admin) window.Admin.render(vista, p1, params.get('editar'));
     else window.Views.noEncontrado(vista);
 
     window.Views.nav();
+    if (window.Max) window.Max.despues(vista);
     // Volver arriba al cambiar de pantalla (no al cambiar filtros de la misma)
     const base = ruta;
     if (base !== rutaAnterior) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
@@ -183,7 +186,7 @@
   function refrescarProducto(id) {
     const p = S.producto(id);
     if (!p) return;
-    const restante = p.stock - window.Cart.cantidadDe(id);
+    const restante = S.maximo(p) - window.Cart.cantidadDe(id);
     document.querySelectorAll(`.tarjeta[data-id="${CSS.escape(id)}"]`).forEach((t) => {
       const input = t.querySelector('.selector input');
       const b = t.querySelector('[data-accion="agregar"]');
