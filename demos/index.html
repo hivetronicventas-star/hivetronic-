@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Páginas web para tu negocio · 5 ejemplos por nivel</title>
+<meta name="description" content="Cinco páginas de ejemplo, de la más simple a la más completa. Probalas desde el celular y elegí el nivel para tu negocio.">
+<meta property="og:title" content="Te armo tu página web · Mirá los 5 niveles">
+<meta property="og:description" content="Cinco páginas de ejemplo que podés tocar y probar: de un catálogo simple a una tienda completa.">
+<meta property="og:image" content="https://hivetronicventas-star.github.io/hivetronic-/demos/compartir.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#15172B">
+<style>
+@font-face { font-family: 'Archivo'; src: url('archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  --fondo: #F3F4F8; --sup: #FFFFFF; --tinta: #15172B; --gris: #5E6178; --linea: #E1E3EC; --wa: #148F43;
+  --n1: #1C1C1F; --n2: #F6C445; --n3: #5A2747; --n4: #3B12D9; --n5: #2148F5;
+  --nivel: var(--n1); --sobre: #fff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font-family: 'Archivo', system-ui, sans-serif; background: var(--fondo); color: var(--tinta); font-size: 16px; line-height: 1.5; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--n5); outline-offset: 3px; border-radius: 6px; }
+.envoltura { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+.marca { font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; font-size: 17px; text-decoration: none; }
+.marca small { display: block; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--gris); font-size: 13px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 12px; font: inherit; font-weight: 700; font-size: 15.5px; text-decoration: none; border: 0; cursor: pointer; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { background: #0F7A38; }
+.btn-chico { min-height: 40px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
+.btn-borde { background: var(--sup); color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.btn-borde:hover { background: var(--tinta); color: #fff; }
+
+/* portada */
+.portada { padding: 28px 0 8px; display: grid; gap: 18px; }
+h1 { font-size: clamp(34px, 7.4vw, 66px); line-height: .98; font-weight: 800; font-stretch: 108%; letter-spacing: -.035em; max-width: 13ch; }
+.bajada { font-size: clamp(16.5px, 2vw, 19px); color: var(--gris); max-width: 46ch; }
+
+/* escalera de niveles */
+.escalera { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; align-items: end; margin: 30px 0 0; height: 190px; }
+.escalon { --h: 40%; height: var(--h); border: 0; border-radius: 12px 12px 4px 4px; background: var(--c); color: var(--t, #fff); cursor: pointer; font: inherit; text-align: left; padding: 10px 10px 12px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; transform-origin: bottom; transition: filter .2s, transform .2s; }
+.escalon b { font-weight: 800; font-stretch: 125%; font-size: clamp(13px, 2.6vw, 21px); letter-spacing: -.02em; line-height: 1; }
+.escalon span { font-size: 12px; opacity: .8; margin-top: 4px; line-height: 1.2; }
+.escalon[aria-selected="false"] { opacity: .72; }
+.escalon[aria-selected="true"]::after { content: ''; position: absolute; left: 50%; bottom: -14px; translate: -50% 0; border: 8px solid transparent; border-top-color: var(--c); }
+.escalon:hover { opacity: 1; filter: none; }
+.escalon:nth-child(1) { --c: var(--n1); --h: 36%; }
+.escalon:nth-child(2) { --c: var(--n2); --t: #1B1A17; --h: 52%; }
+.escalon:nth-child(3) { --c: var(--n3); --h: 68%; }
+.escalon:nth-child(4) { --c: var(--n4); --h: 84%; }
+.escalon:nth-child(5) { --c: var(--n5); --h: 100%; background: linear-gradient(160deg, #3C62FF, var(--n5) 55%, #1532C9); }
+@media (prefers-reduced-motion: no-preference) {
+  .escalon { animation: subir .7s cubic-bezier(.2,.9,.25,1.15) both; }
+  .escalon:nth-child(2) { animation-delay: .08s; } .escalon:nth-child(3) { animation-delay: .16s; } .escalon:nth-child(4) { animation-delay: .24s; } .escalon:nth-child(5) { animation-delay: .32s; }
+  @keyframes subir { from { transform: scaleY(.15); } }
+  .pantalla img { transition: opacity .25s; }
+}
+
+/* ficha del nivel */
+.ficha { margin-top: 20px; background: var(--sup); border-radius: 22px; padding: 22px; display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); border-top: 6px solid var(--nivel); box-shadow: 0 1px 0 var(--linea); }
+.celu { width: min(250px, 62vw); margin: 0 auto; background: #0D0E16; border-radius: 34px; padding: 9px; box-shadow: 0 24px 50px -20px rgba(21,23,43,.45); }
+.pantalla { border-radius: 26px; overflow: hidden; aspect-ratio: 390 / 844; background: #ddd; }
+.pantalla img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.pantalla img.cambiando { opacity: 0; }
+.info h2 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 800; font-stretch: 125%; letter-spacing: -.03em; line-height: 1; }
+.info .ejemplo { margin-top: 8px; color: var(--gris); }
+.info .ejemplo b { color: var(--tinta); }
+.ideal { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--fondo); font-size: 15px; }
+.suma { margin-top: 16px; }
+.suma h3 { font-size: 15px; font-weight: 700; color: var(--gris); margin-bottom: 8px; }
+.suma ul { list-style: none; display: grid; gap: 8px; }
+.suma li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
+.suma li::before { content: ''; width: 18px; height: 18px; margin-top: 3px; border-radius: 6px; background: var(--nivel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat; }
+.ficha[data-n="2"] .suma li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1A17' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.acciones .btn { flex: 1 1 200px; }
+.nota { margin-top: 12px; font-size: 13.5px; color: var(--gris); }
+.pasar { display: flex; justify-content: space-between; margin-top: 4px; }
+.pasar button { background: none; border: 0; font: inherit; font-weight: 700; color: var(--gris); padding: 8px 4px; cursor: pointer; }
+.pasar button:disabled { visibility: hidden; }
+
+/* tabla */
+section.bloque { padding: 56px 0 0; }
+.bloque > h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; font-stretch: 110%; letter-spacing: -.03em; line-height: 1.05; }
+.bloque > p { color: var(--gris); margin-top: 8px; max-width: 56ch; }
+.tabla { margin-top: 20px; background: var(--sup); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 0 var(--linea); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 6px; text-align: center; }
+thead th { position: sticky; top: 0; background: var(--sup); font-weight: 800; font-stretch: 115%; font-size: 12.5px; padding-top: 14px; vertical-align: bottom; }
+thead th i { display: block; width: 100%; max-width: 44px; margin: 0 auto 6px; border-radius: 6px 6px 2px 2px; background: var(--c); }
+tbody th { text-align: left; font-weight: 500; padding-left: 16px; width: 46%; }
+tbody tr + tr th, tbody tr + tr td { border-top: 1px solid var(--linea); }
+tr.grupo th { padding-top: 16px; font-weight: 800; font-stretch: 112%; font-size: 13px; color: var(--gris); border-top: 0 !important; }
+tr.grupo + tr th, tr.grupo + tr td { border-top: 0 !important; }
+td .si { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+td.no::before { content: '–'; color: #B8BACB; }
+.c1 { --c: var(--n1); } .c2 { --c: #E2AE24; } .c3 { --c: var(--n3); } .c4 { --c: var(--n4); } .c5 { --c: var(--n5); }
+
+/* pasos */
+.pasos { list-style: none; margin-top: 20px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: p; }
+.pasos li { background: var(--sup); border-radius: 16px; padding: 18px; counter-increment: p; box-shadow: 0 1px 0 var(--linea); }
+.pasos li::before { content: counter(p); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--tinta); color: #fff; font-weight: 800; margin-bottom: 10px; }
+.pasos b { display: block; font-size: 17px; }
+.pasos span { color: var(--gris); font-size: 15px; }
+
+/* preguntas */
+.preguntas { margin-top: 18px; display: grid; gap: 8px; }
+details { background: var(--sup); border-radius: 14px; padding: 0 18px; box-shadow: 0 1px 0 var(--linea); }
+summary { cursor: pointer; font-weight: 700; padding: 16px 28px 16px 0; list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; position: absolute; right: 0; top: 12px; font-size: 24px; font-weight: 400; color: var(--gris); }
+details[open] summary::after { content: '–'; }
+details p { padding: 0 0 16px; color: var(--gris); }
+
+/* cierre */
+.cierre { margin: 56px 0 0; background: var(--tinta); color: #fff; border-radius: 26px; padding: 34px 24px; display: grid; gap: 14px; }
+.cierre h2 { font-size: clamp(30px, 5vw, 48px); font-weight: 800; font-stretch: 110%; letter-spacing: -.03em; line-height: 1; }
+.cierre p { color: #C9CBE0; max-width: 44ch; }
+.cierre .btn { justify-self: start; min-height: 54px; font-size: 17px; padding: 0 24px; }
+.cierre small { color: #A3A6C2; }
+footer { padding: 28px 0 40px; color: var(--gris); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+footer a { font-weight: 700; color: var(--tinta); }
+
+@media (min-width: 760px) {
+  .escalera { height: 260px; gap: 10px; }
+  .escalon { padding: 14px; }
+  .escalon span { font-size: 13.5px; }
+  .ficha { grid-template-columns: 290px minmax(0, 1fr); padding: 32px; gap: 40px; align-items: start; }
+  .celu { width: 100%; }
+  .pasar { display: none; }
+  .cierre { padding: 48px; grid-template-columns: 1fr auto; align-items: end; }
+  .cierre .btn { justify-self: end; }
+  tbody th { width: 40%; padding-left: 22px; }
+}
+@media (max-width: 400px) {
+  .escalon { padding: 8px 6px 10px; }
+  .escalon span { display: none; }
+  thead th { font-size: 11px; }
+  tbody th { font-size: 13.5px; padding-left: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header class="barra">
+    <a class="marca" href="#">Te armo tu página web<small>Berazategui · zona sur</small></a>
+    <a class="btn btn-wa btn-chico" href="https://wa.me/5491164444757?text=Hola!%20Vi%20los%20ejemplos%20y%20quiero%20una%20P%C3%81GINA%20WEB" target="_blank" rel="noopener" aria-label="Escribime por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+  </header>
+
+  <main>
+    <section class="portada">
+      <h1>Cinco páginas de ejemplo. Elegí la tuya.</h1>
+      <p class="bajada">Van de la más simple a la más completa, y todas funcionan: podés buscar, filtrar y armar un pedido de prueba desde tu celular.</p>
+    </section>
+
+    <div class="escalera" role="tablist" aria-label="Niveles de página">
+      <button class="escalon" role="tab" id="t1" aria-controls="ficha" aria-selected="true" tabindex="0" data-n="1"><b>Básico</b><span>Catálogo</span></button>
+      <button class="escalon" role="tab" id="t2" aria-controls="ficha" aria-selected="false" tabindex="-1" data-n="2"><b>Pro</b><span>Pedidos</span></button>
+      <button class="escalon" role="tab" id="t3" aria-controls="ficha" aria-selected="false" tabindex="-1" data-n="3"><b>Súper</b><span>Tienda que recomienda</span></button>
+      <button class="escalon" role="tab" id="t4" aria-controls="ficha" aria-selected="false" tabindex="-1" data-n="4"><b>Top</b><span>Tienda grande</span></button>
+      <button class="escalon" role="tab" id="t5" aria-controls="ficha" aria-selected="false" tabindex="-1" data-n="5"><b>Max</b><span>Como las cadenas</span></button>
+    </div>
+
+    <article class="ficha" id="ficha" role="tabpanel" aria-labelledby="t1" data-n="1">
+      <div class="celu"><div class="pantalla"><img id="captura" src="capturas/basico.webp" alt="" width="540" height="1169"></div></div>
+      <div class="info">
+        <h2 id="f-nombre">Básico</h2>
+        <p class="ejemplo" id="f-ejemplo"></p>
+        <p class="ideal" id="f-ideal"></p>
+        <div class="suma"><h3 id="f-suma-t"></h3><ul id="f-suma"></ul></div>
+        <div class="acciones"><a class="btn btn-borde" id="f-ver" href="ropa/">Abrir el ejemplo</a><a class="btn btn-wa" id="f-wa" href="#" target="_blank" rel="noopener">Quiero este nivel</a></div>
+        <p class="nota" id="f-nota"></p>
+        <div class="pasar"><button type="button" id="ant">‹ Anterior</button><button type="button" id="sig">Siguiente ›</button></div>
+      </div>
+    </article>
+
+    <section class="bloque" aria-labelledby="t-tabla">
+      <h2 id="t-tabla">Qué trae cada nivel</h2>
+      <p>Cada nivel incluye todo lo del anterior y le suma lo suyo.</p>
+      <div class="tabla"><table id="tabla"></table></div>
+    </section>
+
+    <section class="bloque" aria-labelledby="t-pasos">
+      <h2 id="t-pasos">Cómo trabajo</h2>
+      <ol class="pasos">
+        <li><b>Me contás tu negocio</b><span>Qué vendés, a quién y cómo te llegan los pedidos hoy.</span></li>
+        <li><b>Te muestro una propuesta</b><span>Con tus colores, tu logo y el nivel que te sirve.</span></li>
+        <li><b>Cargamos tus productos</b><span>Me pasás fotos y precios, y los subo ordenados por categoría.</span></li>
+        <li><b>Te la entrego publicada</b><span>Con tu link, lista para poner en Instagram, WhatsApp y Google.</span></li>
+      </ol>
+    </section>
+
+    <section class="bloque" aria-labelledby="t-preg">
+      <h2 id="t-preg">Preguntas que me hacen</h2>
+      <div class="preguntas">
+        <details><summary>¿Cuánto sale?</summary><p>Depende del nivel y de cuántos productos tengas. Escribime y te paso el precio y las formas de pago, sin compromiso.</p></details>
+        <details><summary>¿Necesito computadora para usarla?</summary><p>No. Los pedidos y las consultas te llegan al WhatsApp, así que la manejás desde el celular.</p></details>
+        <details><summary>¿Puedo cobrar con tarjeta dentro de la página?</summary><p>En los ejemplos el pedido llega por WhatsApp y cobrás como ya lo hacés: transferencia, Mercado Pago o efectivo. El pago dentro de la página que ves en el nivel Max es simulado; para cobrar online de verdad hay que conectar una cuenta de pagos, y eso lo vemos según tu caso.</p></details>
+        <details><summary>¿Puedo tener un dominio propio, tipo tunegocio.com.ar?</summary><p>Sí, se puede sumar. El dominio se paga aparte, por año, y te explico cómo sacarlo.</p></details>
+        <details><summary>¿Los negocios de los ejemplos existen?</summary><p>Lúa, Brasa Sur, Rubor Studio y Orbe son inventados para mostrar cada nivel. Hivetronic es mi tienda real, con productos y precios de verdad.</p></details>
+      </div>
+    </section>
+
+    <section class="cierre">
+      <div><h2>¿Arrancamos con la tuya?</h2><p>Mandame “PÁGINA WEB” por WhatsApp, contame qué vendés y te digo qué nivel te conviene.</p></div>
+      <div style="display:grid; gap:8px"><a class="btn btn-wa" href="https://wa.me/5491164444757?text=Hola!%20Vi%20los%20ejemplos%20y%20quiero%20una%20P%C3%81GINA%20WEB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Escribime por WhatsApp</a><small>11 6444-4757</small></div>
+    </section>
+  </main>
+
+  <footer><span>Páginas web por encargo · Berazategui</span><a href="https://www.instagram.com/hivetronic" target="_blank" rel="noopener">Instagram @hivetronic</a><a href="https://hivetronicventas-star.github.io/hivetronic-/">Mi tienda: Hivetronic</a></footer>
+</div>
+
+<script>
+(() => {
+const WA = '5491164444757';
+const NIVELES = [
+  { nombre: 'Básico', carpeta: 'ropa/', captura: 'basico', negocio: 'Lúa Indumentaria', rubro: 'tienda de ropa',
+    ideal: 'Ideal para arrancar: mostrar lo que vendés, con fotos y precios, y que te consulten por WhatsApp.',
+    sumaT: 'Qué trae',
+    suma: ['Catálogo con fotos y precios', 'Categorías para filtrar', 'Botón de consulta por WhatsApp en cada producto', 'Cómo comprar, envíos y contacto', 'Liviana y rápida en cualquier celular'] },
+  { nombre: 'Pro', carpeta: 'comida/', captura: 'pro', negocio: 'Brasa Sur', rubro: 'hamburguesería',
+    ideal: 'Ideal para negocios que toman pedidos: comida, viandas, panaderías o cualquier cosa que se pida por WhatsApp.',
+    sumaT: 'Suma al Básico',
+    suma: ['Carrito con cantidades', 'Opciones por producto (tamaños, extras)', 'Delivery o retiro, con descuento por retirar', 'Abierto o cerrado según tu horario', 'Promo del día que cambia sola', 'El pedido completo llega armado a tu WhatsApp'] },
+  { nombre: 'Súper', carpeta: 'belleza/', captura: 'super', negocio: 'Rubor Studio', rubro: 'maquillaje',
+    ideal: 'Ideal para tiendas con muchos productos parecidos, donde el cliente necesita ayuda para elegir, y para quienes dan turnos.',
+    sumaT: 'Suma al Pro',
+    suma: ['Buscador y filtros (precio, tipo, características)', 'Favoritos', 'Test que recomienda productos', 'Armá tu combo con descuento', 'Cupones y regalo por monto de compra', 'Opiniones en cada producto', 'Reserva de turnos'] },
+  { nombre: 'Top', carpeta: 'https://hivetronicventas-star.github.io/hivetronic-/', captura: 'top', negocio: 'Hivetronic', rubro: 'mi tienda de electrónica', real: true,
+    ideal: 'Ideal para catálogos grandes: cientos de productos ordenados, que se encuentran rápido aunque el cliente escriba mal.',
+    sumaT: 'Suma al Súper',
+    suma: ['Catálogo grande con categorías y subcategorías', 'Buscador que entiende sinónimos y errores de tipeo', 'Carrusel de ofertas y banners', 'Calculadora de envío por código postal', 'Imagen para cuando compartís el link en redes'] },
+  { nombre: 'Max', carpeta: 'max/', captura: 'max', negocio: 'Orbe', rubro: 'tienda tipo gran cadena',
+    ideal: 'Ideal para tiendas que quieren la experiencia de una gran cadena: cuotas, cuenta de cliente y seguimiento de pedidos.',
+    sumaT: 'Suma al Top',
+    suma: ['Cuotas y medios de pago en cada producto', 'Ofertas relámpago con reloj', 'Comparador de hasta 3 productos', 'Cuenta de cliente con compras y puntos', 'Compra en 4 pasos con validación de datos', 'Seguimiento del pedido', 'Recomendados según lo que miró y modo oscuro'] },
+];
+const $ = s => document.querySelector(s);
+const tabs = [...document.querySelectorAll('.escalon')];
+let actual = 0;
+function mostrar(i, foco) {
+  actual = (i + NIVELES.length) % NIVELES.length;
+  const n = NIVELES[actual];
+  tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === actual); t.tabIndex = k === actual ? 0 : -1; });
+  if (foco) tabs[actual].focus();
+  const ficha = $('#ficha');
+  ficha.dataset.n = actual + 1; ficha.setAttribute('aria-labelledby', 't' + (actual + 1));
+  ficha.style.setProperty('--nivel', `var(--n${actual + 1})`);
+  const img = $('#captura');
+  img.classList.add('cambiando');
+  setTimeout(() => { img.src = `capturas/${n.captura}.webp`; img.alt = `Pantalla de inicio del ejemplo ${n.nombre}: ${n.negocio}`; img.onload = () => img.classList.remove('cambiando'); }, 120);
+  $('#f-nombre').textContent = n.nombre;
+  $('#f-ejemplo').innerHTML = `Ejemplo: <b>${n.negocio}</b>, ${n.rubro}${n.real ? ' (es real, con productos de verdad)' : ''}.`;
+  $('#f-ideal').textContent = n.ideal;
+  $('#f-suma-t').textContent = n.sumaT;
+  $('#f-suma').innerHTML = n.suma.map(s => `<li>${s}</li>`).join('');
+  $('#f-ver').href = n.carpeta;
+  $('#f-ver').textContent = n.real ? 'Abrir mi tienda' : 'Abrir el ejemplo';
+  $('#f-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola! Vi los ejemplos y quiero una PÁGINA WEB nivel ${n.nombre}`)}`;
+  $('#f-nota').textContent = n.nombre === 'Max' ? 'En este ejemplo el pago es simulado: no se cobra nada.' : n.real ? '' : 'El negocio del ejemplo es inventado.';
+  $('#ant').disabled = actual === 0; $('#sig').disabled = actual === NIVELES.length - 1;
+  try { history.replaceState(null, '', '#' + n.nombre.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()); } catch (e) {}
+}
+tabs.forEach((t, k) => {
+  t.addEventListener('click', () => mostrar(k));
+  t.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); mostrar(actual + 1, true); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); mostrar(actual - 1, true); }
+    if (e.key === 'Home') { e.preventDefault(); mostrar(0, true); }
+    if (e.key === 'End') { e.preventDefault(); mostrar(NIVELES.length - 1, true); }
+  });
+});
+$('#ant').onclick = () => mostrar(actual - 1);
+$('#sig').onclick = () => mostrar(actual + 1);
+let x0 = null, y0 = null;
+const celu = $('.celu');
+celu.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+celu.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) mostrar(actual + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
+
+// tabla: filas agrupadas por el nivel en que aparece cada cosa
+const corto = ['Bás.', 'Pro', 'Súp.', 'Top', 'Max'];
+const filas = [['En todos los niveles', 0, ['Se ve perfecta en el celular', 'Tu logo, tus colores y tus fotos', ...NIVELES[0].suma.slice(0, 3)]]].concat(NIVELES.slice(1).map((n, k) => [`Desde ${n.nombre}`, k + 1, n.suma.slice(0, 4)]));
+$('#tabla').innerHTML = `<thead><tr><th><span class="sr" style="position:absolute; left:-9999px">Función</span></th>${corto.map((c, k) => `<th class="c${k + 1}" scope="col"><i style="height:${10 + k * 7}px"></i>${c}</th>`).join('')}</tr></thead><tbody>`
+  + filas.map(([g, desde, items]) => `<tr class="grupo"><th colspan="6" scope="colgroup">${g}</th></tr>` + items.map(it => `<tr><th scope="row">${it}</th>${corto.map((_, k) => k >= desde ? `<td class="c${k + 1}"><span class="si" role="img" aria-label="Incluido"></span></td>` : '<td class="no"><span style="position:absolute; left:-9999px">No incluido</span></td>').join('')}</tr>`).join('')).join('') + '</tbody>';
+
+const inicio = { basico: 0, pro: 1, super: 2, top: 3, max: 4 }[location.hash.slice(1)];
+mostrar(inicio ?? 0);
+})();
+</script>
+</body>
+</html>

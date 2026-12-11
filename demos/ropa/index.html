@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lúa Indumentaria | Ropa cómoda para todos los días</title>
+<meta name="description" content="Página de ejemplo, nivel Básico: catálogo simple de una tienda de ropa con consultas por WhatsApp.">
+<style>
+  :root { --tinta: #1D1D1F; --gris: #6E6E73; --linea: #E5E5EA; --fondo: #FAFAF7; --acento: #B5754D; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--tinta); background: #fff; line-height: 1.5; }
+  a { color: inherit; }
+  .demo { background: var(--tinta); color: #fff; font-size: 13px; text-align: center; padding: 8px 12px; }
+  .demo a { color: #F1D3BF; font-weight: 600; }
+  header { position: sticky; top: 0; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--linea); z-index: 5; }
+  .barra { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { font-weight: 700; font-size: 22px; letter-spacing: -.02em; text-decoration: none; }
+  .logo span { color: var(--acento); }
+  nav { display: flex; gap: 20px; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--gris); }
+  nav a:hover { color: var(--tinta); }
+  .portada { background: var(--fondo); border-bottom: 1px solid var(--linea); }
+  .portada div { max-width: 1100px; margin: 0 auto; padding: 56px 20px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -.02em; max-width: 16ch; }
+  .portada p { color: var(--gris); margin-top: 12px; font-size: 17px; max-width: 46ch; }
+  .boton { display: inline-block; margin-top: 22px; background: var(--tinta); color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; border: 0; cursor: pointer; }
+  .boton:hover { background: #000; }
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+  h2 { font-size: 26px; letter-spacing: -.01em; }
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 24px; }
+  .filtros button { border: 1px solid var(--linea); background: #fff; padding: 8px 14px; border-radius: 999px; font-size: 14px; cursor: pointer; color: var(--tinta); }
+  .filtros button[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+  .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .prod { border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .prod .foto { background: var(--fondo); aspect-ratio: 1; display: grid; place-items: center; }
+  .prod .foto svg { width: 70%; height: 70%; }
+  .prod .info { padding: 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .prod h3 { font-size: 16px; font-weight: 600; }
+  .prod .talles { color: var(--gris); font-size: 13px; }
+  .prod .precio { font-size: 18px; font-weight: 700; margin-top: 4px; }
+  .prod .boton { margin-top: auto; text-align: center; padding: 10px; font-size: 14px; }
+  .prod .boton.wa { background: #1F8B4C; }
+  .prod .boton.wa:hover { background: #18723E; }
+  .pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+  .pasos div { background: var(--fondo); border-radius: 12px; padding: 20px; }
+  .pasos b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .pasos span { color: var(--gris); font-size: 14px; }
+  section + section { margin-top: 56px; }
+  .contacto { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; font-size: 15px; }
+  .contacto p { color: var(--gris); }
+  .contacto b { color: var(--tinta); display: block; }
+  footer { border-top: 1px solid var(--linea); color: var(--gris); font-size: 13px; text-align: center; padding: 24px 20px; margin-top: 40px; }
+  @media (max-width: 640px) { nav { display: none; } .portada div { padding: 40px 20px; } .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .prod .info { padding: 10px; } .prod h3 { font-size: 14px; } }
+  :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<p class="demo"><a href="../#basico" style="color:inherit; font-weight:inherit">Página de ejemplo · Nivel Básico</a>. ¿Querés una así para tu negocio? <a href="https://wa.me/5491164444757?text=Hola!%20Vi%20la%20p%C3%A1gina%20de%20ejemplo%20B%C3%A1sico%20y%20quiero%20una%20P%C3%81GINA%20WEB" target="_blank" rel="noopener">Escribime</a></p>
+<header>
+  <div class="barra">
+    <a class="logo" href="#">lúa<span>.</span></a>
+    <nav><a href="#productos">Productos</a><a href="#comprar">Cómo comprar</a><a href="#contacto">Contacto</a></nav>
+  </div>
+</header>
+<div class="portada"><div>
+  <h1>Ropa cómoda para todos los días</h1>
+  <p>Remeras, buzos, jeans y camperas en todos los talles. Envíos a todo el país y retiro en el local.</p>
+  <a class="boton" href="#productos">Ver productos</a>
+</div></div>
+<main>
+  <section id="productos">
+    <h2>Productos</h2>
+    <div class="filtros" role="group" aria-label="Filtrar por categoría"></div>
+    <div class="grilla" id="grilla"></div>
+  </section>
+  <section id="comprar">
+    <h2>Cómo comprar</h2>
+    <div class="pasos">
+      <div><b>Elegí tu prenda</b><span>Mirá los talles y colores disponibles.</span></div>
+      <div><b>Consultanos por WhatsApp</b><span>Te confirmamos stock y el total con envío.</span></div>
+      <div><b>Pagá y recibí</b><span>Transferencia o efectivo. Envío o retiro en el local.</span></div>
+    </div>
+  </section>
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <div class="contacto">
+      <p><b>WhatsApp</b>11 6444-4757</p>
+      <p><b>Instagram</b>@lua.indumentaria</p>
+      <p><b>Horario</b>Lunes a sábado de 10 a 19 h</p>
+      <p><b>Local</b>Zona sur, Buenos Aires</p>
+    </div>
+  </section>
+</main>
+<footer>© Lúa Indumentaria · Marca ficticia para mostrar un ejemplo de página web</footer>
+<script>
+const WA = '5491164444757';
+const PRENDAS = [
+  ['Remera básica', 'remeras', 'remera', '#E9E4DA', 14900, 'S al XXL'],
+  ['Remera oversize', 'remeras', 'remera', '#2F3A4A', 17900, 'S al XL'],
+  ['Buzo con capucha', 'buzos', 'buzo', '#8C9A7B', 32900, 'S al XXL'],
+  ['Buzo canguro', 'buzos', 'buzo', '#B5754D', 34900, 'M al XL'],
+  ['Jean recto', 'pantalones', 'pantalon', '#3E5C8A', 36900, '36 al 48'],
+  ['Jogger de algodón', 'pantalones', 'pantalon', '#55555A', 27900, 'S al XL'],
+  ['Short de baño', 'pantalones', 'short', '#4F8FB0', 19900, 'S al XL'],
+  ['Campera rompeviento', 'camperas', 'campera', '#1D1D1F', 54900, 'S al XL'],
+  ['Campera de jean', 'camperas', 'campera', '#5B7BA8', 58900, 'S al XL'],
+  ['Vestido de lino', 'remeras', 'vestido', '#D9B8A0', 39900, 'S al L'],
+  ['Gorra lisa', 'accesorios', 'gorra', '#2F3A4A', 12900, 'Talle único'],
+  ['Medias pack x3', 'accesorios', 'medias', '#E9E4DA', 7900, '35 al 44'],
+];
+const CATS = [['todo', 'Todo'], ['remeras', 'Remeras y vestidos'], ['buzos', 'Buzos'], ['pantalones', 'Pantalones'], ['camperas', 'Camperas'], ['accesorios', 'Accesorios']];
+function oscuro(hex, k) { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v * k)); return `rgb(${c})`; }
+function dibujo(tipo, c) {
+  const s = `stroke="${oscuro(c, .7)}" stroke-width="2.5" stroke-linejoin="round"`;
+  const f = {
+    remera: `<path d="M35 20l15-8h20l15 8 18 16-12 14-10-8v58H39V42l-10 8-12-14z" fill="${c}" ${s}/><path d="M50 12c3 8 17 8 20 0" fill="none" ${s}/>`,
+    buzo: `<path d="M35 24l15-8h20l15 8 14 20 4 46-12 2-6-44v68H39V48l-6 44-12-2 4-46z" fill="${c}" ${s}/><path d="M48 16c0-10 24-10 24 0l-4 12H52z" fill="${oscuro(c, .9)}" ${s}/><rect x="46" y="74" width="28" height="16" rx="4" fill="${oscuro(c, .9)}" ${s}/>`,
+    pantalon: `<path d="M38 12h44l6 100H66l-6-62-6 62H32z" fill="${c}" ${s}/><path d="M38 22h44" ${s}/>`,
+    short: `<path d="M34 34h52l6 50H66l-6-24-6 24H28z" fill="${c}" ${s}/><path d="M34 42h52" ${s}/>`,
+    campera: `<path d="M35 22l15-8h20l15 8 14 20 4 50-12 2-6-46v66H39V46l-6 46-12-2 4-50z" fill="${c}" ${s}/><path d="M60 16v92" ${s}/><path d="M50 14l10 12 10-12" fill="none" ${s}/>`,
+    vestido: `<path d="M48 12h24l4 22-4 10 22 66H26l22-66-4-10z" fill="${c}" ${s}/><path d="M46 44h28" ${s}/>`,
+    gorra: `<path d="M26 74c0-26 14-40 34-40s34 14 34 40z" fill="${c}" ${s}/><path d="M20 74h86c0 8-8 12-20 12H30c-8 0-10-6-10-12z" fill="${oscuro(c, .85)}" ${s}/><circle cx="60" cy="34" r="4" fill="${oscuro(c, .8)}"/>`,
+    medias: `<path d="M44 14h22v56l18 18c6 6 2 18-8 18H60c-6 0-10-4-14-8L44 92z" fill="${c}" ${s}/><path d="M44 24h22" ${s}/>`,
+  }[tipo];
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${f}</svg>`;
+}
+const plata = n => '$ ' + n.toLocaleString('es-AR');
+let actual = 'todo';
+const fil = document.querySelector('.filtros');
+fil.innerHTML = CATS.map(([id, n]) => `<button type="button" data-cat="${id}" aria-pressed="${id === actual}">${n}</button>`).join('');
+fil.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; actual = b.dataset.cat; fil.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); pintar(); });
+function pintar() {
+  document.getElementById('grilla').innerHTML = PRENDAS.filter(p => actual === 'todo' || p[1] === actual).map(([n, , t, c, pr, ta]) => {
+    const msg = encodeURIComponent(`[Demo] Hola Lúa! Quiero consultar por: ${n} (${plata(pr)})`);
+    return `<article class="prod"><div class="foto">${dibujo(t, c)}</div><div class="info"><h3>${n}</h3><span class="talles">Talles ${ta}</span><span class="precio">${plata(pr)}</span>
+      <a class="boton wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Consultar</a></div></article>`;
+  }).join('');
+}
+pintar();
+</script>
+</body>
+</html>

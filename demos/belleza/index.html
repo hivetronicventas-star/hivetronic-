@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubor Studio | Maquillaje que se adapta a vos</title>
+<meta name="description" content="Página de ejemplo, nivel Súper: tienda de maquillaje con test de tono, kits, favoritos, regalos por monto y turnos.">
+<style>
+  @font-face { font-family: 'DM Serif'; src: url('serif.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Manrope'; src: url('texto.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+  :root { --ciruela: #3D1730; --ciruela2: #5A2747; --rubor: #F6E3DF; --rosa: #D9897A; --crema: #FFF9F6; --oro: #B8865B; --gris: #7D6A73; --linea: #EED9D3; --ok: #2E7D5B; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Manrope', system-ui, sans-serif; background: var(--crema); color: var(--ciruela); line-height: 1.5; }
+  h1, h2, h3, .serif { font-family: 'DM Serif', Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
+  button { font: inherit; cursor: pointer; color: inherit; }
+  .demo { background: var(--ciruela); color: #fff; font-size: 13px; text-align: center; padding: 8px 12px; }
+  .demo a { color: #F4C9BE; font-weight: 700; }
+  .beneficios { background: var(--rubor); font-size: 13px; font-weight: 600; text-align: center; padding: 7px 12px; }
+  header.top { position: sticky; top: 0; z-index: 30; background: rgba(255,249,246,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+  .barra { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 16px; }
+  .logo { font-family: 'DM Serif'; font-size: 28px; text-decoration: none; color: var(--ciruela); white-space: nowrap; }
+  .logo span { color: var(--rosa); }
+  .buscar { flex: 1; max-width: 460px; position: relative; }
+  .buscar input { width: 100%; border: 1.5px solid var(--linea); border-radius: 999px; padding: 10px 16px 10px 40px; font: inherit; background: #fff; color: var(--ciruela); }
+  .buscar svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; }
+  .iconos { margin-left: auto; display: flex; gap: 6px; }
+  .ico { position: relative; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; display: grid; place-items: center; }
+  .ico:hover { background: var(--rubor); }
+  .ico svg { width: 22px; }
+  .ico b[hidden] { display: none; }
+  .ico b { position: absolute; top: 2px; right: 0; min-width: 19px; height: 19px; border-radius: 999px; background: var(--rosa); color: #fff; font-size: 11px; display: grid; place-items: center; padding: 0 4px; }
+  .heroe { max-width: 1200px; margin: 0 auto; padding: 40px 20px 20px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; }
+  .heroe h1 { font-size: clamp(42px, 6vw, 76px); line-height: .98; }
+  .heroe h1 em { font-style: italic; color: var(--rosa); }
+  .heroe p { font-size: 18px; color: var(--gris); margin: 16px 0 24px; max-width: 40ch; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 13px 24px; font-weight: 700; font-size: 15px; text-decoration: none; }
+  .btn-1 { background: var(--ciruela); color: #fff; } .btn-1:hover { background: var(--ciruela2); }
+  .btn-2 { background: transparent; border: 1.5px solid var(--ciruela); color: var(--ciruela); } .btn-2:hover { background: var(--rubor); }
+  .heroe .vitrina { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 50% 50% 32px 32px; background: radial-gradient(circle at 50% 40%, #fff, var(--rubor)); display: grid; place-items: center; }
+  .heroe .vitrina > div svg { width: 100%; display: block; }
+  .perfil { max-width: 1200px; margin: 0 auto 10px; padding: 0 20px; }
+  .perfil div { background: #fff; border: 1.5px solid var(--linea); border-radius: 18px; padding: 14px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 15px; }
+  .perfil i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--linea); }
+  main { max-width: 1200px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 250px 1fr; gap: 28px; }
+  aside.filtros { position: sticky; top: 80px; align-self: start; }
+  .filtros h3 { font-size: 22px; margin-bottom: 12px; }
+  .grupo { border-top: 1px solid var(--linea); padding: 14px 0; }
+  .grupo > span { display: block; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--gris); margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1.5px solid var(--linea); background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .chip[aria-pressed="true"] { background: var(--ciruela); border-color: var(--ciruela); color: #fff; }
+  input[type=range] { width: 100%; accent-color: var(--rosa); }
+  .check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-top: 6px; }
+  .check input { accent-color: var(--rosa); width: 16px; height: 16px; }
+  .cab-lista { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .cab-lista h2 { font-size: 34px; }
+  .cab-lista select { font: inherit; font-size: 14px; border: 1.5px solid var(--linea); border-radius: 999px; padding: 8px 14px; background: #fff; color: var(--ciruela); }
+  .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  .card { background: #fff; border: 1.5px solid var(--linea); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; position: relative; transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(61,23,48,.08); }
+  .card .foto { background: var(--rubor); aspect-ratio: 1; display: grid; place-items: center; border: 0; width: 100%; }
+  .card .foto svg { width: 72%; height: 72%; }
+  .fav { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(61,23,48,.1); }
+  .fav svg { width: 18px; } .fav[aria-pressed="true"] path { fill: var(--rosa); stroke: var(--rosa); }
+  .insignias { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .ins { font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #fff; }
+  .ins.para-vos { background: var(--ciruela); color: #fff; } .ins.ins-kit { background: var(--oro); color: #fff; }
+  .card .info { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .card .marca { font-size: 12px; color: var(--gris); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .card h4 { font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .estrellas { font-size: 13px; color: var(--gris); display: flex; align-items: center; gap: 6px; }
+  .estrellas span { color: var(--oro); letter-spacing: 1px; }
+  .tonos { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tono { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--linea); padding: 0; }
+  .tono[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ciruela); }
+  .tono-nombre { font-size: 12px; color: var(--gris); }
+  .card .fila { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; }
+  .precio { font-weight: 800; font-size: 18px; }
+  .agregar { border: 0; background: var(--ciruela); color: #fff; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 14px; }
+  .agregar:hover { background: var(--rosa); }
+  .vacio { padding: 40px; text-align: center; color: var(--gris); grid-column: 1 / -1; }
+  .bloque { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+  .kit { background: var(--ciruela); color: #fff; border-radius: 28px; padding: 32px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: center; }
+  .kit h2 { font-size: 44px; line-height: 1; }
+  .kit p { color: #E9CFD8; margin: 12px 0 18px; }
+  .ranuras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .ranura { aspect-ratio: .8; border-radius: 18px; border: 2px dashed rgba(255,255,255,.35); display: grid; place-items: center; text-align: center; font-size: 13px; color: #E9CFD8; padding: 8px; position: relative; }
+  .ranura.llena { background: rgba(255,255,255,.08); border-style: solid; border-color: rgba(255,255,255,.2); color: #fff; }
+  .ranura svg { width: 70%; }
+  .ranura button { position: absolute; top: 6px; right: 6px; border: 0; background: rgba(255,255,255,.15); color: #fff; width: 26px; height: 26px; border-radius: 50%; }
+  .opciones-kit { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .opciones-kit button { border: 1.5px solid rgba(255,255,255,.3); background: transparent; color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .opciones-kit button:hover { background: rgba(255,255,255,.12); }
+  .opciones-kit button:disabled { opacity: .35; cursor: default; }
+  .turnos { background: #fff; border: 1.5px solid var(--linea); border-radius: 28px; padding: 32px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; }
+  .turnos h2 { font-size: 40px; line-height: 1.05; }
+  .servicios { display: grid; gap: 8px; margin-top: 16px; }
+  .servicios label { border: 1.5px solid var(--linea); border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+  .servicios label:has(input:checked) { border-color: var(--ciruela); background: var(--rubor); }
+  .servicios small { display: block; color: var(--gris); font-weight: 500; }
+  .dias { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .dia { flex: none; width: 64px; border: 1.5px solid var(--linea); border-radius: 16px; background: #fff; padding: 8px 0; text-align: center; font-size: 12px; }
+  .dia b { display: block; font-size: 20px; }
+  .dia[aria-pressed="true"] { background: var(--ciruela); color: #fff; border-color: var(--ciruela); }
+  .horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 14px; }
+  .hora { border: 1.5px solid var(--linea); border-radius: 12px; background: #fff; padding: 9px 0; font-weight: 700; font-size: 14px; }
+  .hora:disabled { text-decoration: line-through; opacity: .4; cursor: default; }
+  .hora[aria-pressed="true"] { background: var(--rosa); color: #fff; border-color: var(--rosa); }
+  .velo { position: fixed; inset: 0; background: rgba(61,23,48,.45); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 40; }
+  .velo.ver { opacity: 1; pointer-events: auto; }
+  .cajon { position: fixed; top: 0; right: 0; height: 100%; width: min(440px, 100%); background: var(--crema); z-index: 50; transform: translateX(100%); transition: transform .3s; display: flex; flex-direction: column; }
+  .cajon.ver { transform: none; }
+  .cajon .cab { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--linea); }
+  .cajon .cab h3 { font-size: 28px; }
+  .cerrar { border: 0; background: var(--rubor); width: 38px; height: 38px; border-radius: 50%; font-size: 22px; line-height: 1; }
+  .cajon .cuerpo { flex: 1; overflow-y: auto; padding: 16px 20px; }
+  .cajon .pie { padding: 16px 20px; border-top: 1px solid var(--linea); }
+  .linea { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linea); align-items: center; }
+  .linea .mini { background: var(--rubor); border-radius: 14px; aspect-ratio: 1; display: grid; place-items: center; }
+  .linea .mini svg { width: 80%; }
+  .linea small { display: block; color: var(--gris); font-size: 13px; }
+  .cant { display: inline-flex; align-items: center; border: 1.5px solid var(--linea); border-radius: 999px; margin-top: 4px; }
+  .cant button { border: 0; background: none; width: 28px; height: 28px; font-weight: 800; }
+  .cant span { min-width: 20px; text-align: center; font-weight: 700; font-size: 14px; }
+  .regalo { background: #fff; border: 1.5px solid var(--linea); border-radius: 16px; padding: 12px 14px; font-size: 14px; margin-bottom: 12px; }
+  .regalo .barra-p { height: 8px; background: var(--rubor); border-radius: 999px; margin-top: 8px; overflow: hidden; }
+  .regalo .barra-p i { display: block; height: 100%; background: linear-gradient(90deg, var(--rosa), var(--oro)); border-radius: 999px; transition: width .4s; }
+  .totales div { display: flex; justify-content: space-between; padding: 3px 0; font-size: 15px; }
+  .totales .desc { color: var(--ok); font-weight: 700; }
+  .totales .t { font-size: 22px; font-weight: 800; border-top: 1px solid var(--linea); margin-top: 6px; padding-top: 8px; }
+  .cupon { display: flex; gap: 8px; margin: 12px 0; }
+  .cupon input { flex: 1; border: 1.5px solid var(--linea); border-radius: 999px; padding: 9px 14px; font: inherit; text-transform: uppercase; }
+  .campo { display: block; font-size: 14px; font-weight: 700; margin-top: 10px; }
+  .campo input, .campo select { display: block; width: 100%; margin-top: 4px; border: 1.5px solid var(--linea); border-radius: 12px; padding: 10px 12px; font: inherit; background: #fff; }
+  .wa { width: 100%; justify-content: center; background: #1F8B4C; color: #fff; margin-top: 12px; }
+  .modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; pointer-events: none; opacity: 0; transition: opacity .25s; }
+  .modal.ver { pointer-events: auto; opacity: 1; }
+  .modal .caja { background: var(--crema); border-radius: 28px; width: min(860px, 100%); max-height: 92vh; overflow-y: auto; position: relative; box-shadow: 0 30px 80px rgba(61,23,48,.3); }
+  .modal .cerrar { position: absolute; top: 14px; right: 14px; z-index: 2; }
+  .ficha { display: grid; grid-template-columns: 1fr 1fr; }
+  .ficha .foto { background: var(--rubor); display: grid; place-items: center; min-height: 380px; border-radius: 28px 0 0 28px; }
+  .ficha .foto svg { width: 70%; }
+  .ficha .datos { padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .ficha h3 { font-size: 34px; line-height: 1.05; }
+  .reseñas { margin-top: 6px; border-top: 1px solid var(--linea); padding-top: 12px; }
+  .dist { display: grid; grid-template-columns: 30px 1fr 30px; gap: 8px; align-items: center; font-size: 12px; color: var(--gris); }
+  .dist i { height: 6px; background: var(--rubor); border-radius: 999px; overflow: hidden; } .dist i b { display: block; height: 100%; background: var(--oro); }
+  .reseña { font-size: 14px; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+  .reseña b { display: block; }
+  .test { padding: 34px; }
+  .test h3 { font-size: 36px; line-height: 1.05; }
+  .test .progreso { height: 4px; background: var(--rubor); border-radius: 999px; margin: 16px 0 20px; overflow: hidden; } .test .progreso i { display: block; height: 100%; background: var(--rosa); transition: width .3s; }
+  .respuestas { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 14px; }
+  .resp { border: 1.5px solid var(--linea); background: #fff; border-radius: 18px; padding: 16px; text-align: left; font-weight: 700; }
+  .resp:hover { border-color: var(--ciruela); }
+  .resp small { display: block; font-weight: 500; color: var(--gris); margin-top: 4px; }
+  .resp i { display: block; width: 36px; height: 36px; border-radius: 50%; margin-bottom: 8px; }
+  .resultado-recos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+  .reco { background: #fff; border: 1.5px solid var(--linea); border-radius: 18px; padding: 10px; text-align: center; font-size: 13px; }
+  .reco svg { width: 70%; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); opacity: 0; visibility: hidden; background: var(--ciruela); color: #fff; border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: 14px; z-index: 70; transition: transform .3s, opacity .3s, visibility .3s; max-width: calc(100% - 32px); }
+  .toast.ver { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+  .boton-filtros { display: none; }
+  footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 20px; }
+  @media (max-width: 900px) {
+    .heroe { grid-template-columns: 1fr; padding-top: 24px; } .heroe .vitrina { max-width: 340px; width: 100%; margin: 0 auto; }
+    main { grid-template-columns: minmax(0, 1fr); }
+    aside.filtros { position: fixed; inset: auto 0 0 0; top: auto; z-index: 45; background: var(--crema); border-radius: 24px 24px 0 0; padding: 20px; max-height: 80vh; overflow-y: auto; transform: translateY(105%); transition: transform .3s; box-shadow: 0 -20px 50px rgba(61,23,48,.2); }
+    aside.filtros.ver { transform: none; }
+    .boton-filtros { display: inline-flex; }
+    .kit, .turnos { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+    .ficha { grid-template-columns: 1fr; } .ficha .foto { min-height: 260px; border-radius: 28px 28px 0 0; }
+    .buscar { display: none; }
+    .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .card .info { padding: 10px; } .card h4 { font-size: 14px; } .agregar { padding: 8px 12px; font-size: 13px; } .precio { font-size: 16px; }
+  }
+  @media (max-width: 900px) { .buscar-movil { display: block !important; } }
+  .turnos > div, .kit > div, main > section, .heroe > div { min-width: 0; }
+  :focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<p class="demo"><a href="../#super" style="color:inherit; font-weight:inherit">Página de ejemplo · Nivel Súper</a>. ¿Querés una así? <a href="https://wa.me/5491164444757?text=Hola!%20Vi%20la%20p%C3%A1gina%20de%20ejemplo%20S%C3%BAper%20y%20quiero%20una%20P%C3%81GINA%20WEB" target="_blank" rel="noopener">Escribime</a></p>
+<p class="beneficios">Neceser de regalo en compras desde $ 40.000 · 15% off armando tu kit de 3 · Envíos a todo el país</p>
+<header class="top">
+  <div class="barra">
+    <a class="logo" href="#">Rubor<span>.</span>studio</a>
+    <label class="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscá labial, base, rubor…" aria-label="Buscar productos"></label>
+    <div class="iconos">
+      <button class="ico" type="button" id="abrir-favs" aria-label="Favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b id="n-favs" hidden>0</b></button>
+      <button class="ico" type="button" id="abrir-bolsa" aria-label="Bolsa de compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="n-bolsa" hidden>0</b></button>
+    </div>
+  </div>
+  <div class="barra buscar-movil" style="display:none; padding-top:0"><label class="buscar" style="display:block; max-width:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q2" type="search" placeholder="Buscá labial, base, rubor…" aria-label="Buscar productos"></label></div>
+</header>
+
+<section class="heroe">
+  <div>
+    <h1>Maquillaje que se <em>adapta</em> a vos.</h1>
+    <p>Hacé el test de tono en un minuto y te mostramos la base, el corrector y los colores que mejor te quedan.</p>
+    <button class="btn btn-1" type="button" id="abrir-test">Hacer el test de tono</button>
+    <a class="btn btn-2" href="#kit">Armá tu kit −15%</a>
+  </div>
+  <div class="vitrina" id="vitrina" aria-hidden="true"></div>
+</section>
+<div class="perfil" id="perfil" hidden></div>
+
+<main>
+  <aside class="filtros" id="filtros" aria-label="Filtros">
+    <h3>Filtrar</h3>
+    <div class="grupo"><span>Categoría</span><div class="chips" id="f-cat"></div></div>
+    <div class="grupo"><span>Tipo de piel</span><div class="chips" id="f-piel"></div></div>
+    <div class="grupo"><span>Acabado</span><div class="chips" id="f-acabado"></div></div>
+    <div class="grupo"><span>Precio hasta <b id="precio-max-txt"></b></span><input type="range" id="f-precio" min="5000" max="40000" step="1000" value="40000"></div>
+    <div class="grupo"><label class="check"><input type="checkbox" id="f-vegano"> Solo veganos</label><label class="check"><input type="checkbox" id="f-favs"> Solo mis favoritos</label></div>
+    <button class="btn btn-1 boton-filtros" type="button" id="cerrar-filtros" style="width:100%; justify-content:center">Ver resultados</button>
+  </aside>
+  <section>
+    <div class="cab-lista">
+      <h2 id="titulo-lista">Todo el maquillaje</h2>
+      <div style="display:flex; gap:8px">
+        <button class="btn btn-2 boton-filtros" type="button" id="abrir-filtros" style="padding:8px 16px">Filtros</button>
+        <select id="orden" aria-label="Ordenar"><option value="rel">Recomendados</option><option value="vend">Más vendidos</option><option value="val">Mejor valorados</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option></select>
+      </div>
+    </div>
+    <div class="grilla" id="grilla"></div>
+  </section>
+</main>
+
+<section class="bloque" id="kit">
+  <div class="kit">
+    <div><h2 class="serif">Armá tu kit y llevate 15% off</h2><p>Elegí 3 productos de la línea esencial. El descuento se aplica solo en la bolsa.</p><button class="btn" type="button" id="agregar-kit" style="background:#fff; color:var(--ciruela)" disabled>Agregar kit a la bolsa</button></div>
+    <div><div class="ranuras" id="ranuras"></div><div class="opciones-kit" id="opciones-kit"></div></div>
+  </div>
+</section>
+
+<section class="bloque" id="turnos">
+  <div class="turnos">
+    <div><h2 class="serif">Reservá tu turno de maquillaje</h2><p style="color:var(--gris); margin-top:10px">Elegí el servicio, el día y el horario. Te confirmamos por WhatsApp.</p>
+      <div class="servicios" id="servicios"></div></div>
+    <div><span style="font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--gris)">Día</span><div class="dias" id="dias" style="margin-top:8px"></div>
+      <span style="display:block; margin-top:16px; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--gris)">Horario</span><div class="horas" id="horas"></div>
+      <button class="btn wa" type="button" id="reservar" disabled>Elegí día y horario</button></div>
+  </div>
+</section>
+<footer>© Rubor Studio · Marca ficticia para mostrar un ejemplo de página web</footer>
+
+<div class="velo" id="velo"></div>
+<aside class="cajon" id="cajon-bolsa" aria-label="Bolsa"><div class="cab"><h3>Tu bolsa</h3><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="cuerpo" id="bolsa-cuerpo"></div><div class="pie" id="bolsa-pie"></div></aside>
+<aside class="cajon" id="cajon-favs" aria-label="Favoritos"><div class="cab"><h3>Favoritos</h3><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="cuerpo" id="favs-cuerpo"></div></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="caja" id="modal-caja"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const WA = '5491164444757';
+const plata = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+const $ = s => document.querySelector(s);
+const leer = (k, d) => { try { return JSON.parse(localStorage.getItem('rubor-' + k)) ?? d; } catch (e) { return d; } };
+const guardar = (k, v) => { try { localStorage.setItem('rubor-' + k, JSON.stringify(v)); } catch (e) {} };
+// ---------- tonos ----------
+const PIEL = [['Porcelana', '#F3D9C8'], ['Marfil', '#EBC8AE'], ['Arena', '#D9AE8C'], ['Miel', '#C08A60'], ['Canela', '#9A6542'], ['Cacao', '#6E4529']];
+const LAB = [['Rojo clásico', '#B3202E'], ['Nude rosado', '#C98475'], ['Berry', '#7E2A4A'], ['Coral', '#E0614F'], ['Terracota', '#A4503A']];
+const GLOSS = [['Cristal', '#F2D5D3'], ['Durazno', '#F0A58A'], ['Rosa', '#E58FA8']];
+const RUBOR = [['Rosa', '#E79AA5'], ['Durazno', '#F2A98A'], ['Malva', '#B97A94']];
+const ILUM = [['Champagne', '#F1D9B3'], ['Oro rosa', '#E7B9A6']];
+const NEGRO = [['Negro', '#1F1A1C'], ['Marrón', '#4A2E22']];
+// ---------- dibujos ----------
+const oro = '#C9A27A', tapa = '#3D1730';
+const DIB = {
+  base: c => `<svg viewBox="0 0 120 120"><rect x="44" y="8" width="32" height="26" rx="5" fill="${tapa}"/><rect x="34" y="32" width="52" height="80" rx="14" fill="#fff" stroke="#E2C9C2" stroke-width="2"/><rect x="40" y="56" width="40" height="50" rx="9" fill="${c}"/><rect x="42" y="40" width="36" height="10" rx="3" fill="#F6E3DF"/></svg>`,
+  corrector: c => `<svg viewBox="0 0 120 120"><rect x="50" y="6" width="20" height="44" rx="6" fill="${tapa}"/><rect x="46" y="48" width="28" height="66" rx="10" fill="#fff" stroke="#E2C9C2" stroke-width="2"/><rect x="51" y="60" width="18" height="48" rx="6" fill="${c}"/></svg>`,
+  labial: c => `<svg viewBox="0 0 120 120"><g transform="rotate(-12 60 60)"><path d="M48 30c0-12 8-20 22-22v34H48z" fill="${c}"/><rect x="44" y="40" width="30" height="16" rx="2" fill="${oro}"/><rect x="40" y="54" width="38" height="58" rx="6" fill="${tapa}"/><rect x="40" y="54" width="38" height="6" fill="${oro}"/></g></svg>`,
+  gloss: c => `<svg viewBox="0 0 120 120"><rect x="50" y="4" width="20" height="34" rx="5" fill="${tapa}"/><rect x="46" y="36" width="28" height="78" rx="12" fill="#fff" stroke="#E2C9C2" stroke-width="2"/><rect x="50" y="46" width="20" height="62" rx="9" fill="${c}" opacity=".85"/><rect x="54" y="50" width="4" height="50" rx="2" fill="#fff" opacity=".6"/></svg>`,
+  polvo: c => `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="36" rx="46" ry="16" fill="${tapa}"/><ellipse cx="60" cy="36" rx="38" ry="11" fill="#D7DEE6"/><path d="M14 78c0 10 20 18 46 18s46-8 46-18v-8H14z" fill="${tapa}"/><ellipse cx="60" cy="70" rx="46" ry="18" fill="${oro}"/><ellipse cx="60" cy="70" rx="38" ry="13" fill="${c}"/><path d="M40 68c8-6 30-6 40 0" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/></svg>`,
+  paleta: () => `<svg viewBox="0 0 120 120"><rect x="10" y="30" width="100" height="62" rx="10" fill="${tapa}"/>${['#F1D9B3', '#D9AE8C', '#B97A94', '#9A6542', '#6B3E52', '#3A2430'].map((c, i) => `<rect x="${18 + (i % 3) * 30}" y="${38 + Math.floor(i / 3) * 26}" width="24" height="20" rx="5" fill="${c}"/>`).join('')}</svg>`,
+  mascara: c => `<svg viewBox="0 0 120 120"><g transform="rotate(35 60 60)"><rect x="52" y="4" width="16" height="50" rx="6" fill="${oro}"/><rect x="48" y="52" width="24" height="64" rx="9" fill="${c}"/><rect x="48" y="52" width="24" height="5" fill="${oro}"/></g></svg>`,
+  serum: () => `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="16" rx="10" ry="10" fill="${tapa}"/><rect x="52" y="22" width="16" height="16" fill="${oro}"/><rect x="36" y="38" width="48" height="74" rx="16" fill="#F4C9BE" opacity=".9"/><rect x="44" y="60" width="32" height="30" rx="4" fill="#fff"/></svg>`,
+  spray: () => `<svg viewBox="0 0 120 120"><rect x="50" y="6" width="20" height="14" rx="3" fill="${tapa}"/><rect x="54" y="20" width="12" height="10" fill="${oro}"/><rect x="38" y="30" width="44" height="84" rx="14" fill="#E9D6E8"/><rect x="44" y="56" width="32" height="34" rx="4" fill="#fff"/></svg>`,
+  brochas: () => `<svg viewBox="0 0 120 120">${[[34, -14], [60, 0], [86, 14]].map(([x, r]) => `<g transform="rotate(${r} ${x} 100)"><path d="M${x - 10} 40c0-20 6-30 10-32 4 2 10 12 10 32z" fill="#D9AE8C"/><rect x="${x - 8}" y="40" width="16" height="14" fill="${oro}"/><rect x="${x - 5}" y="54" width="10" height="56" rx="4" fill="${tapa}"/></g>`).join('')}</svg>`,
+  micelar: () => `<svg viewBox="0 0 120 120"><rect x="48" y="4" width="24" height="14" rx="3" fill="${tapa}"/><path d="M36 26h48l6 84H30z" fill="#DCEFF2"/><rect x="40" y="58" width="40" height="34" rx="4" fill="#fff"/></svg>`,
+  esponja: c => `<svg viewBox="0 0 120 120"><path d="M60 10c20 0 34 30 34 58 0 22-14 40-34 40S26 90 26 68c0-28 14-58 34-58z" fill="${c}"/><ellipse cx="50" cy="40" rx="6" ry="10" fill="#fff" opacity=".35"/></svg>`,
+};
+// ---------- productos ----------
+const P = [
+  { id: 'base-seda', n: 'Base Segunda Piel', marca: 'Rubor', cat: 'Rostro', dib: 'base', tonos: PIEL, p: 24900, piel: ['seca', 'mixta', 'normal'], acabado: 'natural', vegano: true, kit: true, val: 4.8, rev: 214, vend: 980 },
+  { id: 'base-mate', n: 'Base Mate 24 h', marca: 'Rubor', cat: 'Rostro', dib: 'base', tonos: PIEL, p: 26900, piel: ['grasa', 'mixta'], acabado: 'mate', vegano: true, kit: true, val: 4.7, rev: 168, vend: 870 },
+  { id: 'corrector', n: 'Corrector Iluminador', marca: 'Rubor', cat: 'Rostro', dib: 'corrector', tonos: PIEL, p: 15900, piel: ['seca', 'mixta', 'grasa', 'normal'], acabado: 'luminoso', vegano: true, kit: true, val: 4.6, rev: 132, vend: 760 },
+  { id: 'polvo', n: 'Polvo Traslúcido', marca: 'Rubor', cat: 'Rostro', dib: 'polvo', tonos: [['Traslúcido', '#F4E6DC']], p: 17900, piel: ['grasa', 'mixta'], acabado: 'mate', vegano: true, kit: false, val: 4.5, rev: 88, vend: 410 },
+  { id: 'rubor', n: 'Rubor en Polvo', marca: 'Rubor', cat: 'Mejillas', dib: 'polvo', tonos: RUBOR, p: 14900, piel: ['seca', 'mixta', 'grasa', 'normal'], acabado: 'natural', vegano: true, kit: true, val: 4.9, rev: 301, vend: 1200 },
+  { id: 'ilum', n: 'Iluminador Glow', marca: 'Rubor', cat: 'Mejillas', dib: 'polvo', tonos: ILUM, p: 16900, piel: ['seca', 'normal', 'mixta'], acabado: 'luminoso', vegano: false, kit: true, val: 4.7, rev: 154, vend: 640 },
+  { id: 'bronzer', n: 'Bronzer Sol de Verano', marca: 'Rubor', cat: 'Mejillas', dib: 'polvo', tonos: [['Bronce', '#B0784F']], p: 16900, piel: ['seca', 'mixta', 'grasa', 'normal'], acabado: 'natural', vegano: true, kit: false, val: 4.4, rev: 71, vend: 300 },
+  { id: 'labial-mate', n: 'Labial Mate Terciopelo', marca: 'Rubor', cat: 'Labios', dib: 'labial', tonos: LAB, p: 13900, piel: ['seca', 'mixta', 'grasa', 'normal'], acabado: 'mate', vegano: true, kit: true, val: 4.8, rev: 402, vend: 1500 },
+  { id: 'gloss', n: 'Gloss Jugoso', marca: 'Rubor', cat: 'Labios', dib: 'gloss', tonos: GLOSS, p: 11900, piel: ['seca', 'mixta', 'grasa', 'normal'], acabado: 'luminoso', vegano: true, kit: true, val: 4.6, rev: 190, vend: 820 },
+  { id: 'paleta', n: 'Paleta de Sombras Atardecer', marca: 'Rubor', cat: 'Ojos', dib: 'paleta', tonos: [['6 tonos', '#B97A94']], p: 29900, piel: ['seca', 'mixta', 'grasa', 'normal'], acabado: 'natural', vegano: false, kit: false, val: 4.9, rev: 260, vend: 700 },
+  { id: 'mascara', n: 'Máscara Volumen Extremo', marca: 'Rubor', cat: 'Ojos', dib: 'mascara', tonos: NEGRO, p: 12900, piel: ['seca', 'mixta', 'grasa', 'normal'], acabado: 'natural', vegano: true, kit: true, val: 4.7, rev: 355, vend: 1300 },
+  { id: 'delineador', n: 'Delineador Líquido Preciso', marca: 'Rubor', cat: 'Ojos', dib: 'mascara', tonos: [['Negro', '#1F1A1C']], p: 9900, piel: ['seca', 'mixta', 'grasa', 'normal'], acabado: 'mate', vegano: true, kit: true, val: 4.5, rev: 120, vend: 520 },
+  { id: 'primer', n: 'Primer Hidratante', marca: 'Rubor Skin', cat: 'Cuidado', dib: 'serum', tonos: [['Universal', '#F4C9BE']], p: 18900, piel: ['seca', 'normal'], acabado: 'luminoso', vegano: true, kit: false, val: 4.6, rev: 97, vend: 380 },
+  { id: 'fijador', n: 'Spray Fijador', marca: 'Rubor Skin', cat: 'Cuidado', dib: 'spray', tonos: [['Universal', '#E9D6E8']], p: 15900, piel: ['grasa', 'mixta', 'normal'], acabado: 'mate', vegano: true, kit: false, val: 4.5, rev: 84, vend: 350 },
+  { id: 'micelar', n: 'Agua Micelar Suave', marca: 'Rubor Skin', cat: 'Cuidado', dib: 'micelar', tonos: [['400 ml', '#DCEFF2']], p: 8900, piel: ['seca', 'mixta', 'grasa', 'normal'], acabado: 'natural', vegano: true, kit: false, val: 4.8, rev: 220, vend: 900 },
+  { id: 'brochas', n: 'Set de Brochas x3', marca: 'Rubor Tools', cat: 'Accesorios', dib: 'brochas', tonos: [['Set', '#D9AE8C']], p: 21900, piel: ['seca', 'mixta', 'grasa', 'normal'], acabado: 'natural', vegano: true, kit: false, val: 4.7, rev: 140, vend: 450 },
+  { id: 'esponja', n: 'Esponja Blender', marca: 'Rubor Tools', cat: 'Accesorios', dib: 'esponja', tonos: [['Rosa', '#E79AA5'], ['Lila', '#B9A1D9']], p: 5900, piel: ['seca', 'mixta', 'grasa', 'normal'], acabado: 'natural', vegano: true, kit: true, val: 4.6, rev: 260, vend: 1100 },
+];
+const POR = Object.fromEntries(P.map(p => [p.id, p]));
+const dibujo = (p, t) => DIB[p.dib](p.tonos[t][1]);
+// ---------- estado ----------
+let favs = leer('favs', []), bolsa = leer('bolsa', []), perfil = leer('perfil', null), cupon = leer('cupon', '');
+let tonoSel = {}; P.forEach(p => tonoSel[p.id] = 0);
+const filtros = { cat: 'Todo', piel: null, acabado: null, max: 40000, vegano: false, soloFavs: false, q: '' };
+function aplicarPerfil() {
+  if (!perfil) return;
+  P.forEach(p => { if (p.tonos === PIEL) tonoSel[p.id] = perfil.tono; });
+  $('#perfil').hidden = false;
+  $('#perfil').innerHTML = `<div><i style="background:${PIEL[perfil.tono][1]}"></i><span>Tu tono: <b>${PIEL[perfil.tono][0]}</b> · piel ${perfil.piel} · subtono ${perfil.subtono}. Marcamos con <b>“Ideal para vos”</b> lo que te queda mejor.</span><button class="btn btn-2" type="button" id="rehacer" style="padding:6px 14px; margin-left:auto">Rehacer test</button></div>`;
+  $('#rehacer').onclick = abrirTest;
+}
+function idealPara(p) {
+  if (!perfil) return false;
+  if (!p.piel.includes(perfil.piel)) return false;
+  if (perfil.acabado && p.acabado !== perfil.acabado && ['Rostro'].includes(p.cat)) return false;
+  if (p.cat === 'Labios') return (perfil.subtono === 'frío' && /Berry|Rosa|Rojo/.test(p.tonos.map(t => t[0]).join())) || (perfil.subtono !== 'frío');
+  return true;
+}
+// ---------- catálogo ----------
+const CATS = ['Todo', 'Rostro', 'Mejillas', 'Labios', 'Ojos', 'Cuidado', 'Accesorios'];
+function chips(id, opciones, clave) {
+  $(id).innerHTML = opciones.map(([v, n]) => `<button class="chip" type="button" data-v="${v}" aria-pressed="${filtros[clave] === v}">${n}</button>`).join('');
+  $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.v; filtros[clave] = (clave !== 'cat' && filtros[clave] === v) ? null : v; chips(id, opciones, clave); lista(); };
+}
+chips('#f-cat', CATS.map(c => [c, c]), 'cat');
+chips('#f-piel', [['seca', 'Seca'], ['mixta', 'Mixta'], ['grasa', 'Grasa'], ['normal', 'Normal']], 'piel');
+chips('#f-acabado', [['mate', 'Mate'], ['natural', 'Natural'], ['luminoso', 'Luminoso']], 'acabado');
+const sinAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function estrellas(v) { return '★★★★★'.slice(0, Math.round(v)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(v)); }
+function card(p) {
+  const t = tonoSel[p.id]; const fav = favs.includes(p.id);
+  return `<article class="card"><button class="foto" type="button" data-ver="${p.id}" aria-label="Ver ${p.n}">${dibujo(p, t)}</button>
+    <div class="insignias">${idealPara(p) ? '<span class="ins para-vos">Ideal para vos</span>' : ''}${p.kit ? '<span class="ins ins-kit">Kit −15%</span>' : ''}${p.vend > 1000 ? '<span class="ins">Más vendido</span>' : ''}</div>
+    <button class="fav" type="button" data-fav="${p.id}" aria-pressed="${fav}" aria-label="Favorito"><svg viewBox="0 0 24 24" fill="none" stroke="#3D1730" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+    <div class="info"><span class="marca">${p.marca} · ${p.cat}</span><h4>${p.n}</h4><span class="estrellas"><span>${estrellas(p.val)}</span>${p.val} (${p.rev})</span>
+      ${p.tonos.length > 1 ? `<div class="tonos">${p.tonos.map(([n, c], i) => `<button class="tono" type="button" style="background:${c}" data-tono="${p.id}:${i}" aria-pressed="${i === t}" aria-label="Tono ${n}"></button>`).join('')}</div><span class="tono-nombre">${p.tonos[t][0]}${perfil && p.tonos === PIEL && t === perfil.tono ? ' · tu tono' : ''}</span>` : `<span class="tono-nombre">${p.tonos[0][0]}</span>`}
+      <div class="fila"><span class="precio">${plata(p.p)}</span><button class="agregar" type="button" data-agregar="${p.id}">Agregar</button></div></div></article>`;
+}
+function lista() {
+  filtros.q = sinAcento(($('#q').value || $('#q2').value || '').trim());
+  let r = P.filter(p => (filtros.cat === 'Todo' || p.cat === filtros.cat) && (!filtros.piel || p.piel.includes(filtros.piel)) && (!filtros.acabado || p.acabado === filtros.acabado)
+    && p.p <= filtros.max && (!filtros.vegano || p.vegano) && (!filtros.soloFavs || favs.includes(p.id))
+    && (!filtros.q || filtros.q.split(/\s+/).every(w => sinAcento(`${p.n} ${p.cat} ${p.marca} ${p.tonos.map(t => t[0]).join(' ')} ${p.acabado}`).includes(w.replace(/s$/, '')))));
+  const o = $('#orden').value;
+  r.sort((a, b) => o === 'menor' ? a.p - b.p : o === 'mayor' ? b.p - a.p : o === 'val' ? b.val - a.val : o === 'vend' ? b.vend - a.vend : (idealPara(b) - idealPara(a)) || (b.vend - a.vend));
+  $('#titulo-lista').textContent = filtros.q ? `Resultados para “${($('#q').value || $('#q2').value).trim()}”` : filtros.cat === 'Todo' ? 'Todo el maquillaje' : filtros.cat;
+  $('#grilla').innerHTML = r.length ? r.map(card).join('') : '<p class="vacio">No encontramos productos con esos filtros. Probá sacando alguno.</p>';
+  $('#precio-max-txt').textContent = plata(filtros.max);
+}
+$('#f-precio').oninput = e => { filtros.max = +e.target.value; lista(); };
+$('#f-vegano').onchange = e => { filtros.vegano = e.target.checked; lista(); };
+$('#f-favs').onchange = e => { filtros.soloFavs = e.target.checked; lista(); };
+$('#orden').onchange = lista;
+['#q', '#q2'].forEach(s => $(s).addEventListener('input', e => { const otro = s === '#q' ? '#q2' : '#q'; $(otro).value = e.target.value; lista(); }));
+$('#abrir-filtros').onclick = () => { $('#filtros').classList.add('ver'); velo(true); };
+$('#cerrar-filtros').onclick = () => { $('#filtros').classList.remove('ver'); velo(false); };
+// ---------- interacciones ----------
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('ver'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('ver'), 2200); }
+function contadores() {
+  const nb = bolsa.reduce((s, l) => s + l.c, 0);
+  $('#n-bolsa').hidden = !nb; $('#n-bolsa').textContent = nb; $('#n-favs').hidden = !favs.length; $('#n-favs').textContent = favs.length;
+}
+function agregar(id, tono = tonoSel[id], cant = 1, kit = false) {
+  const l = bolsa.find(x => x.id === id && x.t === tono && x.kit === kit);
+  if (l) l.c += cant; else bolsa.push({ id, t: tono, c: cant, kit });
+  guardar('bolsa', bolsa); contadores();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tono]'); if (t) { const [id, i] = t.dataset.tono.split(':'); tonoSel[id] = +i; lista(); if ($('#modal').classList.contains('ver')) ficha(id); return; }
+  const f = e.target.closest('[data-fav]'); if (f) { const id = f.dataset.fav; favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id]; guardar('favs', favs); contadores(); lista(); if ($('#cajon-favs').classList.contains('ver')) pintarFavs(); toast(favs.includes(id) ? 'Guardado en favoritos' : 'Quitado de favoritos'); return; }
+  const a = e.target.closest('[data-agregar]'); if (a) { const p = POR[a.dataset.agregar]; agregar(p.id); toast(`${p.n} (${p.tonos[tonoSel[p.id]][0]}) a la bolsa`); if ($('#cajon-bolsa').classList.contains('ver')) pintarBolsa(); return; }
+  const v = e.target.closest('[data-ver]'); if (v) { ficha(v.dataset.ver); return; }
+  if (e.target.closest('[data-cerrar]') || e.target === $('#velo') || e.target === $('#modal')) cerrarTodo();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarTodo(); });
+function velo(v) { $('#velo').classList.toggle('ver', v); }
+function cerrarTodo() { document.querySelectorAll('.cajon, .modal, aside.filtros').forEach(x => x.classList.remove('ver')); velo(false); }
+// ---------- ficha ----------
+function ficha(id) {
+  const p = POR[id]; const t = tonoSel[id];
+  const dist = [5, 4, 3, 2, 1].map(s => [s, s === 5 ? .72 : s === 4 ? .19 : s === 3 ? .06 : .015]);
+  const combina = P.filter(x => x.cat !== p.cat && x.kit).slice(0, 3);
+  $('#modal-caja').innerHTML = `<button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button><div class="ficha"><div class="foto">${dibujo(p, t)}</div><div class="datos">
+    <span class="marca" style="font-size:12px; font-weight:700; color:var(--gris); text-transform:uppercase; letter-spacing:.06em">${p.marca} · ${p.cat}</span><h3>${p.n}</h3>
+    <span class="estrellas"><span>${estrellas(p.val)}</span>${p.val} de 5 · ${p.rev} reseñas</span>
+    <span class="precio" style="font-size:26px">${plata(p.p)}</span>
+    ${p.tonos.length > 1 ? `<div><b style="font-size:14px">Tono: ${p.tonos[t][0]}</b><div class="tonos" style="margin-top:6px">${p.tonos.map(([n, c], i) => `<button class="tono" type="button" style="background:${c}; width:32px; height:32px" data-tono="${p.id}:${i}" aria-pressed="${i === t}" aria-label="Tono ${n}"></button>`).join('')}</div></div>` : ''}
+    <p style="font-size:14px; color:var(--gris)">Acabado ${p.acabado}. Ideal para piel ${p.piel.join(', ')}.${p.vegano ? ' Fórmula vegana.' : ''}</p>
+    ${idealPara(p) ? '<p style="font-size:14px; font-weight:700; color:var(--ok)">✓ Según tu test, este producto es ideal para vos.</p>' : ''}
+    <button class="btn btn-1" type="button" data-agregar="${p.id}" style="justify-content:center">Agregar a la bolsa</button>
+    <div class="reseñas"><b style="font-size:15px">Lo que dicen</b>${dist.map(([s, k]) => `<div class="dist"><span>${s}★</span><i><b style="width:${k * 100}%"></b></i><span>${Math.round(k * p.rev)}</span></div>`).join('')}
+      <div class="reseña"><b>★★★★★ Cami, Quilmes</b>Me encantó la duración, me lo puse a la mañana y seguía perfecto a la noche.</div>
+      <div class="reseña"><b>★★★★☆ Flor, Lanús</b>Lindo tono y textura. Llegó rapidísimo.</div></div>
+    <div><b style="font-size:15px">Combina con</b><div class="resultado-recos">${combina.map(x => `<button class="reco" type="button" data-ver="${x.id}">${dibujo(x, tonoSel[x.id])}<br>${x.n}</button>`).join('')}</div></div>
+  </div></div>`;
+  $('#modal').classList.add('ver'); velo(true);
+}
+// ---------- test de tono ----------
+const PREG = [
+  { k: 'tono', t: '¿Cómo es tu piel?', s: 'Elegí el color más parecido al de tu cuello.', r: PIEL.map(([n, c], i) => [i, n, '', c]) },
+  { k: 'subtono', t: '¿Cómo se ven tus venas en la muñeca?', s: 'Con luz natural.', r: [['frío', 'Azuladas o violetas', 'Subtono frío'], ['cálido', 'Verdosas', 'Subtono cálido'], ['neutro', 'Una mezcla', 'Subtono neutro']] },
+  { k: 'piel', t: '¿Cómo es tu tipo de piel?', s: 'Pensá en cómo se siente al mediodía.', r: [['seca', 'Seca', 'Tirante, con zonas ásperas'], ['mixta', 'Mixta', 'Brillo solo en la zona T'], ['grasa', 'Grasa', 'Brilla en todo el rostro'], ['normal', 'Normal', 'Equilibrada']] },
+  { k: 'acabado', t: '¿Qué acabado te gusta?', s: 'Para la base.', r: [['mate', 'Mate', 'Sin brillo'], ['natural', 'Natural', 'Como tu piel, pero mejor'], ['luminoso', 'Luminoso', 'Efecto glow']] },
+];
+let respuestas = {};
+function abrirTest() { respuestas = {}; paso(0); $('#modal').classList.add('ver'); velo(true); }
+function paso(i) {
+  if (i >= PREG.length) return resultado();
+  const q = PREG[i];
+  $('#modal-caja').innerHTML = `<button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button><div class="test"><span style="font-size:13px; font-weight:700; color:var(--gris)">Paso ${i + 1} de ${PREG.length}</span><div class="progreso"><i style="width:${(i / PREG.length) * 100}%"></i></div>
+    <h3>${q.t}</h3><p style="color:var(--gris)">${q.s}</p><div class="respuestas">${q.r.map(([v, n, d, c]) => `<button class="resp" type="button" data-resp="${v}">${c ? `<i style="background:${c}"></i>` : ''}${n}${d ? `<small>${d}</small>` : ''}</button>`).join('')}</div></div>`;
+  $('#modal-caja').querySelectorAll('[data-resp]').forEach(b => b.onclick = () => { respuestas[q.k] = q.k === 'tono' ? +b.dataset.resp : b.dataset.resp; paso(i + 1); });
+}
+function resultado() {
+  perfil = respuestas; guardar('perfil', perfil); aplicarPerfil(); lista();
+  const base = perfil.piel === 'grasa' || perfil.acabado === 'mate' ? POR['base-mate'] : POR['base-seda'];
+  const labTono = perfil.subtono === 'frío' ? 2 : perfil.subtono === 'cálido' ? 4 : 1;
+  const rubTono = perfil.subtono === 'frío' ? 0 : perfil.subtono === 'cálido' ? 1 : 2;
+  const recos = [[base, perfil.tono], [POR.corrector, Math.max(0, perfil.tono - 1)], [POR.rubor, rubTono], [POR['labial-mate'], labTono]];
+  $('#modal-caja').innerHTML = `<button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button><div class="test"><div class="progreso"><i style="width:100%"></i></div>
+    <h3>Tu tono es ${PIEL[perfil.tono][0]}, con subtono ${perfil.subtono}</h3><p style="color:var(--gris)">Para piel ${perfil.piel} y acabado ${perfil.acabado}, te recomendamos:</p>
+    <div class="resultado-recos">${recos.map(([p, t]) => `<div class="reco">${dibujo(p, t)}<b style="display:block">${p.n}</b>${p.tonos[t][0]} · ${plata(p.p)}</div>`).join('')}</div>
+    <button class="btn btn-1" type="button" id="agregar-rutina">Agregar la rutina completa · ${plata(recos.reduce((s, [p]) => s + p.p, 0))}</button></div>`;
+  $('#agregar-rutina').onclick = () => { recos.forEach(([p, t]) => agregar(p.id, t)); cerrarTodo(); toast('Rutina agregada a la bolsa'); };
+}
+$('#abrir-test').onclick = abrirTest;
+// ---------- kit ----------
+let kit = [];
+function pintarKit() {
+  $('#ranuras').innerHTML = [0, 1, 2].map(i => kit[i] ? `<div class="ranura llena">${dibujo(POR[kit[i]], tonoSel[kit[i]])}<button type="button" data-quitar-kit="${i}" aria-label="Quitar">×</button></div>` : `<div class="ranura">Elegí un producto</div>`).join('');
+  $('#opciones-kit').innerHTML = P.filter(p => p.kit).map(p => `<button type="button" data-kit="${p.id}" ${kit.length >= 3 || kit.includes(p.id) ? 'disabled' : ''}>${p.n}</button>`).join('');
+  const total = kit.reduce((s, id) => s + POR[id].p, 0);
+  const b = $('#agregar-kit'); b.disabled = kit.length < 3;
+  b.textContent = kit.length < 3 ? `Elegí ${3 - kit.length} más` : `Agregar kit · ${plata(total * .85)} (antes ${plata(total)})`;
+}
+$('#opciones-kit').onclick = e => { const b = e.target.closest('[data-kit]'); if (b && kit.length < 3) { kit.push(b.dataset.kit); pintarKit(); } };
+$('#ranuras').onclick = e => { const b = e.target.closest('[data-quitar-kit]'); if (b) { kit.splice(+b.dataset.quitarKit, 1); pintarKit(); } };
+$('#agregar-kit').onclick = () => { kit.forEach(id => agregar(id, tonoSel[id], 1, true)); kit = []; pintarKit(); toast('Kit agregado con 15% off'); };
+// ---------- bolsa ----------
+const REGALO = 40000, CUPONES = { BIENVENIDA: .10 };
+function cuentas() {
+  const sub = bolsa.reduce((s, l) => s + POR[l.id].p * l.c, 0);
+  const dKit = bolsa.filter(l => l.kit).reduce((s, l) => s + POR[l.id].p * l.c * .15, 0);
+  const dCup = CUPONES[cupon] ? (sub - dKit) * CUPONES[cupon] : 0;
+  return { sub, dKit, dCup, total: sub - dKit - dCup };
+}
+function pintarBolsa() {
+  const c = $('#bolsa-cuerpo');
+  if (!bolsa.length) { c.innerHTML = '<p class="vacio">Tu bolsa está vacía.<br>¿Probaste el test de tono?</p>'; $('#bolsa-pie').innerHTML = ''; return; }
+  const k = cuentas(); const falta = Math.max(0, REGALO - k.total);
+  c.innerHTML = `<div class="regalo">${falta ? `Te faltan <b>${plata(falta)}</b> para llevarte el <b>neceser de regalo</b>.` : '🎁 <b>¡Ganaste el neceser de regalo!</b> Va con tu pedido.'}<div class="barra-p"><i style="width:${Math.min(100, k.total / REGALO * 100)}%"></i></div></div>
+    ${bolsa.map((l, i) => { const p = POR[l.id]; return `<div class="linea"><div class="mini">${dibujo(p, l.t)}</div><div><b style="font-size:14px">${p.n}</b><small>${p.tonos[l.t][0]}${l.kit ? ' · Kit −15%' : ''}</small><span class="cant"><button type="button" data-menos="${i}" aria-label="Quitar uno">−</button><span>${l.c}</span><button type="button" data-mas="${i}" aria-label="Agregar uno">+</button></span></div><b>${plata(p.p * l.c)}</b></div>`; }).join('')}
+    <div class="cupon"><input id="cupon" placeholder="Código de descuento" value="${cupon}" aria-label="Código de descuento"><button class="btn btn-2" type="button" id="aplicar" style="padding:8px 14px">Aplicar</button></div>
+    <p style="font-size:12px; color:var(--gris); margin-top:-6px">Probá con BIENVENIDA</p>
+    <div class="totales"><div><span>Subtotal</span><span>${plata(k.sub)}</span></div>${k.dKit ? `<div class="desc"><span>Descuento kit</span><span>−${plata(k.dKit)}</span></div>` : ''}${k.dCup ? `<div class="desc"><span>Cupón ${cupon}</span><span>−${plata(k.dCup)}</span></div>` : ''}<div class="t"><span>Total</span><span>${plata(k.total)}</span></div></div>
+    <label class="campo">Nombre<input id="b-nombre" autocomplete="name"></label>
+    <label class="campo">Entrega<select id="b-entrega"><option>Envío a domicilio</option><option>Retiro en el showroom</option></select></label>`;
+  $('#bolsa-pie').innerHTML = `<button class="btn wa" type="button" id="comprar">Finalizar compra por WhatsApp</button>`;
+  c.onclick = e => { const m = e.target.closest('[data-mas]'), n = e.target.closest('[data-menos]');
+    if (m) bolsa[+m.dataset.mas].c++; if (n) { const i = +n.dataset.menos; bolsa[i].c--; if (!bolsa[i].c) bolsa.splice(i, 1); }
+    if (m || n) { guardar('bolsa', bolsa); contadores(); pintarBolsa(); } };
+  $('#aplicar').onclick = () => { const v = $('#cupon').value.trim().toUpperCase(); if (CUPONES[v]) { cupon = v; guardar('cupon', v); toast('Cupón aplicado'); } else { cupon = ''; guardar('cupon', ''); toast('Ese código no existe'); } pintarBolsa(); };
+  $('#comprar').onclick = () => { const n = $('#b-nombre').value.trim(); if (!n) { $('#b-nombre').focus(); $('#b-nombre').style.borderColor = '#D9897A'; return; }
+    const msg = ['[Demo] Hola Rubor Studio! Quiero comprar:', ...bolsa.map(l => `• ${l.c} × ${POR[l.id].n} (${POR[l.id].tonos[l.t][0]})${l.kit ? ' [kit]' : ''}`), '', `Total: ${plata(k.total)}${cupon ? ` (cupón ${cupon})` : ''}`, k.total >= REGALO ? 'Con neceser de regalo 🎁' : '', `Entrega: ${$('#b-entrega').value}`, `Nombre: ${n}`].filter(Boolean).join('\n');
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener'); };
+}
+function pintarFavs() {
+  $('#favs-cuerpo').innerHTML = favs.length ? favs.map(id => { const p = POR[id]; return `<div class="linea"><div class="mini">${dibujo(p, tonoSel[id])}</div><div><b style="font-size:14px">${p.n}</b><small>${plata(p.p)}</small></div><button class="agregar" type="button" data-agregar="${id}">Agregar</button></div>`; }).join('') : '<p class="vacio">Tocá el corazón de un producto para guardarlo acá.</p>';
+}
+$('#abrir-bolsa').onclick = () => { pintarBolsa(); $('#cajon-bolsa').classList.add('ver'); velo(true); };
+$('#abrir-favs').onclick = () => { pintarFavs(); $('#cajon-favs').classList.add('ver'); velo(true); };
+// ---------- turnos ----------
+const SERV = [['social', 'Maquillaje social', 'Fiestas y eventos · 60 min', 28000], ['novias', 'Novias', 'Con prueba previa · 90 min', 65000], ['clase', 'Clase de automaquillaje', 'Aprendé a hacerlo vos · 90 min', 35000]];
+let turno = { serv: 'social', dia: null, hora: null };
+$('#servicios').innerHTML = SERV.map(([v, n, d, p], i) => `<label><span><input type="radio" name="serv" value="${v}" ${i === 0 ? 'checked' : ''} style="accent-color:var(--ciruela); margin-right:8px">${n}<small>${d}</small></span><span>${plata(p)}</span></label>`).join('');
+$('#servicios').onchange = e => { turno.serv = e.target.value; botonReserva(); };
+const DIAS_C = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const proximos = []; for (let i = 1; proximos.length < 12; i++) { const d = new Date(); d.setDate(d.getDate() + i); if (d.getDay() !== 0) proximos.push(d); }
+$('#dias').innerHTML = proximos.map((d, i) => `<button class="dia" type="button" data-dia="${i}" aria-pressed="false">${DIAS_C[d.getDay()]}<b>${d.getDate()}</b></button>`).join('');
+$('#dias').onclick = e => { const b = e.target.closest('[data-dia]'); if (!b) return; turno.dia = +b.dataset.dia; turno.hora = null; $('#dias').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); horas(); };
+function horas() {
+  const d = proximos[turno.dia]; const slots = d.getDay() === 6 ? ['10:00', '11:30', '13:00', '14:30'] : ['10:00', '11:30', '13:00', '15:00', '16:30', '18:00'];
+  $('#horas').innerHTML = slots.map((h, i) => { const ocupado = (d.getDate() * 7 + i * 3) % 5 === 0; return `<button class="hora" type="button" data-hora="${h}" ${ocupado ? 'disabled aria-label="' + h + ' ocupado"' : ''} aria-pressed="${turno.hora === h}">${h}</button>`; }).join('');
+  botonReserva();
+}
+$('#horas').onclick = e => { const b = e.target.closest('[data-hora]'); if (!b || b.disabled) return; turno.hora = b.dataset.hora; $('#horas').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); botonReserva(); };
+function botonReserva() { const b = $('#reservar'); const ok = turno.dia !== null && turno.hora; b.disabled = !ok; b.textContent = ok ? `Reservar ${DIAS_C[proximos[turno.dia].getDay()]} ${proximos[turno.dia].getDate()} a las ${turno.hora}` : 'Elegí día y horario'; }
+$('#reservar').onclick = () => { const s = SERV.find(x => x[0] === turno.serv); const d = proximos[turno.dia];
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`[Demo] Hola Rubor Studio! Quiero reservar: ${s[1]} (${plata(s[3])}) el ${DIAS_C[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1} a las ${turno.hora}.`)}`, '_blank', 'noopener'); };
+// ---------- inicio ----------
+$('#vitrina').innerHTML = `<div style="position:absolute; width:46%; left:6%; top:20%">${DIB.labial('#B3202E')}</div><div style="position:absolute; width:44%; right:4%; top:10%">${DIB.base('#D9AE8C')}</div><div style="position:absolute; width:46%; left:27%; bottom:6%">${DIB.polvo('#E79AA5')}</div>`;
+aplicarPerfil(); lista(); pintarKit(); contadores();
+</script>
+</body>
+</html>

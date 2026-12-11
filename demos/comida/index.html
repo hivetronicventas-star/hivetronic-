@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa Sur | Hamburguesas a la parrilla</title>
+<meta name="description" content="Página de ejemplo, nivel Pro: menú online con carrito, delivery o retiro y pedido por WhatsApp.">
+<style>
+  @font-face { font-family: 'Bricolage'; src: url('titulos.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+  :root { --tinta: #1B1A17; --mostaza: #F6C445; --aji: #E4402B; --hoja: #2F7D4A; --papel: #FFFDF7; --gris: #6B665E; --linea: #ECE6D8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--papel); color: var(--tinta); line-height: 1.45; padding-bottom: 90px; }
+  h1, h2, h3, .logo, .precio, .total-n { font-family: 'Bricolage', system-ui, sans-serif; }
+  button { font: inherit; cursor: pointer; }
+  .demo { background: var(--tinta); color: #fff; font-size: 13px; text-align: center; padding: 8px 12px; }
+  .demo a { color: var(--mostaza); font-weight: 700; }
+  header { position: sticky; top: 0; z-index: 20; background: var(--tinta); color: #fff; }
+  .barra { max-width: 1100px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; }
+  .logo { font-size: 26px; font-weight: 800; letter-spacing: -.03em; color: var(--mostaza); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .logo svg { width: 30px; height: 30px; }
+  .estado { margin-left: auto; font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .estado i { width: 9px; height: 9px; border-radius: 50%; background: #5BD38A; box-shadow: 0 0 0 4px rgba(91,211,138,.2); }
+  .estado.cerrado i { background: var(--aji); box-shadow: 0 0 0 4px rgba(228,64,43,.25); }
+  .portada { background: var(--mostaza); overflow: hidden; }
+  .portada .in { max-width: 1100px; margin: 0 auto; padding: 44px 20px 36px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; }
+  h1 { font-size: clamp(38px, 6vw, 68px); line-height: .95; letter-spacing: -.04em; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--aji); }
+  .portada p { font-size: 18px; margin-top: 16px; max-width: 34ch; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .chips span { background: var(--tinta); color: #fff; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; }
+  .portada .heroe { position: relative; }
+  .portada .heroe svg { width: 100%; max-width: 420px; display: block; margin: 0 auto; transform: rotate(-6deg); filter: drop-shadow(0 22px 0 rgba(27,26,23,.15)); }
+  .sello { position: absolute; top: 6%; right: 4%; width: 118px; height: 118px; border-radius: 50%; background: var(--aji); color: #fff; display: grid; place-content: center; text-align: center; font-family: 'Bricolage'; font-weight: 800; line-height: 1; transform: rotate(10deg); border: 3px dashed rgba(255,255,255,.6); }
+  .sello b { font-size: 30px; } .sello small { font-size: 12px; font-weight: 600; }
+  .promo { background: var(--aji); color: #fff; }
+  .promo div { max-width: 1100px; margin: 0 auto; padding: 12px 20px; font-weight: 600; display: flex; gap: 10px; align-items: center; }
+  .promo b { font-family: 'Bricolage'; background: #fff; color: var(--aji); padding: 2px 10px; border-radius: 6px; }
+  .cats { position: sticky; top: 58px; z-index: 15; background: var(--papel); border-bottom: 2px solid var(--tinta); }
+  .cats div { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .cats a { flex: none; text-decoration: none; color: var(--tinta); font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--tinta); }
+  .cats a.activa { background: var(--tinta); color: var(--mostaza); }
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 40px; }
+  .seccion { padding-top: 34px; scroll-margin-top: 120px; }
+  h2 { font-size: 34px; letter-spacing: -.03em; font-weight: 800; margin-bottom: 14px; display: flex; align-items: baseline; gap: 10px; }
+  h2 small { font-family: system-ui; font-size: 14px; color: var(--gris); font-weight: 500; letter-spacing: 0; }
+  .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .item { background: #fff; border: 2px solid var(--tinta); border-radius: 18px; padding: 14px; display: grid; grid-template-columns: 104px 1fr; gap: 14px; box-shadow: 4px 4px 0 var(--tinta); }
+  .item .dib { background: #FFF3CC; border-radius: 12px; display: grid; place-items: center; aspect-ratio: 1; }
+  .item .dib svg { width: 84%; }
+  .item h3 { font-size: 19px; letter-spacing: -.02em; line-height: 1.1; }
+  .item p { font-size: 14px; color: var(--gris); margin: 4px 0 8px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 6px; background: #F1ECE0; }
+  .tag.veggie { background: #DDF1E4; color: var(--hoja); } .tag.picante { background: #FBE0DC; color: var(--aji); } .tag.nuevo { background: var(--mostaza); }
+  .pie-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .precio { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  select { font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 8px; border: 1.5px solid var(--linea); background: #fff; max-width: 100%; }
+  .agregar { background: var(--tinta); color: var(--mostaza); border: 0; border-radius: 999px; padding: 9px 16px; font-weight: 800; font-size: 14px; }
+  .agregar:hover { background: var(--aji); color: #fff; }
+  .stepper { display: inline-flex; align-items: center; border: 2px solid var(--tinta); border-radius: 999px; overflow: hidden; }
+  .stepper button { width: 34px; height: 34px; border: 0; background: var(--mostaza); font-weight: 800; font-size: 18px; }
+  .stepper span { min-width: 30px; text-align: center; font-weight: 800; }
+  .horarios { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .caja { background: #fff; border: 2px solid var(--tinta); border-radius: 18px; padding: 18px; }
+  .caja h3 { font-size: 22px; margin-bottom: 8px; }
+  .caja table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .caja td { padding: 6px 0; border-bottom: 1px dashed var(--linea); }
+  .caja td:last-child { text-align: right; color: var(--gris); }
+  .caja tr.hoy td { font-weight: 800; color: var(--tinta); }
+  .barra-pedido { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%) translateY(140%); width: min(560px, calc(100% - 24px)); background: var(--aji); color: #fff; border: 0; border-radius: 999px; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 16px; box-shadow: 0 12px 30px rgba(228,64,43,.4); transition: transform .3s; z-index: 30; }
+  .barra-pedido.ver { transform: translateX(-50%) translateY(0); }
+  .barra-pedido .total-n { font-size: 20px; }
+  .velo { position: fixed; inset: 0; background: rgba(27,26,23,.5); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 40; }
+  .velo.ver { opacity: 1; pointer-events: auto; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(440px, 100%); background: var(--papel); z-index: 50; transform: translateX(100%); transition: transform .3s; display: flex; flex-direction: column; border-left: 2px solid var(--tinta); }
+  .panel.ver { transform: none; }
+  .panel header { position: static; display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; }
+  .panel header h2 { color: var(--mostaza); font-size: 26px; margin: 0; }
+  .panel header button { background: none; border: 0; color: #fff; font-size: 28px; line-height: 1; }
+  .panel .cuerpo { flex: 1; overflow-y: auto; padding: 16px 20px; }
+  .linea { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--linea); }
+  .linea small { display: block; color: var(--gris); }
+  .modo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+  .modo label { border: 2px solid var(--tinta); border-radius: 14px; padding: 10px 12px; font-weight: 700; display: flex; gap: 8px; align-items: center; }
+  .modo label:has(input:checked) { background: var(--tinta); color: var(--mostaza); }
+  .campo { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; }
+  .campo input, .campo textarea, .campo select { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; border: 2px solid var(--linea); border-radius: 10px; font: inherit; font-size: 15px; background: #fff; }
+  .campo input:focus, .campo textarea:focus { border-color: var(--tinta); outline: none; }
+  .totales { margin-top: 16px; font-size: 15px; }
+  .totales div { display: flex; justify-content: space-between; padding: 4px 0; }
+  .totales .t { font-family: 'Bricolage'; font-size: 26px; font-weight: 800; border-top: 2px solid var(--tinta); margin-top: 6px; padding-top: 8px; }
+  .panel footer { padding: 16px 20px; border-top: 2px solid var(--tinta); }
+  .enviar { width: 100%; background: #1F8B4C; color: #fff; border: 0; border-radius: 999px; padding: 16px; font-weight: 800; font-size: 17px; }
+  .aviso-cerrado { background: #FBE0DC; color: var(--aji); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .vacio { text-align: center; color: var(--gris); padding: 40px 0; }
+  .pie { text-align: center; font-size: 13px; color: var(--gris); padding: 30px 20px; }
+  @media (max-width: 760px) {
+    .portada .in { grid-template-columns: 1fr; padding-top: 28px; }
+    .portada .heroe svg { max-width: 300px; }
+    .sello { width: 96px; height: 96px; } .sello b { font-size: 24px; }
+    .items { grid-template-columns: 1fr; }
+    .horarios { grid-template-columns: 1fr; }
+    .estado .texto-largo { display: none; }
+  }
+  :focus-visible { outline: 3px solid var(--aji); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<p class="demo"><a href="../#pro" style="color:inherit; font-weight:inherit">Página de ejemplo · Nivel Pro</a>. ¿Querés una así? <a href="https://wa.me/5491164444757?text=Hola!%20Vi%20la%20p%C3%A1gina%20de%20ejemplo%20Pro%20y%20quiero%20una%20P%C3%81GINA%20WEB" target="_blank" rel="noopener">Escribime</a></p>
+<header>
+  <div class="barra">
+    <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 5 9 8 9 15a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 5 3 5-1-5 0-9 2-12z" fill="#E4402B"/><path d="M16 14c2 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 2 2 2-1-2 0-4 0-6z" fill="#F6C445"/></svg>Brasa Sur</a>
+    <span class="estado" id="estado"><i></i><span id="estado-txt">…</span></span>
+  </div>
+</header>
+<section class="portada"><div class="in">
+  <div>
+    <h1>Hamburguesas <em>a la parrilla</em> y papas como tienen que ser.</h1>
+    <p>Pedí online en dos minutos y te lo llevamos caliente, o pasalo a buscar.</p>
+    <div class="chips"><span>Delivery en zona sur</span><span>Retiro en el local</span><span>Opciones veggie</span></div>
+  </div>
+  <div class="heroe" id="heroe"><div class="sello"><b>-15%</b><small>retirando</small></div></div>
+</div></section>
+<div class="promo"><div><b id="promo-dia">Hoy</b><span id="promo-txt"></span></div></div>
+<nav class="cats" aria-label="Categorías del menú"><div id="cats"></div></nav>
+<main>
+  <div id="menu"></div>
+  <div class="horarios">
+    <div class="caja"><h3>Horarios</h3><table id="tabla-horarios"></table></div>
+    <div class="caja"><h3>Dónde estamos</h3><p style="font-size:15px">Zona sur, Buenos Aires.<br>Delivery hasta 5 km con costo fijo de envío.<br>Retirando en el local tenés 15% de descuento.</p><p style="margin-top:10px; font-size:15px"><b>WhatsApp:</b> 11 6444-4757</p></div>
+  </div>
+</main>
+<p class="pie">© Brasa Sur · Marca ficticia para mostrar un ejemplo de página web</p>
+
+<button class="barra-pedido" id="barra" type="button" aria-label="Ver mi pedido"><span id="barra-cant">Ver pedido</span><span class="total-n" id="barra-total"></span></button>
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" aria-label="Tu pedido">
+  <header><h2>Tu pedido</h2><button type="button" id="cerrar" aria-label="Cerrar">×</button></header>
+  <div class="cuerpo" id="cuerpo"></div>
+  <footer id="pie-panel"></footer>
+</aside>
+
+<script>
+const WA = '5491164444757';
+const ENVIO = 1800, DESC_RETIRO = .15;
+const plata = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+// ---------- dibujos ----------
+const D = {
+  burger: (q = 'cheddar', extra = '') => `<svg viewBox="0 0 120 100" aria-hidden="true">
+    <path d="M14 46c0-22 20-34 46-34s46 12 46 34z" fill="#E9A23B" stroke="#1B1A17" stroke-width="3"/>
+    ${[[34, 26], [52, 20], [70, 24], [86, 32], [44, 36], [64, 34]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="1.6" fill="#FFF3CC"/>`).join('')}
+    <path d="M10 50c8-6 12 4 20-2s12 4 20-2 12 4 20-2 12 4 20-2 12 4 20 0v6H10z" fill="#58A55C" stroke="#1B1A17" stroke-width="2.5"/>
+    ${q === 'veggie' ? '' : `<path d="M14 56h92l-8 12-8-6-10 10-10-8-10 8-10-8-8 6z" fill="${q === 'cheddar' ? '#F6C445' : '#F1E3B5'}" stroke="#1B1A17" stroke-width="2.5"/>`}
+    ${extra === 'bacon' ? '<path d="M18 62c10-4 14 4 24 0s14 4 24 0 14 4 24 0 10 2 12 0" fill="none" stroke="#C0392B" stroke-width="5" stroke-linecap="round"/>' : ''}
+    <rect x="12" y="62" width="96" height="14" rx="7" fill="${q === 'veggie' ? '#7A9A4A' : '#6B3A1E'}" stroke="#1B1A17" stroke-width="3"/>
+    <path d="M14 78h92c0 8-8 12-20 12H34c-12 0-20-4-20-12z" fill="#E9A23B" stroke="#1B1A17" stroke-width="3"/></svg>`,
+  papas: (salsa) => `<svg viewBox="0 0 120 100" aria-hidden="true">
+    ${[[36, 10], [46, 4], [56, 8], [66, 2], [76, 8], [86, 12], [41, 16], [71, 14]].map(([x, y]) => `<rect x="${x}" y="${y}" width="9" height="50" rx="2" fill="#F6C445" stroke="#1B1A17" stroke-width="2"/>`).join('')}
+    ${salsa ? '<path d="M34 40c8-8 14 2 22-4s14 4 22-2 12 2 10 8H34z" fill="#F28C28" stroke="#1B1A17" stroke-width="2"/>' : ''}
+    <path d="M30 42h60l-8 52H38z" fill="#E4402B" stroke="#1B1A17" stroke-width="3"/><path d="M48 62l6 8 12-14" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round"/></svg>`,
+  aros: () => `<svg viewBox="0 0 120 100" aria-hidden="true">${[[40, 58], [70, 48], [58, 72], [86, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#1B1A17" stroke-width="14"/><circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#E9A23B" stroke-width="9"/>`).join('')}</svg>`,
+  nuggets: () => `<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="74" rx="48" ry="14" fill="#fff" stroke="#1B1A17" stroke-width="3"/>${[[38, 58], [60, 54], [82, 60], [50, 70], [72, 70]].map(([x, y], i) => `<path d="M${x - 14} ${y}c0-10 8-14 14-14s14 6 12 14-8 10-14 10-12-2-12-10z" fill="#D9892B" stroke="#1B1A17" stroke-width="2.5"/>`).join('')}</svg>`,
+  vaso: (c) => `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M66 4l-6 16" stroke="#1B1A17" stroke-width="4" stroke-linecap="round"/><path d="M36 20h48l-6 74H42z" fill="${c}" stroke="#1B1A17" stroke-width="3"/><path d="M34 20h52v8H34z" fill="#fff" stroke="#1B1A17" stroke-width="3"/><circle cx="52" cy="50" r="3" fill="#fff" opacity=".7"/><circle cx="64" cy="64" r="2" fill="#fff" opacity=".7"/></svg>`,
+  cerveza: () => `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M36 22h44v70H36z" fill="#F6C445" stroke="#1B1A17" stroke-width="3"/><path d="M80 36h10a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H80" fill="none" stroke="#1B1A17" stroke-width="4"/><path d="M32 22c0-10 10-12 14-8 4-6 14-6 18 0 6-4 16-2 16 8z" fill="#fff" stroke="#1B1A17" stroke-width="3"/></svg>`,
+  brownie: () => `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M20 50l40-18 40 18-40 18z" fill="#7A4A2A" stroke="#1B1A17" stroke-width="3"/><path d="M20 50v22l40 18 40-18V50l-40 18z" fill="#5A341C" stroke="#1B1A17" stroke-width="3"/><path d="M40 46c6-6 12 4 20-2s12 2 18 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+  helado: () => `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M42 50l18 46 18-46z" fill="#E9A23B" stroke="#1B1A17" stroke-width="3"/><circle cx="50" cy="40" r="16" fill="#F4B6C2" stroke="#1B1A17" stroke-width="3"/><circle cx="70" cy="40" r="16" fill="#FFF3CC" stroke="#1B1A17" stroke-width="3"/><circle cx="60" cy="24" r="14" fill="#7A4A2A" stroke="#1B1A17" stroke-width="3"/></svg>`,
+};
+// ---------- menú ----------
+const MENU = [
+  ['hamburguesas', 'Hamburguesas', 'Con papas incluidas', [
+    { id: 'clasica', n: 'La Clásica', d: 'Medallón a la parrilla, cheddar, lechuga, tomate y salsa de la casa.', p: 9800, dib: D.burger('cheddar'), op: true, tags: [] },
+    { id: 'baconera', n: 'Baconera', d: 'Doble cheddar, panceta crocante, cebolla caramelizada y barbacoa.', p: 11900, dib: D.burger('cheddar', 'bacon'), op: true, tags: ['nuevo'] },
+    { id: 'picante', n: 'La Picante', d: 'Pepper jack, jalapeños, cebolla morada y mayo de chipotle.', p: 11200, dib: D.burger('jack'), op: true, tags: ['picante'] },
+    { id: 'veggie', n: 'Garbanzo Burger', d: 'Medallón de garbanzos y quinoa, palta, rúcula y tomate.', p: 10400, dib: D.burger('veggie'), op: false, tags: ['veggie'] },
+  ]],
+  ['papas', 'Papas y para compartir', 'Para picar', [
+    { id: 'papas', n: 'Papas rústicas', d: 'Con cáscara, sal de mar y romero.', p: 4900, dib: D.papas(false), tags: ['veggie'] },
+    { id: 'cheddar', n: 'Papas cheddar y panceta', d: 'Bañadas en cheddar con panceta y verdeo.', p: 6900, dib: D.papas(true), tags: [] },
+    { id: 'aros', n: 'Aros de cebolla', d: 'Rebozado crocante con dip de barbacoa.', p: 5600, dib: D.aros(), tags: ['veggie'] },
+    { id: 'nuggets', n: 'Nuggets caseros (8)', d: 'De pollo, con mostaza y miel.', p: 6200, dib: D.nuggets(), tags: [] },
+  ]],
+  ['bebidas', 'Bebidas', '', [
+    { id: 'gaseosa', n: 'Gaseosa 500 ml', d: 'Cola, lima limón o naranja.', p: 2500, dib: D.vaso('#5A2A1A'), tags: [] },
+    { id: 'limonada', n: 'Limonada de la casa', d: 'Con menta y jengibre.', p: 3400, dib: D.vaso('#F6E27A'), tags: ['veggie'] },
+    { id: 'birra', n: 'Cerveza artesanal', d: 'Pinta de rubia, roja o IPA.', p: 4200, dib: D.cerveza(), tags: [] },
+  ]],
+  ['postres', 'Postres', '', [
+    { id: 'brownie', n: 'Brownie con nueces', d: 'Tibio, con dulce de leche.', p: 4400, dib: D.brownie(), tags: [] },
+    { id: 'helado', n: 'Cucurucho triple', d: 'Chocolate, frutilla y crema americana.', p: 3900, dib: D.helado(), tags: ['nuevo'] },
+  ]],
+];
+const ITEMS = Object.fromEntries(MENU.flatMap(([, , , its]) => its.map(i => [i.id, i])));
+const PROMOS = ['Domingo: postre gratis en pedidos de más de $ 25.000', 'Lunes: cerrado, ¡nos vemos el martes!', 'Martes: 2x1 en papas rústicas', 'Miércoles: limonada de regalo con cada combo', 'Jueves: 20% off en la Garbanzo Burger', 'Viernes: aros de cebolla a mitad de precio', 'Sábado: cerveza artesanal 2x1 de 19 a 21 h'];
+const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const HORARIO = { 0: [[12, 15.5], [19, 23.5]], 1: [], 2: [[19, 23.5]], 3: [[19, 23.5]], 4: [[19, 23.5]], 5: [[19, 24]], 6: [[12, 15.5], [19, 24]] };
+const hhmm = h => `${Math.floor(h) % 24}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+function estadoAhora(d = new Date()) {
+  const h = d.getHours() + d.getMinutes() / 60, dia = d.getDay();
+  const tramo = HORARIO[dia].find(([a, b]) => h >= a && h < b);
+  if (tramo) return { abierto: true, txt: `Abierto ahora`, extra: `cierra ${hhmm(tramo[1])}` };
+  for (let k = 0; k < 8; k++) {
+    const dd = (dia + k) % 7; const sig = HORARIO[dd].find(([a]) => k > 0 || a > h);
+    if (sig) return { abierto: false, txt: 'Cerrado', extra: `abre ${k === 0 ? 'hoy' : k === 1 ? 'mañana' : DIAS[dd].toLowerCase()} ${hhmm(sig[0])}` };
+  }
+}
+const est = estadoAhora();
+document.getElementById('estado').classList.toggle('cerrado', !est.abierto);
+document.getElementById('estado-txt').innerHTML = `${est.txt}<span class="texto-largo"> · ${est.extra}</span>`;
+document.getElementById('promo-dia').textContent = DIAS[new Date().getDay()];
+document.getElementById('promo-txt').textContent = PROMOS[new Date().getDay()].split(': ')[1];
+document.getElementById('heroe').insertAdjacentHTML('beforeend', D.burger('cheddar', 'bacon'));
+document.getElementById('tabla-horarios').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<tr class="${d === new Date().getDay() ? 'hoy' : ''}"><td>${DIAS[d]}</td><td>${HORARIO[d].length ? HORARIO[d].map(([a, b]) => `${hhmm(a)} a ${hhmm(b)}`).join(' y ') : 'Cerrado'}</td></tr>`).join('');
+document.getElementById('cats').innerHTML = MENU.map(([id, n]) => `<a href="#${id}">${n.split(' ')[0]}</a>`).join('');
+// ---------- carrito ----------
+let carrito = {};
+try { carrito = JSON.parse(localStorage.getItem('brasa-carrito') || '{}'); } catch (e) { carrito = {}; }
+const guardar = () => { try { localStorage.setItem('brasa-carrito', JSON.stringify(carrito)); } catch (e) {} };
+const clave = (id, op) => op ? `${id}|${op}` : id;
+const precioDe = k => { const [id, op] = k.split('|'); return ITEMS[id].p + (op === 'Doble' ? 2500 : op === 'Triple' ? 4500 : 0); };
+function menu() {
+  document.getElementById('menu').innerHTML = MENU.map(([id, n, sub, its]) => `<section class="seccion" id="${id}"><h2>${n}${sub ? `<small>${sub}</small>` : ''}</h2><div class="items">${its.map(i => {
+    const opSel = i.op ? (document.querySelector(`[data-op="${i.id}"]`)?.value || 'Simple') : null;
+    const sel = i.op ? `<select data-op="${i.id}" aria-label="Tamaño de ${i.n}">${['Simple', 'Doble', 'Triple'].map(o => `<option ${o === opSel ? 'selected' : ''}>${o}</option>`).join('')}</select>` : '';
+    const k = clave(i.id, opSel); const cant = carrito[k] || 0;
+    return `<article class="item"><div class="dib">${i.dib}</div><div><div class="tags">${i.tags.map(t => `<span class="tag ${t}">${t === 'veggie' ? 'Veggie' : t === 'picante' ? 'Picante' : 'Nuevo'}</span>`).join('')}</div><h3>${i.n}</h3><p>${i.d}</p>
+      <div class="pie-item"><span class="precio">${plata(precioDe(k))}</span>${sel}${cant ? `<span class="stepper"><button type="button" data-menos="${k}" aria-label="Quitar uno">−</button><span>${cant}</span><button type="button" data-mas="${k}" aria-label="Agregar uno">+</button></span>` : `<button class="agregar" type="button" data-mas="${k}">Agregar</button>`}</div></div></article>`;
+  }).join('')}</div></section>`).join('');
+  if (typeof obs !== 'undefined') document.querySelectorAll('.seccion').forEach(x => obs.observe(x));
+}
+function resumen() {
+  const ks = Object.keys(carrito).filter(k => carrito[k] > 0);
+  const sub = ks.reduce((s, k) => s + precioDe(k) * carrito[k], 0);
+  return { ks, sub, cant: ks.reduce((s, k) => s + carrito[k], 0) };
+}
+function barra() {
+  const r = resumen(); const b = document.getElementById('barra');
+  b.classList.toggle('ver', r.cant > 0);
+  document.getElementById('barra-cant').textContent = `Ver pedido (${r.cant})`;
+  document.getElementById('barra-total').textContent = plata(r.sub);
+}
+let modo = 'delivery';
+function panel() {
+  const r = resumen(); const c = document.getElementById('cuerpo');
+  if (!r.cant) { c.innerHTML = '<p class="vacio">Todavía no agregaste nada.<br>¡Arrancá por una hamburguesa!</p>'; document.getElementById('pie-panel').innerHTML = ''; return; }
+  const desc = modo === 'retiro' ? r.sub * DESC_RETIRO : 0, envio = modo === 'delivery' ? ENVIO : 0, total = r.sub - desc + envio;
+  const ahora = estadoAhora();
+  c.innerHTML = `${!ahora.abierto ? `<p class="aviso-cerrado">Estamos cerrados (${ahora.extra}). Podés dejar el pedido programado.</p>` : ''}
+    ${r.ks.map(k => { const [id, op] = k.split('|'); return `<div class="linea"><div><b>${carrito[k]} × ${ITEMS[id].n}</b>${op ? `<small>${op}</small>` : ''}</div><div style="text-align:right"><b>${plata(precioDe(k) * carrito[k])}</b><br><span class="stepper" style="transform:scale(.85); transform-origin:right"><button type="button" data-menos="${k}" aria-label="Quitar uno">−</button><span>${carrito[k]}</span><button type="button" data-mas="${k}" aria-label="Agregar uno">+</button></span></div></div>`; }).join('')}
+    <div class="modo" role="radiogroup" aria-label="Forma de entrega"><label><input type="radio" name="modo" value="delivery" ${modo === 'delivery' ? 'checked' : ''}> Delivery</label><label><input type="radio" name="modo" value="retiro" ${modo === 'retiro' ? 'checked' : ''}> Retiro −15%</label></div>
+    <label class="campo">Tu nombre<input id="f-nombre" autocomplete="name"></label>
+    ${modo === 'delivery' ? '<label class="campo">Dirección<input id="f-dir" autocomplete="street-address" placeholder="Calle, número, piso"></label>' : ''}
+    <label class="campo">Pago<select id="f-pago"><option>Efectivo</option><option>Transferencia</option><option>Mercado Pago</option></select></label>
+    ${!ahora.abierto ? `<label class="campo">¿Para cuándo?<select id="f-cuando"><option>Apenas abran (${ahora.extra})</option><option>Una hora después de abrir</option></select></label>` : ''}
+    <label class="campo">Aclaraciones<textarea id="f-notas" rows="2" placeholder="Sin cebolla, timbre roto…"></textarea></label>
+    <div class="totales"><div><span>Subtotal</span><span>${plata(r.sub)}</span></div>${desc ? `<div><span>Descuento retiro</span><span>−${plata(desc)}</span></div>` : ''}${envio ? `<div><span>Envío</span><span>${plata(envio)}</span></div>` : ''}<div class="t"><span>Total</span><span>${plata(total)}</span></div></div>`;
+  document.getElementById('pie-panel').innerHTML = `<button class="enviar" type="button" id="enviar">Enviar pedido por WhatsApp</button>`;
+  c.querySelectorAll('input[name="modo"]').forEach(i => i.addEventListener('change', () => { modo = i.value; panel(); }));
+  document.getElementById('enviar').onclick = () => {
+    const v = id => (document.getElementById(id) || {}).value || '';
+    if (!v('f-nombre').trim()) { document.getElementById('f-nombre').focus(); document.getElementById('f-nombre').style.borderColor = '#E4402B'; return; }
+    if (modo === 'delivery' && !v('f-dir').trim()) { document.getElementById('f-dir').focus(); document.getElementById('f-dir').style.borderColor = '#E4402B'; return; }
+    const lineas = r.ks.map(k => { const [id, op] = k.split('|'); return `• ${carrito[k]} × ${ITEMS[id].n}${op ? ` (${op})` : ''}: ${plata(precioDe(k) * carrito[k])}`; });
+    const msg = [`[Demo] Hola Brasa Sur! Quiero hacer un pedido:`, ...lineas, '', modo === 'delivery' ? `Delivery a: ${v('f-dir')}` : 'Retiro en el local (−15%)', `Pago: ${v('f-pago')}`, v('f-cuando') ? `Para: ${v('f-cuando')}` : '', v('f-notas') ? `Aclaraciones: ${v('f-notas')}` : '', `Total: ${plata(total)}`, `A nombre de: ${v('f-nombre')}`].filter(Boolean).join('\n');
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  };
+}
+function cambiar(k, d) { carrito[k] = Math.max(0, (carrito[k] || 0) + d); if (!carrito[k]) delete carrito[k]; guardar(); menu(); barra(); if (document.getElementById('panel').classList.contains('ver')) panel(); }
+document.addEventListener('click', e => {
+  const mas = e.target.closest('[data-mas]'), menos = e.target.closest('[data-menos]');
+  if (mas) cambiar(mas.dataset.mas, 1); if (menos) cambiar(menos.dataset.menos, -1);
+});
+document.addEventListener('change', e => { const s = e.target.closest('[data-op]'); if (s) menu(); });
+const abrir = v => { document.getElementById('panel').classList.toggle('ver', v); document.getElementById('velo').classList.toggle('ver', v); if (v) panel(); };
+document.getElementById('barra').onclick = () => abrir(true);
+document.getElementById('cerrar').onclick = () => abrir(false);
+document.getElementById('velo').onclick = () => abrir(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false); });
+// categoría activa al scrollear
+const obs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) document.querySelectorAll('#cats a').forEach(a => a.classList.toggle('activa', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+menu(); barra(); document.querySelectorAll('.seccion').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
