@@ -858,7 +858,7 @@
         html += s.productos
           .map((p) => `<li role="option" id="sug-${n++}" data-ir="${urlProducto(p)}" class="sug-producto">
             <span class="sug-img">${Art.producto(p)}</span>
-            <span class="sug-texto"><span class="sug-nombre">${resaltar(p.nombre, q)}</span><span class="sug-precio">${plata(p.precio)}${p.stock <= 0 ? ' <em>Sin stock</em>' : ''}</span></span>
+            <span class="sug-texto"><span class="sug-nombre">${resaltar(p.nombre, q)}</span><span class="sug-precio">${S.aConsultar(p) ? 'Precio a consultar' : plata(p.precio)}${!S.disponible(p) ? ' <em>Sin stock</em>' : ''}</span></span>
           </li>`)
           .join('');
         if (s.total) html += `<li role="option" id="sug-${n++}" data-ir="#/buscar?q=${encodeURIComponent(q)}" class="sug-todos">Ver los ${s.total} resultados para “${esc(q)}”</li>`;

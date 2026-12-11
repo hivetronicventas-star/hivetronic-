@@ -285,6 +285,8 @@ footer.pie a { display: block; padding: 2px 0; } footer.pie a:hover { color: #ff
 .solo-movil { display: none; }
 @media (max-width: 960px) {
   .listado, .ficha, .dos-col, .cuenta-grid { grid-template-columns: minmax(0, 1fr); }
+  .ficha > div:first-child { display: contents; }
+  .ficha .galeria { order: 1; } .ficha .compra { order: 2; position: static; } .ficha > div:first-child > section { order: 3; margin-top: 0; }
   .filtros { position: fixed; inset: 0 0 0 auto; width: min(340px, 90%); max-height: none; border-radius: 0; z-index: 85; transform: translateX(105%); transition: transform .3s; top: 0; }
   .filtros.ver { transform: none; }
   .compra, .resumen { position: static; }
