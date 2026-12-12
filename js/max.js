@@ -29,6 +29,7 @@
         <div class="hero-max-poster" aria-hidden="true">${iconoHex()}</div>
         <canvas id="hero-canvas" role="img" aria-label="Parlante Hivetronic en 3D: arrastralo para girarlo y tocalo para que lata más fuerte."></canvas>
         <p class="hero-max-pista" aria-hidden="true">Arrastralo para girarlo. Tocalo para el drop.</p>
+        ${lucesHTML()}
       </div>
       <div class="hero-max-texto">
         <h1 id="hero-max-titulo">Sonido que se siente.</h1>
@@ -38,11 +39,24 @@
           <a class="boton hero-boton-sec" href="#/c/parlantes">Ver parlantes</a>
         </div>
         <a class="hero-max-black" href="#/black">${iconoHex('hex-oro')}<span>Entrá a la Vitrina Black</span></a>
+        <a class="hero-max-lab" href="#/lab"><span class="hero-max-lab-ico" aria-hidden="true"></span><span>Probá el Laboratorio de sonido</span></a>
         ${botonMovimiento()}
       </div>
     </section>`;
   }
 
+  const MODOS_LUZ = [
+    { id: 'arcoiris', n: 'Arcoíris', c: 'conic-gradient(#ff2b4e, #ffd400, #2bff88, #00c8f5, #7b5cff, #ff2b4e)' },
+    { id: 'ritmo', n: 'Al ritmo', c: 'linear-gradient(135deg, #ffd400 0 50%, #7b5cff 50%)' },
+    { id: 'pulso', n: 'Pulso', c: 'radial-gradient(circle, #fff 0, #7b5cff 60%)' },
+    { id: 'violeta', n: 'Violeta', c: '#7B5CFF' }, { id: 'cian', n: 'Cian', c: '#00C8F5' }, { id: 'rojo', n: 'Rojo', c: '#FF2B4E' },
+    { id: 'amarillo', n: 'Amarillo', c: '#FFD400' }, { id: 'verde', n: 'Verde', c: '#2BFF88' }
+  ];
+  const luzGuardada = () => { try { return localStorage.getItem('hive-luz') || 'arcoiris'; } catch (e) { return 'arcoiris'; } };
+  function lucesHTML() {
+    const actual = luzGuardada();
+    return `<div class="hero-luces" role="group" aria-label="Luz del parlante"><span aria-hidden="true">Luz</span>${MODOS_LUZ.map((m) => `<button type="button" class="hero-luz" data-luz="${m.id}" aria-pressed="${m.id === actual}" aria-label="Luz: ${m.n}" title="${m.n}" style="--c:${m.c}"></button>`).join('')}</div>`;
+  }
   let hero = null;
   function iniciarHero(main) {
     const canvas = main.querySelector('#hero-canvas');
@@ -57,7 +71,7 @@
         .then((m) => {
           if (!document.contains(canvas)) return;
           salirHero();
-          hero = m.iniciar(canvas, { reducir });
+          hero = m.iniciar(canvas, { reducir, luz: luzGuardada() });
           escena.classList.add('listo');
           const quitarPista = () => escena.classList.add('usado');
           canvas.addEventListener('pointerdown', quitarPista, { once: true });
@@ -369,6 +383,14 @@
     if (a === 'abrir-asistente') { e.preventDefault(); abrirAsistente(); }
     else if (a === 'cerrar-asistente') { e.preventDefault(); cerrarAsistente(); }
     else if (a === 'activar-movimiento') { e.preventDefault(); activarMovimiento(el); }
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.hero-luz');
+    if (!b) return;
+    const m = b.dataset.luz;
+    try { localStorage.setItem('hive-luz', m); } catch (err) { /* nada */ }
+    $$('.hero-luz').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    if (hero && hero.luz) hero.luz(m);
   });
 
   // Los productos nuevos que aparecen en pantalla (filtros, carruseles) también se mueven

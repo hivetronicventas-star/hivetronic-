@@ -16,6 +16,7 @@
     const { ruta, partes, params } = rutaActual();
     // Cada pantalla recibe un contenedor nuevo (así no se acumulan eventos)
     if (window.Max) window.Max.antes();
+    if (window.Lab) window.Lab.salir();
     const viejo = $('#vista');
     const vista = document.createElement('div');
     vista.id = 'vista';
@@ -37,6 +38,7 @@
     else if (p0 === 'ayuda') window.Views.ayuda(vista);
     else if (p0 === 'arrepentimiento') window.Views.arrepentimiento(vista);
     else if (p0 === 'black' && window.Max) window.Max.black(vista);
+    else if (p0 === 'lab' && window.Lab) window.Lab.vista(vista, { params });
     else if (p0 === 'admin' && window.Admin) window.Admin.render(vista, p1, params.get('editar'));
     else if (window.Novedades && window.Novedades.rutas && typeof window.Novedades.rutas[p0] === 'function') window.Novedades.rutas[p0](vista, { partes, params, ruta });
     else window.Views.noEncontrado(vista);

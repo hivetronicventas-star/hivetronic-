@@ -133,6 +133,7 @@
 
     main.innerHTML = `
       ${window.Max ? window.Max.heroHTML() : ''}
+      ${window.Lab ? window.Lab.tickerHTML() : ''}
 
       <ul class="beneficios">
         <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h16v13H3zM19 13h5l4 4v5h-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="23" r="2.6" fill="var(--blanco)" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="23" r="2.6" fill="var(--blanco)" stroke="currentColor" stroke-width="2"/></svg><div><strong>${window.Pricing.gratisDesde(cfg) ? 'Envío gratis' : 'Envíos'}</strong><span>${window.Pricing.gratisDesde(cfg) ? `desde ${plata(cfg.envio.gratisDesde)}` : 'a todo el país'}</span></div></li>
@@ -201,6 +202,7 @@
     `;
     iniciarCarrusel(main);
     if (window.Max) window.Max.iniciarHero(main);
+    if (window.Lab) window.Lab.iniciarTicker(main);
   }
 
   function iniciarCarrusel(main) {
@@ -942,6 +944,7 @@
     const hayOfertas = S.productos.some((p) => S.enOferta(p));
     el.innerHTML = `
       ${window.Max ? `<li><a href="#/black" class="nav-black ${ruta.startsWith('#/black') ? 'activo' : ''}">Black</a></li>` : ''}
+      ${window.Lab ? `<li><a href="#/lab" class="nav-lab ${ruta.startsWith('#/lab') ? 'activo' : ''}">Lab</a></li>` : ''}
       ${hayOfertas ? `<li><a href="#/ofertas" class="nav-oferta ${ruta.startsWith('#/ofertas') ? 'activo' : ''}">Ofertas</a></li>` : ''}
       ${S.categorias.map((c) => `<li><a href="#/c/${encodeURIComponent(c.id)}" class="${ruta.startsWith('#/c/' + c.id) ? 'activo' : ''}" style="--cat:${esc(c.color)}">${esc(c.nombre)}</a></li>`).join('')}
       <li><a href="#/todo" class="${ruta.startsWith('#/todo') ? 'activo' : ''}">Todo</a></li>`;
