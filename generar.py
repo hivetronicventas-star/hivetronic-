@@ -95,7 +95,7 @@ body{font-family:'Archivo',sans-serif;color:#fff;background:#0B0920;
 .hexa svg.h{position:absolute;inset:0;width:100%;height:100%}
 .hexa img{position:relative;max-width:86%;max-height:80%;object-fit:contain;
  filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
-.puntos{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:32px;color:#E8E4FF}
+.puntos{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:32px;color:#E8E4FF;text-align:left}
 .puntos li::before{content:"";display:inline-block;width:12px;height:12px;background:#FFD400;
  transform:rotate(45deg);margin-right:18px;vertical-align:middle}
 """
