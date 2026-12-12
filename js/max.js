@@ -13,7 +13,7 @@
   // Los productos con la etiqueta "black" (se puede cambiar desde el panel). Estos tienen foto recortada sin fondo.
   const RECORTES = new Set(['jbl-boombox-3', 'jbl-xtreme-5', 'jbl-xtreme-4', 'barra-de-sonido-jbl-cinema-sb180-2-1', 'alexa-echo-show-8', 'parlante-bluetooth-jbl-charge-6',
     'auriculares-gamer-razer-blackshark-v3', 'auriculares-bluetooth-jbl-780nc', 'torre-de-sonido-netmak-nonstop-con-microfonos', 'parlante-bluetooth-xiaomi-sound-party-50-w',
-    'joystick-ps5-dualsense-colores-especiales', 'volante-pxn-v3-pro']);
+    'joystick-ps5-dualsense-colores-especiales', 'volante-pxn-v3-pro', 'lidimi-ld-s986ac']);
   function productosBlack() {
     const marcados = S.productos.filter((p) => (p.etiquetas || []).includes('black'));
     const base = marcados.length ? marcados : [...RECORTES].map((id) => S.producto(id)).filter(Boolean);
