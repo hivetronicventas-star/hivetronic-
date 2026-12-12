@@ -1,1 +1,97 @@
 /* novedades.css — Estilos de las mejoras diarias (ver js/novedades.js). */
+
+/* ---------- 2026-12-12 · Modo rayos X en la ficha (idea: Sharge) ---------- */
+.ficha-galeria { transition: background-color .45s ease; }
+.nv-rx-boton {
+  position: absolute; top: 10px; right: 10px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px 0 12px;
+  border: 1.5px solid rgba(255, 212, 0, .55); border-radius: 999px;
+  background: rgba(23, 19, 46, .88); color: #FFD400;
+  font: 800 13px/1 'Archivo', system-ui, sans-serif; font-stretch: 112%; letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 4px 14px rgba(23, 19, 46, .25);
+}
+.nv-rx-boton:hover { background: #17132E; border-color: #FFD400; }
+.nv-rx-boton[aria-pressed="true"] { background: #FFD400; color: #17132E; border-color: #FFD400; box-shadow: 0 0 0 3px rgba(255, 212, 0, .25), 0 0 22px rgba(255, 212, 0, .45); }
+.nv-rx-on .nv-rx-boton:focus-visible { outline-color: #FFFFFF; }
+
+.ficha-galeria.nv-rx-on {
+  background:
+    radial-gradient(120% 70% at 50% 30%, rgba(59, 18, 217, .45), rgba(59, 18, 217, 0) 70%),
+    #07051A;
+}
+.nv-rx-on .ficha-imagen { position: relative; }
+.nv-rx-on .ficha-imagen > .foto, .nv-rx-on .ficha-imagen > .arte {
+  filter: grayscale(1) invert(1) sepia(1) saturate(2.6) hue-rotate(208deg) brightness(.92) contrast(1.25);
+}
+.ficha-imagen > .foto, .ficha-imagen > .arte { transition: filter .5s ease; }
+
+.nv-rx-capa {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; border-radius: 12px;
+  background-image:
+    linear-gradient(rgba(150, 130, 255, .16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 130, 255, .16) 1px, transparent 1px);
+  background-size: 100% 10%, 10% 100%;
+  box-shadow: inset 0 0 0 1px rgba(150, 130, 255, .35), inset 0 0 40px rgba(7, 5, 26, .55);
+  animation: nv-rx-entra .5s ease-out both;
+}
+.nv-rx-esq { position: absolute; width: 20px; height: 20px; border: 0 solid #FFD400; }
+.nv-rx-e1 { top: 8px; left: 8px; border-width: 3px 0 0 3px; }
+.nv-rx-e2 { top: 8px; right: 8px; border-width: 3px 3px 0 0; }
+.nv-rx-e3 { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; }
+.nv-rx-e4 { bottom: 8px; left: 8px; border-width: 0 0 3px 3px; }
+.nv-rx-mira { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid rgba(255, 212, 0, .7); border-radius: 50%; }
+.nv-rx-mira::before, .nv-rx-mira::after { content: ''; position: absolute; background: rgba(255, 212, 0, .7); }
+.nv-rx-mira::before { left: 50%; top: -9px; bottom: -9px; width: 1.5px; margin-left: -.75px; }
+.nv-rx-mira::after { top: 50%; left: -9px; right: -9px; height: 1.5px; margin-top: -.75px; }
+.nv-rx-linea {
+  position: absolute; left: 0; right: 0; top: 0; height: 22%;
+  background: linear-gradient(to bottom, rgba(255, 212, 0, 0), rgba(255, 212, 0, .14) 85%, rgba(255, 236, 140, .95) 99%, rgba(255, 212, 0, 0));
+  transform: translateY(-100%); animation: nv-rx-barrido 2.6s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+.nv-rx-tag {
+  position: absolute; left: 34px; bottom: 9px; padding: 3px 6px; border-radius: 3px;
+  background: rgba(7, 5, 26, .78); color: #FFD400;
+  font: 700 10.5px/1.2 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: .12em;
+}
+
+.nv-rx-panel {
+  width: 100%; max-width: 480px; justify-self: center; box-sizing: border-box;
+  padding: 12px 14px 10px; border-radius: 10px;
+  background: linear-gradient(180deg, rgba(23, 19, 46, .96), rgba(10, 7, 32, .98));
+  border: 1px solid rgba(150, 130, 255, .38);
+  color: #E9E5FF; font-family: 'Archivo', system-ui, sans-serif;
+  box-shadow: 0 0 0 1px rgba(7, 5, 26, .6), 0 10px 30px rgba(7, 5, 26, .35);
+}
+.nv-rx-panel[hidden] { display: none; }
+.nv-rx-cab {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 6px;
+  font-size: 11.5px; font-weight: 800; font-stretch: 85%; letter-spacing: .14em; text-transform: uppercase; color: #CFC7FF;
+}
+.nv-rx-punto { width: 8px; height: 8px; border-radius: 50%; background: #FFD400; box-shadow: 0 0 8px #FFD400; flex: none; animation: nv-rx-titila 1.2s steps(2, jump-none) infinite; }
+.nv-rx-cuenta { margin-left: auto; color: #FFD400; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: .06em; }
+.nv-rx-lista { margin: 0; display: grid; }
+.nv-rx-fila {
+  display: grid; grid-template-columns: minmax(96px, 38%) 1fr; gap: 10px; align-items: baseline;
+  padding: 7px 0; border-top: 1px dashed rgba(150, 130, 255, .28);
+  animation: nv-rx-fila .35s ease-out both; animation-delay: calc(var(--i, 0) * 90ms);
+}
+.nv-rx-fila dt { margin: 0; display: flex; gap: 7px; align-items: baseline; font-size: 12px; font-weight: 700; font-stretch: 80%; letter-spacing: .08em; text-transform: uppercase; color: #B9AEFF; min-width: 0; overflow-wrap: anywhere; }
+.nv-rx-n { color: #7E72C9; font: 600 10.5px/1 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: 0; }
+.nv-rx-fila dd { margin: 0; min-width: 0; font-size: 15px; font-weight: 700; line-height: 1.3; color: #FFD400; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.nv-rx-val { text-shadow: 0 0 10px rgba(255, 212, 0, .35); }
+.nv-rx-pie { margin: 6px 0 0; padding-top: 7px; border-top: 1px dashed rgba(150, 130, 255, .28); font-size: 12px; color: #A9A1D6; }
+
+@keyframes nv-rx-barrido { 0% { transform: translateY(-100%); } 100% { transform: translateY(460%); } }
+@keyframes nv-rx-entra { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+@keyframes nv-rx-fila { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+@keyframes nv-rx-titila { 50% { opacity: .25; } }
+
+@media (min-width: 901px) {
+  .nv-rx-on .ficha-imagen { max-width: 400px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ficha-galeria, .ficha-imagen > .foto, .ficha-imagen > .arte { transition: none; }
+  .nv-rx-capa, .nv-rx-fila, .nv-rx-punto { animation: none; }
+  .nv-rx-linea { display: none; }
+}
