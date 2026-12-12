@@ -478,5 +478,6 @@
     if (cartel) { try { cartel.parar(); } catch (e) { /* nada */ } cartel = null; }
   }
 
-  window.Lab = { vista, salir, tickerHTML, iniciarTicker };
+  // pixeles: para reutilizar la pantalla de LEDs (crearPantalla(canvas, { filas, celda }) y textoAColumnas(texto)); audio(): AudioContext compartido
+  window.Lab = { vista, salir, tickerHTML, iniciarTicker, pixeles: { crearPantalla, textoAColumnas, colorArco }, audio, sonidos: SONIDOS };
 })();
