@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amigo invisible de Navidad</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Elegí tu nombre, girá la ruleta y descubrí a quién le tenés que regalar.">
+<meta name="description" content="La ruleta del amigo invisible de Navidad: cada uno gira una vez y la ruleta elige a quién le regala.">
 <meta property="og:title" content="Amigo invisible de Navidad">
-<meta property="og:description" content="Elegí tu nombre, girá la ruleta y descubrí a quién le tenés que regalar.">
+<meta property="og:description" content="Cada uno gira una vez y la ruleta elige a quién le regala.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hivetronicventas-star.github.io/hivetronic-/sorteo/">
 <meta property="og:image" content="https://hivetronicventas-star.github.io/hivetronic-/sorteo/compartir.png">
@@ -20,28 +20,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--red:#b3202a;--pine:#17603a;--gold:#f4c542}
+:root{--red:#b3202a;--pine:#17603a;--gold:#f4c542;--bg:#ffffff;--ink:#1d1b19;--soft:#eef4ef;--line:#dfe6e0;--mute:#5b5f5a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--red);color:#fff;font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:560px;margin:0 auto}
 button{font:inherit;min-height:44px;border-radius:999px;border:0;cursor:pointer;font-weight:800}
 button:disabled{cursor:default}
-button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{overflow-x:clip;min-height:100vh;min-height:100dvh;background-color:var(--red);background-image:radial-gradient(#ffffff30 1.5px,transparent 2.5px),radial-gradient(#ffffff1c 1px,transparent 2px);background-size:64px 64px,37px 37px;background-position:0 0,18px 22px;text-align:center;padding:clamp(24px,4vw,56px) max(5vw,16px) 40px}
-.wrap{max-width:560px;margin:0 auto}
+.top{overflow-x:clip;background-color:var(--red);background-image:radial-gradient(#ffffff30 1.5px,transparent 2.5px),radial-gradient(#ffffff1c 1px,transparent 2px);background-size:64px 64px,37px 37px;background-position:0 0,18px 22px;color:#fff;text-align:center}
 .top h1{font-size:clamp(34px,8vw,52px)}
-.lead{color:#ffe7e7;max-width:34ch;margin:10px auto 22px;font-size:17px}
-.lbl{font-weight:800;color:#fff;margin:0 0 10px;font-size:18px}
+.lead{color:#ffe7e7;max-width:36ch;margin:10px auto 22px}
+.lbl{font-size:15px;font-weight:700;color:#ffd9d9;margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.chip{background:#ffffff26;color:#fff;padding:0 20px;font-size:17px}
+.chip{background:#ffffff26;color:#fff;padding:0 18px;font-size:16px}
 .chip.on{background:var(--gold);color:#3a2a00;box-shadow:0 3px 0 #b8901c}
+.chip.done{background:transparent;color:#ffffffa8;border:1.5px dashed #ffffff66}
 .stage{position:relative;width:min(100%,400px);aspect-ratio:1;margin:30px auto 20px}
 .stage::before{content:"";position:absolute;inset:2%;border-radius:50%;box-shadow:0 18px 40px #0006}
 .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none}
@@ -59,55 +61,114 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .snd{display:block;margin:10px auto 0;background:transparent;color:#ffe7e7;font-weight:700;font-size:15px;padding:0 14px;text-decoration:underline;text-underline-offset:3px}
 .result{margin:16px auto 0;background:#fff;color:#1d1b19;border-radius:18px;padding:16px 18px;max-width:420px;font-size:18px;box-shadow:0 6px 18px #0003}
 .result span{display:block}
-.result b{display:block;color:#b3202a;font:800 clamp(30px,7vw,40px)/1.1 "Baloo 2",Nunito,sans-serif;margin-top:2px}
+.result b{display:block;color:#b3202a;font:800 clamp(28px,7vw,38px)/1.1 "Baloo 2",Nunito,sans-serif;margin-top:2px}
 .result.wait b{color:#17603a}
-.result small{display:block;color:#5b5f5a;font-size:15px;margin-top:8px}
+.result small{display:block;color:#17603a;font-weight:800;font-size:15px;margin-top:6px}
 .pop{animation:pop .45s ease-out}
 @keyframes pop{from{transform:scale(.88);opacity:.3}to{transform:none;opacity:1}}
-.note{color:#ffd9d9;font-size:14px;max-width:40ch;margin:22px auto 0}
 @media(min-width:980px){
-.wrap{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:56px;align-items:center;text-align:left}
-.wrap>*{grid-column:1}
-.stage{grid-column:2;grid-row:1/span 8;width:100%;margin:20px 0}
-.lead,.note,.result{margin-left:0}.chips{justify-content:flex-start}.spin{justify-self:start;margin-top:22px}.snd{margin-left:0;justify-self:start}
+.top .wrap{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:56px;align-items:center;text-align:left}
+.top .wrap>*{grid-column:1}
+.top .stage{grid-column:2;grid-row:1/span 8;width:100%;margin:20px 0}
+.lead{margin-left:0}.chips{justify-content:flex-start}.result{margin-left:0}.spin{justify-self:start;margin-top:22px}.snd{margin-left:0;justify-self:start}
 }
 </style>
-<main class="top">
+<header class="band top">
   <div class="wrap">
     <h1>Amigo invisible de Navidad</h1>
-    <p class="lead">Elegí tu nombre, girá la ruleta y descubrí a quién le tenés que regalar.</p>
-    <p class="lbl">¿Quién sos?</p>
+    <p class="lead">Cada uno gira una sola vez y la ruleta elige al azar a quién le regala. Nadie se saca a sí mismo y todos reciben un regalo.</p>
+    <p class="lbl">Le toca girar a</p>
     <div id="chips" class="chips"></div>
     <div id="stage" class="stage">
       <div class="pin" aria-hidden="true"><svg id="pin" viewBox="0 0 40 48"><path d="M20 46 L5 14 A17 17 0 0 1 35 14 Z" fill="#f4c542" stroke="#6e0f16" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="13" r="4.5" fill="#6e0f16"/></svg></div>
       <div class="disc"><svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Ruleta con los nombres de todos"></svg></div>
       <div class="hub" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 8l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3z" fill="#fff"/></svg></div>
     </div>
-    <button id="spin" class="spin" type="button" disabled>Primero elegí tu nombre</button>
+    <button id="spin" class="spin" type="button">Girar</button>
     <button id="snd" class="snd" type="button" aria-pressed="true">Sonido: activado</button>
-    <div id="result" class="result" aria-live="polite"><span>Tocá tu nombre arriba para empezar.</span></div>
-    <p class="note">La ruleta muestra a todos, pero nunca te toca vos mismo. El sorteo ya quedó armado para que nadie se repita y todos reciban un regalo, así que si girás de nuevo te sale la misma persona.</p>
+    <div id="result" class="result" aria-live="polite"></div>
   </div>
-</main>
+</header>
+
+<style>
+.res h2{font-size:clamp(28px,6vw,40px)}
+.count{color:var(--mute);margin:4px 0 16px}
+#list{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:center;gap:10px;padding:14px 10px;border-bottom:1px solid var(--line);font-size:19px}
+#list li.new{background:var(--soft)}
+#list li.empty{display:block;color:var(--mute);font-style:italic;font-size:16px}
+.g{font-weight:700;overflow-wrap:anywhere}
+.ar{width:36px;color:var(--red)}
+.r{font-weight:800;color:var(--pine);overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.b1{background:var(--pine);color:#fff;padding:0 22px}
+.b1:disabled{opacity:.5}
+#fb{width:100%;margin-top:12px;min-height:130px;font:16px/1.5 Nunito,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.note{color:var(--mute);font-size:14px;margin:16px 0 0}
+.opts{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
+summary{font-weight:700;color:var(--mute);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.b2{background:transparent;color:var(--ink);border:2px solid var(--line);padding:0 20px}
+.b2.warn{border-color:var(--red);color:var(--red)}
+</style>
+<section class="band res">
+  <div class="wrap">
+    <h2>Quién le regala a quién</h2>
+    <p id="count" class="count"></p>
+    <ul id="list"></ul>
+    <div class="acts">
+      <button id="copy" class="b1" type="button">Copiar para WhatsApp</button>
+    </div>
+    <textarea id="fb" readonly hidden aria-label="Resultados para copiar"></textarea>
+    <p class="note">Cada uno gira una sola vez: después de girar, su nombre queda bloqueado. La ruleta muestra a todos para darle suspenso, pero nunca cae en quien gira ni en alguien que ya tiene quién le regale. Los resultados quedan guardados en este celular.</p>
+    <details id="opts" class="opts">
+      <summary>Opciones</summary>
+      <p class="note">Esto borra todos los resultados y deja el sorteo como nuevo. Usalo solo si hicieron una prueba.</p>
+      <p><button id="reset" class="b2" type="button">Borrar el sorteo y empezar de cero</button></p>
+    </details>
+  </div>
+</section>
 
 <script>
 {
 const NAMES=['Marta','Brayan','Susan','Ramiro','Brittany'];
-const CODE='SmaHorw=';
-const KEY='amigo-invisible-navidad-2026';
+const KEY='amigo-invisible-ruleta-2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fresh=(snd=true)=>({pairs:{},order:[],last:null,sel:NAMES[0],snd});
 const pal=[['#c8262f','#fff'],['#17603a','#fff'],['#ffffff','#8f1820'],['#f4c542','#3a2a00']];
 const FONT='font-family="Baloo 2,Nunito,sans-serif" font-weight="800"';
 const SPIN_MS=6800,TURNS=7;
 const wheel=$('wheel'),pin=$('pin');
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MAP=(()=>{try{return Array.from(atob(CODE),(c,i)=>c.charCodeAt(0)^((73+i*29)%256))}catch(e){return []}})();
-const ok=MAP.length===NAMES.length&&MAP.every((r,i)=>r!==i&&r>=0&&r<NAMES.length)&&new Set(MAP).size===NAMES.length;
-let me='',seen={},snd=true,rot=0,busy=false,ac=null;
+let S=fresh(),rot=0,busy=false,armed=false,armT=0,ac=null;
 
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object'){if(NAMES.includes(d.me))me=d.me;if(d.seen&&typeof d.seen==='object')seen=d.seen;if(typeof d.snd==='boolean')snd=d.snd}}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({me,seen,snd}))}catch(e){}}
+const has=n=>Object.prototype.hasOwnProperty.call(S.pairs,n);
+const pending=()=>NAMES.filter(n=>!has(n));
+const avail=()=>{const t=Object.values(S.pairs);return NAMES.filter(n=>!t.includes(n))};
+function cands(g){
+  const rest=pending().filter(x=>x!==g),av=avail();
+  return av.filter(r=>{
+    if(r===g)return false;
+    const left=av.filter(x=>x!==r);
+    return !(rest.length===1&&left.length===1&&rest[0]===left[0]);
+  });
+}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KEY));
+    if(!d||typeof d!=='object'||!d.pairs||typeof d.pairs!=='object'||!Array.isArray(d.order))return null;
+    const ent=Object.entries(d.pairs),rs=ent.map(e=>e[1]);
+    if(!ent.every(([g,r])=>NAMES.includes(g)&&NAMES.includes(r)&&g!==r)||new Set(rs).size!==rs.length)return null;
+    d.order=d.order.filter((n,i,a)=>Object.prototype.hasOwnProperty.call(d.pairs,n)&&a.indexOf(n)===i);
+    for(const [g] of ent)if(!d.order.includes(g))d.order.push(g);
+    if(!Array.isArray(d.last))d.last=null;
+    if(typeof d.snd!=='boolean')d.snd=true;
+    if(typeof d.sel!=='string')d.sel='';
+    return d;
+  }catch(e){return null}
+}
 
 function pt(a,r){const t=a*Math.PI/180;return [(200+r*Math.sin(t)).toFixed(2),(200-r*Math.cos(t)).toFixed(2)]}
 function draw(){
@@ -124,11 +185,11 @@ function draw(){
 }
 
 function sound(){
-  if(!snd)return;
+  if(!S.snd)return;
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}
 }
 function beep(freq,dur,vol,type,when){
-  if(!snd||!ac)return;
+  if(!S.snd||!ac)return;
   try{
     const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+(when||0);
     o.type=type;o.frequency.value=freq;
@@ -152,36 +213,46 @@ function burst(){
   setTimeout(()=>box.remove(),1700);
 }
 
-function showResult(name,anim){
-  const r=$('result');r.classList.remove('wait');
-  const got=NAMES[MAP[NAMES.indexOf(name)]];
-  r.innerHTML=`<span>${esc(name)}, te toca regalarle a</span><b>${esc(got)}</b><small>Sacale una captura para no olvidarte.</small>`;
-  if(anim){r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop')}
-}
-
+const ARROW='<svg class="ar" viewBox="0 0 36 16" role="img" aria-label="le regala a"><path d="M2 8h28M23 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function render(){
-  $('chips').innerHTML=NAMES.map(n=>`<button type="button" class="chip${n===me?' on':''}" data-n="${esc(n)}" aria-pressed="${n===me}">${esc(n)}</button>`).join('');
+  const p=pending(),done=!p.length;
+  if(!S.sel||has(S.sel)||!NAMES.includes(S.sel))S.sel=p[0]||'';
+  $('chips').innerHTML=NAMES.map(n=>{
+    const d=has(n);
+    return `<button type="button" class="chip${n===S.sel?' on':''}${d?' done':''}" data-n="${esc(n)}"${d?' disabled':''} aria-pressed="${n===S.sel}">${esc(n)}${d?' ✓':''}</button>`;
+  }).join('');
   const b=$('spin');
-  if(!ok){b.textContent='El sorteo no se pudo cargar';b.disabled=true}
-  else if(busy){b.textContent='Girando…';b.disabled=true}
-  else if(!me){b.textContent='Primero elegí tu nombre';b.disabled=true}
-  else{b.textContent=seen[me]?'Girar de nuevo':`Girar, ${me}`;b.disabled=false}
-  const sb=$('snd');sb.textContent=snd?'Sonido: activado':'Sonido: apagado';sb.setAttribute('aria-pressed',String(snd));
+  b.textContent=busy?'Girando…':done?'Sorteo terminado':`Girar para ${S.sel}`;
+  b.disabled=busy||done;
+  const sb=$('snd');sb.textContent=S.snd?'Sonido: activado':'Sonido: apagado';sb.setAttribute('aria-pressed',String(S.snd));
+  const r=$('result');
+  r.classList.toggle('wait',busy);
+  if(busy)r.innerHTML=`<span>${esc(S.sel)} le regala a…</span><b>¿A quién le va a tocar?</b>`;
+  else if(S.last&&has(S.last[0]))r.innerHTML=`<span>${esc(S.last[0])} le regala a</span><b>${esc(S.last[1])}</b>${done?'<small>¡Listo! Ya están todos sorteados.</small>':`<small>Ahora le toca girar a ${esc(S.sel)}.</small>`}`;
+  else r.innerHTML=`<span>Le toca girar a</span><b>${esc(S.sel)}</b><small>Tocá el botón amarillo para empezar.</small>`;
+  $('count').textContent=`${NAMES.length-p.length} de ${NAMES.length} ya giraron`;
+  const ord=S.order.filter(has);
+  $('list').innerHTML=ord.length?ord.map((n,k)=>`<li${k===ord.length-1?' class="new"':''}><span class="g">${esc(n)}</span>${ARROW}<span class="r">${esc(S.pairs[n])}</span></li>`).join(''):'<li class="empty">Todavía no giró nadie.</li>';
+  $('copy').disabled=busy||!ord.length;
 }
 
 function spin(){
-  if(busy||!me||!ok)return;
+  if(busy)return;
+  const g=S.sel;if(!g||has(g))return;
+  const c=cands(g);if(!c.length)return;
   sound();
-  const n=NAMES.length,s=360/n,i=MAP[NAMES.indexOf(me)],who=me;
+  const pick=c[Math.floor(Math.random()*c.length)];
+  const n=NAMES.length,s=360/n,i=NAMES.indexOf(pick);
   const target=-(i*s+s/2+(Math.random()-.5)*s*.7);
   const from=rot,still=calm();
   const to=from+(((target-from)%360)+360)%360+(still?0:360*TURNS);
-  busy=true;render();
-  const r=$('result');r.classList.add('wait');
-  r.innerHTML=`<span>${esc(who)} le regala a…</span><b>¿A quién le va a tocar?</b>`;
+  busy=true;$('fb').hidden=true;render();
   const finish=()=>{
     rot=to;wheel.style.transform=`rotate(${to}deg)`;
-    busy=false;seen[who]=true;save();render();showResult(who,true);burst();chime();
+    S.pairs[g]=pick;S.order.push(g);S.last=[g,pick];busy=false;S.sel=pending()[0]||'';
+    save();render();
+    const r=$('result');r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop');
+    burst();chime();
   };
   if(still){setTimeout(finish,60);return}
   const t0=performance.now();let last=-1;
@@ -196,18 +267,31 @@ function spin(){
 }
 
 $('chips').addEventListener('click',e=>{
-  const b=e.target.closest('.chip');if(!b||busy)return;
-  me=b.dataset.n;save();render();
-  const r=$('result');r.classList.remove('wait');
-  if(seen[me])showResult(me,false);
-  else r.innerHTML=`<span>¡Hola, ${esc(me)}!</span><b>Ahora tocá Girar</b>`;
+  const b=e.target.closest('.chip');if(!b||b.disabled||busy)return;
+  S.sel=b.dataset.n;save();render();
 });
 $('spin').addEventListener('click',spin);
-$('snd').addEventListener('click',()=>{snd=!snd;if(snd){sound();beep(1400,.035,.1,'square')}save();render()});
+$('snd').addEventListener('click',()=>{S.snd=!S.snd;if(S.snd){sound();beep(1400,.035,.1,'square')}save();render()});
+$('copy').addEventListener('click',async()=>{
+  const b=$('copy'),t='Amigo invisible de Navidad\n'+S.order.filter(has).map(n=>`${n} le regala a ${S.pairs[n]}`).join('\n');
+  try{await navigator.clipboard.writeText(t);b.textContent='¡Copiado!';setTimeout(()=>{b.textContent='Copiar para WhatsApp'},1800)}
+  catch(e){const a=$('fb');a.hidden=false;a.value=t;a.focus();a.select()}
+});
+$('reset').addEventListener('click',()=>{
+  const b=$('reset');if(busy)return;
+  if(!armed){
+    armed=true;b.classList.add('warn');b.textContent='¿Seguro? Se borra todo. Tocá de nuevo';
+    clearTimeout(armT);armT=setTimeout(()=>{armed=false;b.classList.remove('warn');b.textContent='Borrar el sorteo y empezar de cero'},4000);
+    return;
+  }
+  armed=false;clearTimeout(armT);b.classList.remove('warn');b.textContent='Borrar el sorteo y empezar de cero';
+  S=fresh(S.snd);$('fb').hidden=true;save();render();
+  $('opts').removeAttribute('open');
+  window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});
+});
 
-load();draw();render();
-if(me&&seen[me]&&ok)showResult(me,false);
-else if(me)$('result').innerHTML=`<span>¡Hola, ${esc(me)}!</span><b>Ahora tocá Girar</b>`;
+S=load()||fresh();
+draw();render();
 }
 </script>
 </body>
