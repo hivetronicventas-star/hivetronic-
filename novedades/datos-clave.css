@@ -1,0 +1,13 @@
+/* novedades/datos-clave.css — Datos clave en las tarjetas (2026-12-13, idea: Anker). */
+.nv-dc { display: flex; flex-wrap: wrap; gap: 4px; margin: 1px 0 2px; min-width: 0; }
+.nv-dc-chip {
+  display: inline-flex; align-items: center; min-height: 22px; padding: 2px 7px; box-sizing: border-box; max-width: 100%;
+  border-radius: 6px; border: 1px solid rgba(59, 18, 217, .22); background: #F3F0FF; color: #2E0EAE;
+  font-size: 12px; font-weight: 800; font-stretch: 86%; line-height: 1.15; letter-spacing: .01em; font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nv-dc-fuerte { background: #17132E; border-color: #17132E; color: #FFD400; }
+.nv-dc-rapida::before {
+  content: ''; flex: none; width: 7px; height: 11px; margin-right: 4px;
+  background: currentColor; clip-path: polygon(60% 0, 0 58%, 45% 58%, 30% 100%, 100% 38%, 55% 38%);
+}

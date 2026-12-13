@@ -1,0 +1,95 @@
+/* novedades/cuantas-cargas.css — "¿Cuántas cargas te da?" (2026-12-13, idea: Anker). Fichas de power banks. */
+.nv-cg {
+  position: relative; overflow: hidden; display: grid; gap: 12px; min-width: 0;
+  padding: 16px 16px 14px; border-radius: 14px;
+  background:
+    radial-gradient(130% 90% at 100% 0%, rgba(59, 18, 217, .62), rgba(59, 18, 217, 0) 62%),
+    linear-gradient(180deg, #1B1638, #120E28);
+  color: #FFFFFF; font-family: 'Archivo', system-ui, sans-serif;
+  box-shadow: 0 10px 26px rgba(23, 19, 46, .22);
+}
+.nv-cg::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.2px);
+  background-size: 12px 12px;
+  -webkit-mask-image: linear-gradient(200deg, #000, transparent 70%); mask-image: linear-gradient(200deg, #000, transparent 70%);
+}
+.nv-cg > * { position: relative; min-width: 0; }
+.nv-cg-cab { display: flex; gap: 12px; align-items: center; }
+.nv-cg-ico {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: #FFD400; color: #17132E; box-shadow: 0 0 18px rgba(255, 212, 0, .35);
+}
+.nv-cg h2 { margin: 0; font-size: 18px; font-weight: 850; font-stretch: 110%; letter-spacing: -.01em; color: #FFFFFF; }
+.nv-cg-cab p { margin: 2px 0 0; font-size: 14px; color: #CFC7FF; }
+
+.nv-cg-opciones { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.nv-cg-op { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nv-cg-op input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nv-cg-op span {
+  display: grid; place-items: center; align-content: center; gap: 1px; min-height: 52px; padding: 4px 2px; box-sizing: border-box;
+  border: 1.5px solid rgba(207, 199, 255, .35); border-radius: 10px; background: rgba(255, 255, 255, .04);
+  font-size: 15.5px; font-weight: 800; font-stretch: 88%; font-variant-numeric: tabular-nums; line-height: 1.05; text-align: center; color: #FFFFFF;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.nv-cg-op small { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #B9AEFF; }
+.nv-cg-op:hover span { border-color: rgba(255, 212, 0, .7); }
+.nv-cg-op input:checked + span { background: #FFD400; border-color: #FFD400; color: #17132E; box-shadow: 0 0 16px rgba(255, 212, 0, .3); }
+.nv-cg-op input:checked + span small { color: #3B2F00; }
+.nv-cg-op input:focus-visible + span { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+
+.nv-cg-otra { display: grid; gap: 6px; }
+.nv-cg-otra[hidden] { display: none; }
+.nv-cg-otra label { font-size: 14px; font-weight: 700; color: #E9E5FF; }
+.nv-cg-campo { display: flex; align-items: center; height: 48px; border-radius: 10px; background: #FFFFFF; color: #17132E; padding: 0 14px 0 0; }
+.nv-cg-campo:focus-within { outline: 3px solid #FFD400; outline-offset: 2px; }
+.nv-cg-campo input {
+  flex: 1; min-width: 0; height: 100%; border: 0; background: none; padding: 0 12px 0 14px; border-radius: 10px;
+  font: 800 18px/1 'Archivo', system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #17132E; outline: none;
+}
+.nv-cg-campo span { font-weight: 800; font-size: 14px; color: #4A4566; }
+.nv-cg-ayuda { margin: 0; font-size: 13px; color: #CFC7FF; }
+.nv-cg-ayuda.nv-cg-error { color: #FFD400; font-weight: 700; }
+
+.nv-cg-res {
+  display: grid; gap: 10px; padding: 12px 14px; border-radius: 12px;
+  background: rgba(7, 5, 26, .55); border: 1px solid rgba(150, 130, 255, .32);
+}
+.nv-cg-cifra { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; line-height: 1; }
+.nv-cg-aprox { font-size: 26px; font-weight: 700; color: #B9AEFF; }
+.nv-cg-cifra strong {
+  font-size: 54px; font-weight: 900; font-stretch: 72%; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+  color: #FFD400; text-shadow: 0 0 22px rgba(255, 212, 0, .35);
+}
+.nv-cg-unidad { font-size: 16px; font-weight: 800; color: #FFFFFF; }
+.nv-cg-vacio .nv-cg-cifra strong { color: #7E72C9; text-shadow: none; }
+.nv-cg-vacio .nv-cg-unidad { color: #B9AEFF; font-weight: 700; }
+
+.nv-cg-pilas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.nv-cg-pilas:empty { display: none; }
+.nv-cg-pila {
+  position: relative; width: 30px; height: 16px; box-sizing: border-box;
+  border: 2px solid rgba(233, 229, 255, .75); border-radius: 4px;
+}
+.nv-cg-pila::after { content: ''; position: absolute; right: -5px; top: 3px; width: 3px; height: 6px; border-radius: 0 2px 2px 0; background: rgba(233, 229, 255, .75); }
+.nv-cg-pila i {
+  position: absolute; inset: 2px; border-radius: 1.5px; background: #FFD400;
+  transform: scaleX(var(--n, 1)); transform-origin: left center; box-shadow: 0 0 8px rgba(255, 212, 0, .45);
+}
+.nv-cg-parcial i { background: #FFE566; }
+.nv-cg-anima .nv-cg-pila i { animation: nv-cg-llenar .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.nv-cg-mas { font-weight: 900; font-size: 18px; color: #FFD400; }
+.nv-cg-cuenta { margin: 0; font: 600 12.5px/1.3 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; color: #B9AEFF; overflow-wrap: anywhere; }
+.nv-cg-cuenta:empty { display: none; }
+.nv-cg-nota { margin: 0; font-size: 13px; line-height: 1.45; color: #CFC7FF; }
+
+@keyframes nv-cg-llenar { from { transform: scaleX(0); } to { transform: scaleX(var(--n, 1)); } }
+
+@media (max-width: 360px) {
+  .nv-cg-op span { font-size: 14px; min-height: 50px; }
+  .nv-cg-cifra strong { font-size: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-cg-op span { transition: none; }
+  .nv-cg-anima .nv-cg-pila i { animation: none; }
+}

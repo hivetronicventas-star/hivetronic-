@@ -1,0 +1,56 @@
+/* novedades/en-avion.css — "¿Lo podés llevar en el avión?" (2026-12-13, idea: Anker). Fichas de power banks. */
+.nv-av {
+  --nv-av-tono: #0B6E3A; --nv-av-fondo: #E7F6EC;
+  display: grid; gap: 12px; min-width: 0; padding: 16px 16px 14px; border-radius: 14px;
+  background: #FFFFFF; border: 1.5px solid #E1E0EB; color: #17132E; font-family: 'Archivo', system-ui, sans-serif;
+}
+.nv-av-permiso { --nv-av-tono: #7A4A00; --nv-av-fondo: #FFF5C7; }
+.nv-av-no { --nv-av-tono: #B0102E; --nv-av-fondo: #FFE9ED; }
+.nv-av > * { min-width: 0; }
+.nv-av-cab { display: flex; gap: 12px; align-items: center; }
+.nv-av-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #3B12D9; color: #FFFFFF; }
+.nv-av-ico svg { transform: rotate(45deg); }
+.nv-av h2 { margin: 0; font-size: 17px; font-weight: 850; font-stretch: 108%; letter-spacing: -.01em; color: #17132E; }
+.nv-av-veredicto {
+  margin: 5px 0 0; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border-radius: 999px;
+  background: var(--nv-av-fondo); color: var(--nv-av-tono); font-size: 14.5px; font-weight: 800; line-height: 1.2;
+}
+.nv-av-sello { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--nv-av-tono); color: #FFFFFF; flex: none; }
+.nv-av-sello svg { width: 14px; height: 14px; }
+
+.nv-av-medidor { padding: 30px 2px 0; }
+.nv-av-barra { position: relative; display: flex; height: 10px; border-radius: 999px; }
+.nv-av-z { height: 100%; }
+.nv-av-z1 { width: 50%; background: #1DB560; border-radius: 999px 0 0 999px; }
+.nv-av-z2 { width: 30%; background: #FFD400; }
+.nv-av-z3 { width: 20%; background: #FF2B4E; border-radius: 0 999px 999px 0; }
+.nv-av-marca {
+  font-style: normal; position: absolute; left: var(--x); top: -7px; width: 4px; height: 24px; margin-left: -2px; border-radius: 2px;
+  background: #17132E; box-shadow: 0 0 0 2px #FFFFFF;
+  animation: nv-av-entra .8s cubic-bezier(.2, .8, .2, 1) both;
+}
+.nv-av-marca b {
+  position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%);
+  padding: 3px 8px; border-radius: 6px; background: #17132E; color: #FFD400; white-space: nowrap;
+  font-size: 13px; font-weight: 850; font-style: normal; font-variant-numeric: tabular-nums; line-height: 1.2;
+}
+.nv-av-der b { left: auto; right: -2px; transform: none; }
+.nv-av-izq b { left: -2px; transform: none; }
+.nv-av-escala { position: relative; height: 18px; margin-top: 7px; }
+.nv-av-escala span {
+  position: absolute; left: var(--x); top: 0; transform: translateX(-50%);
+  font-size: 12px; font-weight: 700; color: #4A4566; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.nv-av-escala span::before { content: ''; position: absolute; left: 50%; top: -6px; width: 1.5px; height: 5px; background: #6E6987; }
+.nv-av-cuenta { margin: 0; font: 600 12.5px/1.3 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; color: #4A4566; }
+.nv-av-reglas { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 14px; line-height: 1.35; color: #4A4566; }
+.nv-av-reglas li { position: relative; padding: 3px 8px 3px 18px; border-radius: 7px; }
+.nv-av-reglas li::before { content: ''; position: absolute; left: 6px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: #6E6987; }
+.nv-av-reglas .nv-av-esta { background: var(--nv-av-fondo); color: var(--nv-av-tono); font-weight: 800; }
+.nv-av-reglas .nv-av-esta::before { background: var(--nv-av-tono); }
+.nv-av-nota { margin: 0; font-size: 12.5px; line-height: 1.45; color: #6E6987; }
+
+@keyframes nv-av-entra { from { left: 0; opacity: 0; } 30% { opacity: 1; } to { left: var(--x); } }
+@media (prefers-reduced-motion: reduce) {
+  .nv-av-marca { animation: none; }
+}
