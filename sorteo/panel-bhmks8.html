@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel del sorteo</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#b3202a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23b3202a'/%3E%3Cpath d='M50 14l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z' fill='%23f4c542'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b3202a;--pine:#17603a;--gold:#f4c542;--ink:#1d1b19;--line:#dfe6e0;--mute:#5b5f5a;--soft:#eef4ef}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;min-height:44px;border-radius:999px;border:0;cursor:pointer;font-weight:800}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:560px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<style>
+.top{background-color:var(--red);background-image:radial-gradient(#ffffff30 1.5px,transparent 2.5px),radial-gradient(#ffffff1c 1px,transparent 2px);background-size:64px 64px,37px 37px;background-position:0 0,18px 22px;color:#fff}
+.top h1{font-size:clamp(34px,8vw,50px)}
+.top p{color:#ffe7e7;margin:10px 0 0;max-width:40ch}
+.priv{display:inline-block;margin-top:14px;background:var(--gold);color:#3a2a00;font-weight:800;border-radius:999px;padding:6px 14px;font-size:15px}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <h1>Panel del sorteo</h1>
+    <p>Acá ves el amigo invisible completo: quién le regala a quién.</p>
+    <span class="priv">Solo para vos: no compartas este link</span>
+  </div>
+</header>
+
+<style>
+#list{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:center;gap:10px;padding:16px 10px;border-bottom:1px solid var(--line);font-size:20px}
+#list li:nth-child(odd){background:var(--soft)}
+.g{font-weight:700;overflow-wrap:anywhere}
+.ar{width:36px;color:var(--red)}
+.r{font-weight:800;color:var(--pine);overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.b1{background:var(--pine);color:#fff;padding:0 22px}
+.b2{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);color:var(--ink);font-weight:800;text-decoration:none}
+#fb{width:100%;margin-top:12px;min-height:150px;font:16px/1.5 Nunito,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line)}
+.note{color:var(--mute);font-size:14px;margin:18px 0 0}
+</style>
+<main class="band">
+  <div class="wrap">
+    <h2 style="font-size:clamp(26px,6vw,36px);margin-bottom:14px">Quién le regala a quién</h2>
+    <ul id="list"></ul>
+    <div class="acts">
+      <button id="copy" class="b1" type="button">Copiar para WhatsApp</button>
+      <a class="b2" href="./">Ir a la ruleta</a>
+    </div>
+    <textarea id="fb" readonly hidden aria-label="Resultados para copiar"></textarea>
+    <p class="note">Este es el sorteo que le sale a cada uno cuando gira en su celular. Desde acá no se puede saber quién ya giró: para eso, cada uno puede avisarte por WhatsApp con el botón que le aparece después de girar.</p>
+  </div>
+</main>
+
+<script>
+{
+const NAMES=['Marta','Brayan','Susan','Ramiro','Brittany'];
+const CODE='SmaHorw=';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MAP=(()=>{try{return Array.from(atob(CODE),(c,i)=>c.charCodeAt(0)^((73+i*29)%256))}catch(e){return []}})();
+const ok=MAP.length===NAMES.length&&MAP.every((r,i)=>r!==i&&r>=0&&r<NAMES.length)&&new Set(MAP).size===NAMES.length;
+const ARROW='<svg class="ar" viewBox="0 0 36 16" role="img" aria-label="le regala a"><path d="M2 8h28M23 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('list').innerHTML=ok?NAMES.map((n,i)=>`<li><span class="g">${esc(n)}</span>${ARROW}<span class="r">${esc(NAMES[MAP[i]])}</span></li>`).join(''):'<li>No se pudo cargar el sorteo.</li>';
+$('copy').addEventListener('click',async()=>{
+  if(!ok)return;
+  const b=$('copy'),t='Amigo invisible de Navidad\n'+NAMES.map((n,i)=>`${n} le regala a ${NAMES[MAP[i]]}`).join('\n');
+  try{await navigator.clipboard.writeText(t);b.textContent='¡Copiado!';setTimeout(()=>{b.textContent='Copiar para WhatsApp'},1800)}
+  catch(e){const a=$('fb');a.hidden=false;a.value=t;a.focus();a.select()}
+});
+}
+</script>
+</body>
+</html>
