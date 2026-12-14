@@ -1,0 +1,166 @@
+/* novedades/probar-teclado.css — "Probá el teclado" (2026-12-14, idea: Keychron). Fichas de teclados. */
+.nv-pt {
+  position: relative; overflow: hidden; display: grid; gap: 12px; min-width: 0;
+  margin-top: 20px; padding: 16px 14px 14px; border-radius: 14px;
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(59, 18, 217, .6), rgba(59, 18, 217, 0) 60%),
+    linear-gradient(180deg, #1B1638, #110D26);
+  color: #FFFFFF; font-family: 'Archivo', system-ui, sans-serif;
+  box-shadow: 0 10px 26px rgba(23, 19, 46, .22);
+}
+.nv-pt > * { min-width: 0; }
+
+.nv-pt-cab { display: flex; gap: 12px; align-items: center; }
+.nv-pt-cab > div { flex: 1; min-width: 0; }
+.nv-pt-ico {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: #FFD400; color: #17132E; box-shadow: 0 0 18px rgba(255, 212, 0, .35);
+}
+.nv-pt h2 { margin: 0; font-size: 19px; font-weight: 850; font-stretch: 110%; letter-spacing: -.01em; color: #FFFFFF; }
+.nv-pt-cab p { margin: 2px 0 0; font-size: 14px; color: #CFC7FF; }
+.nv-pt-mudo {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 50%;
+  border: 1.5px solid rgba(207, 199, 255, .4); background: rgba(255, 255, 255, .05); color: #FFFFFF; cursor: pointer;
+}
+.nv-pt-mudo:hover { border-color: #FFD400; }
+.nv-pt-mudo:focus-visible { outline: 3px solid #FFD400; outline-offset: 2px; }
+.nv-pt-mudo .nv-pt-cruz { display: none; }
+.nv-pt-mudo[aria-pressed="true"] { color: #FF8FA3; border-color: rgba(255, 143, 163, .6); }
+.nv-pt-mudo[aria-pressed="true"] .nv-pt-ondas { display: none; }
+.nv-pt-mudo[aria-pressed="true"] .nv-pt-cruz { display: inline; }
+
+/* Tipo de tecla */
+.nv-pt-tipos { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.nv-pt-op { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nv-pt-op input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nv-pt-op span {
+  display: grid; place-items: center; align-content: center; gap: 2px; min-height: 50px; padding: 4px 2px; box-sizing: border-box;
+  border: 1.5px solid rgba(207, 199, 255, .35); border-radius: 10px; background: rgba(255, 255, 255, .04);
+  font-size: 14px; font-weight: 800; font-stretch: 85%; line-height: 1.05; text-align: center; color: #FFFFFF;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.nv-pt-op small { font-size: 11px; font-weight: 700; letter-spacing: .02em; color: #B9AEFF; }
+.nv-pt-op:hover span { border-color: rgba(255, 212, 0, .7); }
+.nv-pt-op input:checked + span { background: #FFD400; border-color: #FFD400; color: #17132E; box-shadow: 0 0 16px rgba(255, 212, 0, .3); }
+.nv-pt-op input:checked + span small { color: #3B2F00; }
+.nv-pt-op input:focus-visible + span { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+
+/* Pantalla */
+.nv-pt-pantalla {
+  display: grid; gap: 8px; padding: 10px 12px 12px; border-radius: 12px; cursor: text;
+  background: #07051A; border: 1px solid rgba(150, 130, 255, .32);
+  box-shadow: inset 0 0 24px rgba(59, 18, 217, .25);
+}
+.nv-pt-pantalla:focus { outline: none; }
+.nv-pt-pantalla:focus-visible { outline: 3px solid #FFD400; outline-offset: 2px; }
+.nv-pt-estado {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font-size: 12px; font-weight: 750; font-stretch: 75%; letter-spacing: .09em; text-transform: uppercase; line-height: 1.2;
+}
+.nv-pt-modo { color: #B9AEFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nv-pt-tiempo { flex: none; color: #FFD400; font-variant-numeric: tabular-nums; }
+.nv-pt-barra { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.nv-pt-barra i { display: block; height: 100%; background: linear-gradient(90deg, #FFD400, #FF2B4E); transform-origin: 0 50%; transition: transform .1s linear; }
+.nv-pt-texto {
+  display: flex; align-items: center; height: 48px; overflow: hidden; white-space: pre;
+  font: 600 21px/1 ui-monospace, 'Roboto Mono', 'Cascadia Mono', Menlo, Consolas, monospace; color: #FFFFFF;
+}
+.nv-pt[data-estado="libre"] .nv-pt-texto { justify-content: flex-end; }
+.nv-pt-libre, .nv-pt-vacio { flex: none; }
+.nv-pt-vacio { color: #8F88C2; font-size: 17px; }
+.nv-pt[data-estado="libre"] .nv-pt-vacio { order: 2; margin-left: 2px; }
+.nv-pt[data-estado="libre"] .nv-pt-texto:has(.nv-pt-vacio) { justify-content: flex-start; }
+.nv-pt-cursor {
+  display: inline-block; flex: none; width: 2px; height: 1.15em; margin: 0 1px; vertical-align: -.2em;
+  background: #FFD400; animation: nv-pt-titila 1s steps(1) infinite;
+}
+@keyframes nv-pt-titila { 50% { opacity: 0; } }
+.nv-pt-linea {
+  display: flex; gap: .55em; white-space: nowrap; min-width: 0; width: 100%; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent); mask-image: linear-gradient(90deg, #000 78%, transparent);
+}
+.nv-pt-w { flex: none; color: #8F88C2; }
+.nv-pt-w.nv-pt-ok { color: #3BD68A; }
+.nv-pt-w.nv-pt-mal { color: #FF6B85; text-decoration: line-through; text-decoration-thickness: 2px; }
+.nv-pt-actual { color: #FFFFFF; }
+.nv-pt-actual .nv-pt-pend { color: #FFFFFF; }
+.nv-pt-actual .nv-pt-bien { color: #FFD400; }
+.nv-pt-actual .nv-pt-error { color: #FF6B85; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.nv-pt-actual .nv-pt-extra { color: #FF6B85; opacity: .8; text-decoration: line-through; }
+
+.nv-pt-fin { display: flex; align-items: center; gap: 16px; width: 100%; white-space: normal; font-family: 'Archivo', system-ui, sans-serif; }
+.nv-pt-ppm { margin: 0; display: flex; align-items: center; gap: 8px; }
+.nv-pt-ppm strong { font-size: 44px; font-weight: 900; font-stretch: 75%; line-height: 1; color: #FFD400; font-variant-numeric: tabular-nums; text-shadow: 0 0 18px rgba(255, 212, 0, .35); }
+.nv-pt-ppm span { font-size: 12px; font-weight: 750; font-stretch: 80%; letter-spacing: .06em; text-transform: uppercase; line-height: 1.15; color: #CFC7FF; }
+.nv-pt-det { margin: 0 0 0 auto; display: grid; gap: 4px; font-size: 13px; line-height: 1.2; color: #CFC7FF; text-align: right; }
+.nv-pt-det b { color: #FFFFFF; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Botones */
+.nv-pt-acciones { display: flex; gap: 8px; }
+.nv-pt-boton {
+  flex: 1; min-height: 46px; margin: 0; padding: 0 14px; border-radius: 10px; cursor: pointer;
+  font: 800 15.5px/1 'Archivo', system-ui, sans-serif; font-stretch: 105%;
+}
+.nv-pt-boton[hidden] { display: none; }
+.nv-pt-principal { border: 0; background: #FFD400; color: #17132E; box-shadow: 0 0 16px rgba(255, 212, 0, .25); }
+.nv-pt-principal:hover { background: #FFE14D; }
+.nv-pt[data-estado="listo"] .nv-pt-principal, .nv-pt[data-estado="test"] .nv-pt-principal { background: transparent; color: #FFFFFF; border: 1.5px solid rgba(207, 199, 255, .45); box-shadow: none; }
+.nv-pt-secundario { border: 1.5px solid rgba(207, 199, 255, .45); background: transparent; color: #FFFFFF; }
+.nv-pt-secundario:hover { border-color: #FFD400; }
+.nv-pt-boton:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+
+/* Teclado en pantalla */
+.nv-pt-teclas {
+  display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); grid-auto-rows: 46px; gap: 7px 3px;
+  padding: 9px 6px 11px; border-radius: 14px;
+  background: linear-gradient(180deg, #0E0B24, #0A081C);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), inset 0 0 0 1px rgba(150, 130, 255, .18), 0 0 30px rgba(59, 18, 217, .25);
+  -webkit-user-select: none; user-select: none;
+}
+.nv-pt-k {
+  position: relative; display: grid; place-items: center; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 7px;
+  font: 700 16px/1 'Archivo', system-ui, sans-serif; text-transform: uppercase; color: #EDEAFF;
+  background: linear-gradient(180deg, #38316E, #28224F);
+  box-shadow: 0 3px 0 #05040F, inset 0 1px 0 rgba(255, 255, 255, .16);
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform .06s ease, box-shadow .06s ease;
+}
+.nv-pt-k.nv-pt-ancha { font-size: 12px; font-weight: 750; letter-spacing: .08em; font-stretch: 90%; }
+.nv-pt-k[data-k="borrar"] { font-size: 19px; letter-spacing: 0; }
+.nv-pt-k::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 212, 0, .95), rgba(124, 92, 255, .75) 70%);
+  mix-blend-mode: screen;
+}
+.nv-pt-k.nv-pt-onda::after { animation: nv-pt-onda .6s ease-out var(--d, 0ms) both; }
+@keyframes nv-pt-onda { 0% { opacity: 0; } 20% { opacity: calc(var(--f, 1) * .8); } 100% { opacity: 0; } }
+.nv-pt-k.nv-pt-abajo {
+  transform: translateY(2px); color: #17132E;
+  background: linear-gradient(180deg, #FFE45C, #FFD400);
+  box-shadow: 0 1px 0 #05040F, 0 0 14px rgba(255, 212, 0, .5);
+}
+@media (hover: hover) { .nv-pt-k:hover { background: linear-gradient(180deg, #423A7E, #2F285B); } .nv-pt-k.nv-pt-abajo:hover { background: #FFD400; } }
+
+.nv-pt-nota { margin: 0; font-size: 12.5px; line-height: 1.45; color: #B9AEFF; }
+
+@media (min-width: 900px) {
+  .nv-pt {
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 640px); column-gap: 28px; row-gap: 14px; align-content: start;
+    grid-template-areas: "cab pantalla" "tipos pantalla" "acciones teclas" "nota teclas";
+    padding: 22px 24px;
+  }
+  .nv-pt-cab { grid-area: cab; align-self: start; }
+  .nv-pt-tipos { grid-area: tipos; align-self: start; }
+  .nv-pt-pantalla { grid-area: pantalla; align-self: start; }
+  .nv-pt-acciones { grid-area: acciones; align-self: start; }
+  .nv-pt-teclas { grid-area: teclas; grid-auto-rows: 52px; gap: 8px 5px; padding: 12px 10px 14px; }
+  .nv-pt-nota { grid-area: nota; align-self: start; }
+  .nv-pt h2 { font-size: 22px; }
+  .nv-pt-k { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-pt-k, .nv-pt-barra i, .nv-pt-op span { transition: none; }
+  .nv-pt-k.nv-pt-onda::after { animation: none; }
+  .nv-pt-cursor { animation: none; }
+}

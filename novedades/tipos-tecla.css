@@ -1,0 +1,99 @@
+/* novedades/tipos-tecla.css — "¿Qué tecla te conviene?" (2026-12-14, idea: Keychron). Fichas de teclados. */
+.nv-tt {
+  display: grid; gap: 14px; min-width: 0; margin-top: 20px; padding: 18px 16px 16px;
+  background: #FFFFFF; border: 1px solid #E1E0EB; border-radius: 14px; color: #17132E;
+  font-family: 'Archivo', system-ui, sans-serif;
+}
+.nv-tt > * { min-width: 0; }
+.nv-tt h2 { margin: 0; font-size: 20px; font-weight: 850; font-stretch: 108%; letter-spacing: -.01em; color: #17132E; }
+.nv-tt-cab p { margin: 4px 0 0; font-size: 15px; color: #4A4566; }
+
+/* Pestañas */
+.nv-tt-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #F2F3F8; }
+.nv-tt-tab {
+  min-height: 44px; margin: 0; padding: 0 4px; border: 0; border-radius: 9px; background: transparent; cursor: pointer;
+  font: 800 14.5px/1.1 'Archivo', system-ui, sans-serif; font-stretch: 88%; color: #4A4566;
+  transition: background-color .15s ease, color .15s ease;
+}
+.nv-tt-tab:hover { color: #3B12D9; }
+.nv-tt-tab[aria-selected="true"] { background: #3B12D9; color: #FFFFFF; box-shadow: 0 4px 12px rgba(59, 18, 217, .28); }
+.nv-tt-tab:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; }
+.nv-tt-tab[aria-selected="true"]:focus-visible { outline-color: #FFD400; }
+
+.nv-tt-panel { display: grid; gap: 14px; border-radius: 12px; }
+.nv-tt-panel:focus-visible { outline: 3px solid #3B12D9; outline-offset: 4px; }
+
+/* Pantalla tipo osciloscopio */
+.nv-tt-osc {
+  display: grid; gap: 6px; padding: 10px 10px 8px; border-radius: 12px;
+  background: radial-gradient(120% 90% at 0% 0%, rgba(59, 18, 217, .45), rgba(59, 18, 217, 0) 60%), #0B0820;
+  box-shadow: inset 0 0 0 1px rgba(150, 130, 255, .25);
+}
+.nv-tt-osc-cab {
+  display: flex; justify-content: space-between; gap: 8px;
+  font-size: 12px; font-weight: 750; font-stretch: 75%; letter-spacing: .09em; text-transform: uppercase; color: #B9AEFF;
+}
+.nv-tt-osc-tipo { color: #FFD400; }
+.nv-tt-osc-cuerpo { display: flex; align-items: center; gap: 4px; }
+.nv-tt-tecla { flex: none; width: 34px; height: auto; overflow: visible; }
+.nv-tt-base { fill: #1E1A3D; stroke: rgba(150, 130, 255, .45); stroke-width: 1.2; }
+.nv-tt-vastago { fill: #FF2B4E; }
+.nv-tt-cap path { fill: #38316E; stroke: #7C6BFF; stroke-width: 1.2; }
+.nv-tt-cap .nv-tt-cap-luz { fill: none; stroke: rgba(255, 255, 255, .35); stroke-width: 1.5; stroke-linecap: round; }
+.nv-tt-grafico { flex: 1; min-width: 0; width: 100%; height: auto; overflow: visible; font-family: 'Archivo', system-ui, sans-serif; }
+.nv-tt-grilla line { stroke: rgba(185, 174, 255, .16); stroke-width: .6; stroke-dasharray: 1.5 2.5; }
+.nv-tt-eje { fill: #B9AEFF; font-size: 8.5px; font-weight: 700; letter-spacing: .02em; }
+.nv-tt-area { fill: url(#nv-tt-relleno); }
+.nv-tt-curva {
+  fill: none; stroke: #FFD400; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgba(255, 212, 0, .55));
+  transition: stroke-dashoffset .8s ease-out;
+}
+.nv-tt-act line { stroke: #FF2B4E; stroke-width: 1; stroke-dasharray: 3 2.5; }
+.nv-tt-act text { fill: #FF8FA3; font-size: 8.5px; font-weight: 800; }
+.nv-tt-hito { fill: #FFFFFF; font-size: 9px; font-weight: 800; }
+.nv-tt-punto { fill: #FFFFFF; stroke: #FFD400; stroke-width: 2; filter: drop-shadow(0 0 4px rgba(255, 212, 0, .8)); }
+.nv-tt-anillo { fill: none; stroke: #FFD400; stroke-width: 1.6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.nv-tt-anillo.nv-tt-pulso { animation: nv-tt-pulso .55s ease-out; }
+@keyframes nv-tt-pulso { 0% { opacity: .95; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.8); } }
+
+/* Datos */
+.nv-tt-datos { margin: 0; display: grid; gap: 0; }
+.nv-tt-datos > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid #E1E0EB; }
+.nv-tt-datos > div:first-child { border-top: 0; padding-top: 0; }
+.nv-tt-datos dt { font-size: 12px; font-weight: 800; font-stretch: 80%; letter-spacing: .08em; text-transform: uppercase; color: #6E6987; padding-top: 2px; }
+.nv-tt-datos dd { margin: 0; font-size: 15px; line-height: 1.4; color: #17132E; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nv-tt-nivel { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; }
+.nv-tt-nivel i { display: block; width: 5px; border-radius: 2px; background: #E1E0EB; }
+.nv-tt-nivel i:nth-child(1) { height: 5px; }
+.nv-tt-nivel i:nth-child(2) { height: 8px; }
+.nv-tt-nivel i:nth-child(3) { height: 12px; }
+.nv-tt-nivel i:nth-child(4) { height: 16px; }
+.nv-tt-nivel i.nv-tt-on { background: #3B12D9; }
+.nv-tt[data-tipo="clicky"] .nv-tt-nivel i.nv-tt-on { background: #FF2B4E; }
+
+.nv-tt-oir {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; margin: 0; padding: 0 16px;
+  border: 1.5px solid #3B12D9; border-radius: 10px; background: #FFFFFF; color: #3B12D9; cursor: pointer;
+  font: 800 15px/1.1 'Archivo', system-ui, sans-serif;
+}
+.nv-tt-oir[hidden] { display: none; }
+.nv-tt-oir:hover { background: #EEEAFE; }
+.nv-tt-oir:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; }
+
+.nv-tt-nota { margin: 0; font-size: 13.5px; line-height: 1.5; color: #4A4566; }
+.nv-tt-nota a { color: #3B12D9; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (min-width: 900px) {
+  .nv-tt { padding: 22px 24px; }
+  .nv-tt-tabs { max-width: 520px; }
+  .nv-tt-panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; column-gap: 28px; }
+  .nv-tt-osc { grid-row: span 2; }
+  .nv-tt-oir { justify-self: start; }
+  .nv-tt-tecla { width: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-tt-curva, .nv-tt-tab { transition: none; }
+  .nv-tt-anillo.nv-tt-pulso { animation: none; }
+}

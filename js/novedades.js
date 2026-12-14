@@ -18,7 +18,9 @@
     { nombre: 'rayos-x', rutas: ['p'], v: '8da169259d', vcss: '7350b5a3b3' },
     { nombre: 'cuantas-cargas', rutas: ['p'], v: '73814b69fd', vcss: '035582c33c' },
     { nombre: 'en-avion', rutas: ['p'], v: '0314576feb', vcss: '4749dc958b' },
-    { nombre: 'datos-clave', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p'], v: '8b710a5940', vcss: 'b64aa228f9' }
+    { nombre: 'datos-clave', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p'], v: '8b710a5940', vcss: 'b64aa228f9' },
+    { nombre: 'probar-teclado', rutas: ['p'], v: '0058b9d24c', vcss: 'a705e6adaa' },
+    { nombre: 'tipos-tecla', rutas: ['p'], v: '688573b06a', vcss: '4f79007027' }
   ];
 
   const promesas = {};
