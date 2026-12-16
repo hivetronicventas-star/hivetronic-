@@ -1,0 +1,35 @@
+/* novedades/por-partes.css — "Miralo por partes" (2026-12-16). */
+.nv-pp { position: relative; height: 340vh; height: 340svh; margin: 26px -14px 30px; color: #fff; background: #0B0820; }
+.nv-pp-fijo { --cab: 166px; position: sticky; top: var(--cab); height: calc(100vh - var(--cab)); height: calc(100svh - var(--cab)); min-height: 430px; overflow: hidden; background: radial-gradient(90% 60% at 50% 34%, color-mix(in srgb, var(--f) 78%, #0B0820), #0B0820 78%); }
+.nv-pp-fijo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nv-pp-textos { position: absolute; inset: auto 0 0; height: 37%; pointer-events: none; }
+.nv-pp-paso { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 0 44px 14px 22px; opacity: 0; transform: translateY(22px); transition: opacity .3s, transform .45s cubic-bezier(.2, .8, .3, 1); }
+.nv-pp-paso.activo { opacity: 1; transform: none; }
+.nv-pp-paso h2 { margin: 0; font-size: clamp(28px, 8vw, 52px); font-weight: 800; font-stretch: 112%; letter-spacing: -.03em; line-height: 1; text-wrap: balance; text-shadow: 0 2px 18px rgba(8, 4, 30, .7); }
+.nv-pp-paso p { margin: 0; max-width: 40ch; font-size: 16.5px; line-height: 1.4; color: #E4E0FA; text-shadow: 0 1px 10px rgba(8, 4, 30, .9); }
+.nv-pp-comprar { min-height: 48px; margin-top: 4px; padding: 0 24px; background: #FFD400; color: #17132E; border-color: transparent; visibility: hidden; }
+.nv-pp-paso.activo .nv-pp-comprar { pointer-events: auto; visibility: visible; }
+.nv-pp-puntos { position: absolute; right: 16px; bottom: 12%; display: grid; gap: 8px; }
+.nv-pp-puntos i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .35); transition: height .3s, background .3s; }
+.nv-pp-puntos i.on { height: 22px; background: #FFD400; }
+.nv-pp-salto { position: absolute; top: 10px; right: 10px; min-height: 40px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; background: rgba(10, 4, 36, .55); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+.nv-pp-salto:focus-visible, .nv-pp-comprar:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.nv-pp-chip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: center; justify-self: center; min-height: 44px; margin: 12px auto 4px; padding: 0 18px; border: 0; border-radius: 999px; background: #17132E; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+.nv-pp-chip svg { width: 18px; height: 18px; color: #FFD400; }
+.nv-pp-chip:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; }
+.nv-pp-quieto { height: auto; }
+.nv-pp-quieto .nv-pp-fijo { position: relative; top: 0; height: auto; min-height: 0; overflow: visible; }
+.nv-pp-quieto canvas { position: relative; display: block; height: 380px; }
+.nv-pp-quieto .nv-pp-textos { position: static; height: auto; display: grid; gap: 20px; padding: 0 0 26px; }
+.nv-pp-quieto .nv-pp-paso { position: static; opacity: 1; transform: none; transition: none; padding: 0 22px; }
+.nv-pp-quieto .nv-pp-comprar { visibility: visible; pointer-events: auto; }
+.nv-pp-quieto .nv-pp-puntos { display: none; }
+@media (min-width: 901px) {
+  .nv-pp { margin: 36px 0 40px; border-radius: 22px; }
+  .nv-pp-fijo { --cab: 153px; border-radius: 22px; background: radial-gradient(60% 80% at 27% 50%, color-mix(in srgb, var(--f) 78%, #0B0820), #0B0820 78%); }
+  .nv-pp-textos { inset: 0 0 0 54%; height: auto; }
+  .nv-pp-paso { padding: 0 60px 0 10px; gap: 14px; }
+  .nv-pp-paso p { font-size: 19px; }
+  .nv-pp-puntos { bottom: auto; top: 50%; right: 24px; transform: translateY(-50%); }
+  .nv-pp-quieto .nv-pp-textos { padding: 10px 0 34px; }
+}

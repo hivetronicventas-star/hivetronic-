@@ -23,6 +23,8 @@
     { nombre: 'tipos-tecla', rutas: ['p'], v: '688573b06a', vcss: '4f79007027' },
     { nombre: 'iconos-pixel', rutas: ['', 'pixel'], v: 'fa5aba8439', vcss: 'd08f24e65d' },
     { nombre: 'escenas', rutas: [''], v: '5fa886eba8', vcss: 'e02149cb7c' },
+    { nombre: 'ingresos', rutas: [''], pantallas: ['ingresos'], v: '699ad8e315', vcss: '0b89ea1524' },
+    { nombre: 'por-partes', rutas: ['p'], v: '204f92102e', vcss: 'f3a96ca900' },
     { nombre: 'dibujar-pixel', rutas: [], pantallas: ['pixel'], v: 'fb563c66ae', vcss: '93f9e607d8' }
   ];
 
