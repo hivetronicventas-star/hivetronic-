@@ -15,12 +15,16 @@ spec.json:
   "etiqueta": "IDEA DE REGALO",            (opcional, chip arriba)
   "titulo": "...", "bajada": "...",          (texto y duo: título grande y bajada)
   "parrafos": ["...", "..."],               (texto: cuerpo)
+  "pasos": [{"titulo": "...", "texto": "..."}],   (texto en historia: pasos numerados en hexágonos)
   "productos": [{"id": "...", "marca": "JBL", "titulo": "Charge 6",
                  "bajada": "Parlante portátil", "puntos": ["..."],
                  "precio": true, "imagen": "uploads/...webp",
                  "tarjeta": [0, 0.03, 1, 0.8]}],   (opcional, solo duo: muestra la foto original sin recortar
                                                     en una tarjeta blanca; sirve para cables o productos negros
                                                     finos. Son las fracciones x0, y0, x1, y1 a encuadrar)
+                                                   "al_borde": true  (solo post de producto: pega la foto al borde
+                                                    derecho de la placa; para fotos que ya vienen cortadas a la derecha)
+  En post + texto podés poner 3 productos: el primero va al centro y los otros dos a los costados (tapa de carrusel).
   "cta": "Pedilo por WhatsApp", "pie": "Envíos a todo el país y retiro en Berazategui",
   "contador": "02 / 05"                    (post de carrusel, opcional)
 }
@@ -114,6 +118,13 @@ body{font-family:'Archivo',sans-serif;color:#fff;background:#0B0920;
 .tarjeta{width:440px;height:440px;border-radius:36px;background:#fff;overflow:hidden;border:3px solid #FFD400;
  margin-bottom:16px}
 .tarjeta img{display:block;width:100%;height:100%;object-fit:cover}
+.trio{position:relative;width:920px;height:500px;display:flex;justify-content:center}
+.trio .lado{position:absolute;bottom:40px;object-fit:contain;max-width:290px;max-height:290px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.5))}
+.paso{display:flex;gap:36px;align-items:center;text-align:left;width:860px}
+.paso .num{position:relative;flex:none;width:112px;height:126px;display:flex;align-items:center;justify-content:center;
+ font-family:'Serif',serif;font-size:66px;color:#FFD400}
+.paso .num svg{position:absolute;inset:0;width:100%;height:100%}
+.paso .num span{position:relative;line-height:1}
 .puntos{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:32px;color:#E8E4FF;text-align:left}
 .puntos li::before{content:"";display:inline-block;width:12px;height:12px;background:#FFD400;
  transform:rotate(45deg);margin-right:18px;vertical-align:middle}
@@ -157,6 +168,7 @@ def preparar_productos(spec, cat, repo, tmp):
             "puntos": item.get("puntos", []),
             "precio": precio_txt(p) if item.get("precio", True) else "",
             "tarjeta": bool(item.get("tarjeta")),
+            "al_borde": bool(item.get("al_borde")),
             "img": foto_tarjeta(repo, ruta, item["tarjeta"], tmp) if item.get("tarjeta") else recorte(repo, ruta, tmp),
         })
     return lista
@@ -198,9 +210,16 @@ def html_historia(spec, prods):
         img = ""
         if prods:
             img = f'<div class="hexa" style="width:520px;height:560px">{HEXA}<img src="{prods[0]["img"]}"></div>'
+        pasos = "".join(
+            f'<div class="paso"><div class="num">{HEXA.replace("#9A7630", "#FFD400")}<span>{i}</span></div>'
+            f'<div><div class="serif" style="font-size:68px">{e(x["titulo"])}</div>'
+            f'<div class="bajada" style="font-size:38px;margin-top:8px">{e(x["texto"])}</div></div></div>'
+            for i, x in enumerate(spec.get("pasos", []), 1))
+        if pasos:
+            pasos = f'<div style="display:flex;flex-direction:column;gap:64px;margin-top:70px">{pasos}</div>'
         medio = (f'<div class="serif" style="font-size:{spec.get("tam_titulo", 124)}px;text-align:center;max-width:940px">{e(spec.get("titulo", ""))}</div>'
                  + (f'<div class="bajada" style="text-align:center;max-width:900px">{e(spec["bajada"])}</div>' if spec.get("bajada") else "")
-                 + img
+                 + img + pasos
                  + f'<div style="display:flex;flex-direction:column;gap:26px;max-width:900px;text-align:center">{parr}</div>')
     return (f'<div style="position:absolute;inset:0;padding:150px 70px 150px;display:flex;flex-direction:column;'
             f'align-items:center;justify-content:space-between">'
@@ -216,7 +235,9 @@ def html_post(spec, prods):
     chip = f'<div><span class="chip">{e(spec["etiqueta"])}</span></div>' if spec.get("etiqueta") else ""
     if pl == "producto":
         p = prods[0]
-        medio = (f'<div style="display:flex;justify-content:center"><div class="hexa" style="width:600px;height:640px">{HEXA}<img src="{p["img"]}"></div></div>'
+        foto = (f'<img class="sangra" style="position:absolute;max-width:none;max-height:none;width:960px;right:-258px" src="{p["img"]}">'
+                if p["al_borde"] else f'<img src="{p["img"]}">')
+        medio = (f'<div style="display:flex;justify-content:center"><div class="hexa" style="width:600px;height:640px">{HEXA}{foto}</div></div>'
                  f'<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px">'
                  + bloque_producto(p, centrado=False, tam_titulo=104)
                  + (f'<div class="precio" style="font-size:72px;white-space:nowrap">{e(p["precio"])}</div>' if p["precio"] else "")
@@ -226,6 +247,9 @@ def html_post(spec, prods):
         img = ""
         if prods:
             img = f'<div style="display:flex;justify-content:center"><div class="hexa" style="width:440px;height:470px">{HEXA}<img src="{prods[0]["img"]}"></div></div>'
+        if len(prods) >= 3:
+            img = (f'<div class="trio"><img class="lado" style="left:0" src="{prods[1]["img"]}"><img class="lado" style="right:0" src="{prods[2]["img"]}">'
+                   f'<div class="hexa" style="width:470px;height:500px">{HEXA}<img style="max-height:88%" src="{prods[0]["img"]}"></div></div>')
         medio = (chip + img
                  + f'<div class="serif" style="font-size:{spec.get("tam_titulo", 116)}px">{e(spec.get("titulo", ""))}</div>'
                  + (f'<div class="bajada">{e(spec["bajada"])}</div>' if spec.get("bajada") else "")
@@ -261,7 +285,7 @@ def render(spec, salida, repo):
             pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
             pg.goto("file://" + ruta_html)
             pg.wait_for_timeout(400)
-            desborde = pg.evaluate("""() => { const r=[]; for (const el of document.querySelectorAll('body *')) {
+            desborde = pg.evaluate("""() => { const r=[]; for (const el of document.querySelectorAll('body *:not(.sangra)')) {
                 const b=el.getBoundingClientRect(); if (b.width && (b.left<-1||b.top<-1||b.right>innerWidth+1||b.bottom>innerHeight+1)) r.push(el.className||el.tagName);} return r; }""")
             pg.screenshot(path=png)
             b.close()
