@@ -17,7 +17,10 @@ spec.json:
   "parrafos": ["...", "..."],               (texto: cuerpo)
   "productos": [{"id": "...", "marca": "JBL", "titulo": "Charge 6",
                  "bajada": "Parlante portátil", "puntos": ["..."],
-                 "precio": true, "imagen": "uploads/...webp"}],
+                 "precio": true, "imagen": "uploads/...webp",
+                 "tarjeta": [0, 0.03, 1, 0.8]}],   (opcional, solo duo: muestra la foto original sin recortar
+                                                    en una tarjeta blanca; sirve para cables o productos negros
+                                                    finos. Son las fracciones x0, y0, x1, y1 a encuadrar)
   "cta": "Pedilo por WhatsApp", "pie": "Envíos a todo el país y retiro en Berazategui",
   "contador": "02 / 05"                    (post de carrusel, opcional)
 }
@@ -67,6 +70,19 @@ def recorte(repo, ruta_rel, tmp):
     return "file://" + destino
 
 
+def foto_tarjeta(repo, ruta_rel, caja, tmp):
+    """Encuadra la foto original (sin quitar el fondo) para mostrarla en una tarjeta blanca."""
+    from PIL import Image
+    im = Image.open(os.path.join(repo, ruta_rel)).convert("RGBA")
+    fondo = Image.new("RGBA", im.size, "white")
+    fondo.alpha_composite(im)
+    w, h = im.size
+    x0, y0, x1, y1 = caja
+    destino = os.path.join(tmp, "tarjeta-" + re.sub(r"[^a-z0-9]+", "-", ruta_rel.lower()) + ".png")
+    fondo.convert("RGB").crop((int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h))).save(destino)
+    return "file://" + destino
+
+
 def e(t):
     return html.escape(t or "")
 
@@ -95,6 +111,9 @@ body{font-family:'Archivo',sans-serif;color:#fff;background:#0B0920;
 .hexa svg.h{position:absolute;inset:0;width:100%;height:100%}
 .hexa img{position:relative;max-width:86%;max-height:80%;object-fit:contain;
  filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.tarjeta{width:440px;height:440px;border-radius:36px;background:#fff;overflow:hidden;border:3px solid #FFD400;
+ margin-bottom:16px}
+.tarjeta img{display:block;width:100%;height:100%;object-fit:cover}
 .puntos{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:32px;color:#E8E4FF;text-align:left}
 .puntos li::before{content:"";display:inline-block;width:12px;height:12px;background:#FFD400;
  transform:rotate(45deg);margin-right:18px;vertical-align:middle}
@@ -137,7 +156,8 @@ def preparar_productos(spec, cat, repo, tmp):
             "bajada": item.get("bajada", ""),
             "puntos": item.get("puntos", []),
             "precio": precio_txt(p) if item.get("precio", True) else "",
-            "img": recorte(repo, ruta, tmp),
+            "tarjeta": bool(item.get("tarjeta")),
+            "img": foto_tarjeta(repo, ruta, item["tarjeta"], tmp) if item.get("tarjeta") else recorte(repo, ruta, tmp),
         })
     return lista
 
@@ -163,7 +183,8 @@ def html_historia(spec, prods):
         for p in prods[:2]:
             cols.append(
                 f'<div style="width:470px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">'
-                f'<div class="hexa" style="width:440px;height:500px">{HEXA}<img src="{p["img"]}"></div>'
+                + (f'<div class="tarjeta"><img src="{p["img"]}"></div>' if p["tarjeta"] else
+                   f'<div class="hexa" style="width:440px;height:500px">{HEXA}<img src="{p["img"]}"></div>')
                 + (f'<div class="marca" style="font-size:24px">{e(p["marca"])}</div>' if p["marca"] else "")
                 + f'<div class="serif" style="font-size:64px">{e(p["titulo"])}</div>'
                 + (f'<div class="bajada" style="font-size:30px">{e(p["bajada"])}</div>' if p["bajada"] else "")
