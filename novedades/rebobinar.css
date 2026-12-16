@@ -1,0 +1,33 @@
+/* novedades/rebobinar.css — "Rebobiná lo que viste" (prefijo nv-rb-) */
+.nv-rb { margin-top: 28px; }
+.nv-rb h2 { font-size: 24px; font-weight: 850; font-stretch: 108%; letter-spacing: -.015em; line-height: 1.15; }
+.nv-rb header p { margin-top: 4px; color: #57517A; font-size: 15px; }
+.nv-rb-equipo { position: relative; margin-top: 14px; padding: 16px 0 14px; border-radius: 14px; background: var(--nv-tinta); color: #fff; overflow: hidden; }
+.nv-rb-arriba { display: grid; grid-template-columns: 92px minmax(0, 1fr) 92px; align-items: center; gap: 12px; padding: 0 16px; }
+.nv-rb-carrete { width: 92px; height: 92px; border-radius: 50%; background: #0B0820; }
+.nv-rb-cinta-e { fill: #5A3FD6; }
+.nv-rb-nucleo { transform-box: view-box; transform-origin: 50px 50px; }
+.nv-rb-lcd { display: grid; justify-items: center; text-align: center; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.nv-rb-lcd b { font-size: 44px; font-weight: 700; font-stretch: 62%; color: var(--nv-amarillo); line-height: 1; }
+.nv-rb-lcd span { font-size: 14px; font-stretch: 80%; color: #CFC8EE; margin-top: 4px; }
+
+/* La cinta: banda violeta de lado a lado, con los productos encima */
+.nv-rb-cinta { position: relative; display: flex; gap: 12px; list-style: none; margin: 14px 0 0; padding: 12px calc(50% - 91px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: linear-gradient(#5A3FD6, #5A3FD6) 0 50% / 100% 92px no-repeat; overscroll-behavior-x: contain; }
+.nv-rb-cinta::-webkit-scrollbar { display: none; }
+.nv-rb-cinta:focus-visible { outline: 3px solid var(--nv-amarillo); outline-offset: -3px; }
+.nv-rb-cinta li { flex: 0 0 182px; scroll-snap-align: center; scroll-snap-stop: normal; }
+.nv-rb-cinta a { display: grid; gap: 4px; height: 100%; align-content: start; padding: 10px 12px 12px; border-radius: 10px; background: #F4F3F8; color: var(--nv-tinta); text-decoration: none; transform: scale(.93); filter: brightness(.7); transition: transform .18s ease-out, filter .18s; }
+.nv-rb-cinta .aca a { transform: none; filter: none; }
+.nv-rb-cinta a:focus-visible { outline: 3px solid var(--nv-amarillo); outline-offset: 2px; filter: none; }
+.nv-rb-foto { display: block; height: 108px; }
+.nv-rb-foto .foto, .nv-rb-foto .arte { width: 100%; height: 100%; object-fit: contain; }
+.nv-rb-nombre { font-size: 14px; line-height: 1.25; min-height: 2.5em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nv-rb-cinta b { font-size: 19px; font-weight: 800; font-stretch: 104%; }
+.nv-rb-teclas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px 3px; }
+.nv-rb-teclas button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border: 0; border-radius: 8px; background: #F4F3F8; box-shadow: 0 3px 0 0 #8C84B5; color: var(--nv-tinta); font-size: 16px; font-weight: 700; font-stretch: 86%; cursor: pointer; touch-action: manipulation; }
+.nv-rb-teclas button:active { transform: translateY(3px); box-shadow: none; }
+.nv-rb-teclas button:disabled { background: #3A3363; box-shadow: 0 3px 0 0 #241E45; color: #A69FCB; cursor: default; }
+.nv-rb-teclas button:focus-visible { outline: 3px solid var(--nv-amarillo); outline-offset: 3px; }
+.nv-rb-teclas svg { width: 22px; height: 22px; fill: currentColor; }
+@media (max-width: 640px) { .nv-rb h2 { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .nv-rb * { transition: none !important; } }

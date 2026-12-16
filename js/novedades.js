@@ -24,6 +24,9 @@
     { nombre: 'iconos-pixel', rutas: ['', 'pixel'], v: 'fa5aba8439', vcss: 'd08f24e65d' },
     { nombre: 'escenas', rutas: [''], v: '5fa886eba8', vcss: 'e02149cb7c' },
     { nombre: 'ingresos', rutas: [''], pantallas: ['ingresos'], v: '699ad8e315', vcss: '0b89ea1524' },
+    { nombre: 'ficha-panel', rutas: ['p'], v: '6a801095a3', vcss: '0388ad4316' },
+    { nombre: 'perilla-precio', rutas: ['c', 'buscar', 'todo', 'ofertas'], v: '027892f855', vcss: '236e2f54c5' },
+    { nombre: 'rebobinar', rutas: ['p'], v: '665084676e', vcss: 'a1e03f3a02' },
     { nombre: 'por-partes', rutas: ['p'], v: '204f92102e', vcss: 'f3a96ca900' },
     { nombre: 'dibujar-pixel', rutas: [], pantallas: ['pixel'], v: 'fb563c66ae', vcss: '93f9e607d8' }
   ];
