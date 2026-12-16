@@ -20,7 +20,10 @@
     { nombre: 'en-avion', rutas: ['p'], v: '0314576feb', vcss: '4749dc958b' },
     { nombre: 'datos-clave', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p'], v: '8b710a5940', vcss: 'b64aa228f9' },
     { nombre: 'probar-teclado', rutas: ['p'], v: '0058b9d24c', vcss: 'a705e6adaa' },
-    { nombre: 'tipos-tecla', rutas: ['p'], v: '688573b06a', vcss: '4f79007027' }
+    { nombre: 'tipos-tecla', rutas: ['p'], v: '688573b06a', vcss: '4f79007027' },
+    { nombre: 'iconos-pixel', rutas: ['', 'pixel'], v: 'fa5aba8439', vcss: 'd08f24e65d' },
+    { nombre: 'escenas', rutas: [''], v: '5fa886eba8', vcss: 'e02149cb7c' },
+    { nombre: 'dibujar-pixel', rutas: [], pantallas: ['pixel'], v: 'fb563c66ae', vcss: '93f9e607d8' }
   ];
 
   const promesas = {};

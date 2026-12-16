@@ -1,0 +1,50 @@
+/* novedades/escenas.css — "¿Para qué momento es?" (2026-12-15, idea: Divoom). */
+.nv-es { margin-top: 32px; display: grid; gap: 14px; min-width: 0; }
+.nv-es > * { min-width: 0; }
+.nv-es-cab h2 { margin: 0 0 4px; font-size: 24px; font-weight: 800; font-stretch: 112%; letter-spacing: -.015em; line-height: 1.1; }
+.nv-es-cab p { margin: 0; color: #4A4566; font-size: 15px; }
+.nv-es-equipo { border-radius: 18px; background: #17132E; padding: 10px; box-shadow: 0 16px 30px -22px rgba(12, 8, 36, .9); }
+.nv-es-pantalla { border-radius: 10px; background: #07060C; padding: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); }
+.nv-es-pantalla canvas { display: block; width: 100%; aspect-ratio: 64 / 30; }
+.nv-es-tabs { display: flex; gap: 6px; margin-top: 10px; }
+.nv-es-tabs button {
+  flex: 1 1 auto; min-height: 44px; padding: 0 6px; border: 0; border-radius: 9px; cursor: pointer; white-space: nowrap;
+  background: #2B2553; color: #E9E6FB; font-size: 14.5px; font-weight: 700; font-stretch: 88%;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .3);
+}
+.nv-es-tabs button:hover { background: #383069; }
+.nv-es-tabs button[aria-selected="true"] { background: #FFD400; color: #17132E; box-shadow: inset 0 3px 0 rgba(0, 0, 0, .14); }
+.nv-es-tabs button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.nv-es-panel { display: grid; gap: 12px; align-content: start; }
+.nv-es-txt { margin: 0; font-size: 15px; color: #4A4566; }
+.nv-es-txt strong { color: #17132E; }
+.nv-es-lista {
+  list-style: none; margin: 0 -14px; padding: 2px 14px 8px; display: grid; grid-auto-flow: column; grid-auto-columns: 150px; gap: 10px;
+  overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 14px; scrollbar-width: none;
+}
+.nv-es-lista::-webkit-scrollbar { display: none; }
+.nv-es-lista:focus-visible { outline: 3px solid #3B12D9; outline-offset: -2px; border-radius: 12px; }
+.nv-es-card { scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 8px 8px 8px 10px; background: #fff; border: 1px solid #E1E0EB; border-radius: 12px; }
+.nv-es-foto { display: block; height: 104px; margin-left: -2px; border-radius: 8px; overflow: hidden; background: #fff; }
+.nv-es-foto .foto, .nv-es-foto .arte, .nv-es-foto svg, .nv-es-foto img { width: 100%; height: 100%; object-fit: contain; }
+.nv-es-nombre {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em;
+  font-size: 14px; line-height: 1.25; text-decoration: none; color: #17132E;
+}
+.nv-es-nombre:hover { color: #3B12D9; text-decoration: underline; }
+.nv-es-pie { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; }
+.nv-es-pie strong { font-size: 16px; font-stretch: 96%; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.nv-es-pie button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -2px -2px 0; border: 0; border-radius: 10px; background: #3B12D9; color: #fff; cursor: pointer; }
+.nv-es-pie button:hover { background: #2A0BA6; }
+.nv-es-pie button:focus-visible { outline: 3px solid #FFD400; outline-offset: 1px; }
+.nv-es-pie svg { width: 20px; height: 20px; }
+.nv-es-ver { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 14.5px; color: #4A4566; }
+.nv-es-ver a { display: inline-flex; align-items: center; min-height: 32px; color: #3B12D9; font-weight: 700; text-underline-offset: 3px; }
+@media (min-width: 901px) {
+  .nv-es { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 16px 24px; }
+  .nv-es-cab { grid-column: 1 / -1; }
+  .nv-es-equipo { align-self: start; }
+  .nv-es-tabs button { font-size: 16px; font-stretch: 100%; }
+  .nv-es-lista { margin: 0; padding: 0; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; }
+  .nv-es-foto { height: 96px; }
+}

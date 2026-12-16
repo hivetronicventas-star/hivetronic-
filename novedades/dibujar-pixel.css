@@ -1,0 +1,64 @@
+/* novedades/dibujar-pixel.css — "Dibujá en píxeles", #/pixel (2026-12-15, idea: Divoom). */
+.nv-dj { max-width: 1000px; margin: 0 auto; }
+.nv-dj-cab { padding: 10px 0 14px; }
+.nv-dj-cab h1 { margin: 0 0 8px; font-size: clamp(32px, 8vw, 56px); font-stretch: 110%; letter-spacing: -.035em; line-height: .98; outline: none; }
+.nv-dj-cab p { margin: 0; max-width: 52ch; font-size: 16px; color: #4A4566; }
+.nv-dj-recibido { display: grid; gap: 10px; margin-bottom: 14px; padding: 14px 16px; border-radius: 14px; background: #FFD400; color: #17132E; }
+.nv-dj-recibido p { margin: 0; }
+.nv-dj-recibido div { display: flex; flex-wrap: wrap; gap: 8px; }
+.nv-dj-chico { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 0; border-radius: 9px; background: #17132E; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; }
+a.nv-dj-chico { background: transparent; color: #17132E; box-shadow: inset 0 0 0 2px #17132E; }
+.nv-dj-cuerpo { display: grid; gap: 14px; min-width: 0; }
+.nv-dj-cuerpo > * { min-width: 0; }
+.nv-dj-equipo { padding: 10px; border-radius: 20px; background: #17132E; box-shadow: 0 18px 34px -22px rgba(12, 8, 36, .9); }
+.nv-dj-pantalla { position: relative; padding: 6px; border-radius: 12px; background: #07060C; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); }
+.nv-dj-pantalla canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; border-radius: 4px; }
+.nv-dj-pantalla canvas:focus { outline: none; }
+.nv-dj-pantalla canvas:focus-visible { outline: 3px solid #FFD400; outline-offset: 5px; }
+.nv-dj-pantalla.nv-dj-esp::after { content: ''; position: absolute; top: 6px; bottom: 6px; left: 50%; border-left: 2px dashed rgba(255, 212, 0, .75); transform: translateX(-1px); pointer-events: none; }
+.nv-dj-cuadros { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.nv-dj-play { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 100px; min-height: 46px; padding: 0 12px; border: 0; border-radius: 10px; background: #FFD400; color: #17132E; font-weight: 800; font-size: 15px; cursor: pointer; }
+.nv-dj-play i { width: 12px; height: 14px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.nv-dj-play[aria-pressed="true"] i { clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%); }
+.nv-dj-play:disabled { background: #2B2553; color: #A9A3D6; cursor: default; }
+.nv-dj-tira { display: flex; gap: 6px; min-width: 0; flex: 1; }
+.nv-dj-tira button { flex: 0 1 46px; min-width: 0; height: 46px; padding: 4px; border: 0; border-radius: 9px; background: #07060C; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); cursor: pointer; }
+.nv-dj-tira button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #FFD400; }
+.nv-dj-tira canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+.nv-dj-tira .nv-dj-mas { flex-basis: 34px; background: #2B2553; color: #fff; font-size: 22px; font-weight: 700; line-height: 1; padding: 0; }
+.nv-dj-equipo button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.nv-dj-panel { display: grid; gap: 14px; align-content: start; }
+.nv-dj-panel > * { min-width: 0; }
+.nv-dj-colores { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.nv-dj-colores button { height: 42px; padding: 0; border: 0; border-radius: 9px; background: var(--c); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(23, 19, 46, .28); }
+.nv-dj-colores button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #17132E, inset 0 0 0 5px #fff; }
+.nv-dj-goma { background: linear-gradient(to top right, #fff 46%, #FF2B4E 46% 54%, #fff 54%) !important; }
+.nv-dj-tools { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.nv-dj-tools button { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 58px; padding: 4px 2px; border: 1px solid #D5D2E6; border-radius: 10px; background: #fff; color: #17132E; font-size: 13px; font-weight: 700; font-stretch: 92%; cursor: pointer; }
+.nv-dj-tools svg { width: 22px; height: 22px; }
+.nv-dj-tools button[aria-pressed="true"] { background: #3B12D9; border-color: #3B12D9; color: #fff; }
+.nv-dj-tools button:disabled { color: #6E6987; background: #ECEBF3; cursor: default; }
+.nv-dj-panel button:focus-visible, .nv-dj-chico:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; }
+.nv-dj-partidas h2 { margin: 0 0 8px; font-size: 17px; font-weight: 800; }
+.nv-dj-fila { display: flex; gap: 8px; margin: 0 -14px; padding: 3px 14px 6px; overflow-x: auto; scrollbar-width: none; }
+.nv-dj-fila::-webkit-scrollbar { display: none; }
+.nv-dj-fila button { flex: 0 0 80px; display: grid; justify-items: center; gap: 5px; padding: 8px 4px 7px; border: 0; border-radius: 11px; background: #17132E; color: #E9E6FB; font-size: 12.5px; font-weight: 600; font-stretch: 90%; cursor: pointer; }
+.nv-dj-fila canvas { width: 48px; height: 48px; }
+.nv-dj-compartir { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; }
+.nv-dj-compartir .boton { min-height: 50px; padding: 0 10px; }
+.nv-dj-bajar { background: #fff; color: #17132E; box-shadow: inset 0 0 0 2px #17132E; }
+.nv-dj-compartir p { grid-column: 1 / -1; margin: 0; font-size: 14px; color: #4A4566; }
+.nv-dj-cta { margin-top: 22px; padding: 26px 22px; border-radius: 20px; color: #F4F2FF; background: #17132E; }
+.nv-dj-cta h2 { margin: 0 0 8px; font-size: clamp(24px, 6vw, 34px); font-stretch: 110%; letter-spacing: -.025em; line-height: 1.02; }
+.nv-dj-cta p { margin: 0 0 16px; max-width: 48ch; color: #CFC9F2; }
+.nv-dj-cta div { display: flex; flex-wrap: wrap; gap: 10px; }
+.nv-dj-cta .boton { min-height: 48px; padding: 0 20px; }
+.nv-dj-cta-1 { background: #FFD400; color: #17132E; }
+.nv-dj-cta-2 { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5); }
+/* En el celular el botón flotante taparía colores y herramientas: acá se esconde (WhatsApp sigue en el pie) */
+@media (max-width: 900px) { body:has(.nv-dj) .wa-flotante { display: none; } }
+@media (min-width: 901px) {
+  .nv-dj-cuerpo { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .nv-dj-colores button { height: 48px; }
+  .nv-dj-fila { margin: 0; padding: 3px; flex-wrap: wrap; overflow: visible; }
+}
