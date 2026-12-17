@@ -1,0 +1,83 @@
+/* novedades/en-estereo.css — "Llevate dos y armá el estéreo" en fichas de parlantes con TWS (2026-12-17, idea: GravaStar). Lo carga js/novedades.js en #/p/… */
+.nv-es {
+  display: grid; gap: 14px; min-width: 0; margin-top: 20px; padding: 18px 14px 16px; border-radius: 14px;
+  background: #FFFFFF; border: 1px solid var(--borde, #DDD9EA); color: #17132E; font-family: 'Archivo', system-ui, sans-serif;
+}
+.nv-es > * { min-width: 0; }
+.nv-es h2 { margin: 0 0 6px; font-size: 24px; line-height: 1.08; font-weight: 800; font-stretch: 108%; letter-spacing: -.02em; }
+.nv-es p { margin: 0; }
+.nv-es-texto p { font-size: 15.5px; line-height: 1.45; color: #4A4468; }
+
+/* La sala, vista desde arriba */
+.nv-es-sala {
+  position: relative; width: 100%; max-width: 560px; justify-self: center; aspect-ratio: 330 / 300; border-radius: 12px; overflow: hidden; isolation: isolate; user-select: none; -webkit-user-select: none;
+  background: linear-gradient(180deg, #E4DEFB 0 25%, #F2EFFD 25% 100%);
+}
+.nv-es-sala > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nv-es-ondas { transition: transform .55s cubic-bezier(.3, 1.25, .5, 1); }
+.nv-es-ondas circle { fill: none; stroke-width: 2.2; vector-effect: non-scaling-stroke; opacity: calc(.34 - var(--i) * .08); transform-box: fill-box; transform-origin: center; }
+.nv-es-ondas.l circle { stroke: #3B12D9; }
+.nv-es-ondas.r circle { stroke: #FF2B4E; }
+.nv-es-sala[data-modo="1"] .nv-es-ondas.r { opacity: 0; }
+.nv-es-ideal { fill: rgba(255, 212, 0, .22); stroke: #C79F00; stroke-width: 1.6; stroke-dasharray: 5 5; opacity: 0; transition: opacity .4s ease, fill .3s ease; }
+.nv-es-sala[data-modo="2"] .nv-es-ideal { opacity: 1; }
+.nv-es-sala.bien .nv-es-ideal { fill: rgba(255, 212, 0, .6); stroke-dasharray: none; }
+.nv-es-tri { fill: none; stroke: #17132E; stroke-width: 1.4; stroke-dasharray: 2 6; stroke-linecap: round; opacity: .5; }
+
+.nv-es-par { position: absolute; width: 33%; height: 37%; transform: translate(-50%, -50%); display: grid; place-items: center; transition: left .55s cubic-bezier(.3, 1.25, .5, 1), opacity .3s ease; }
+.nv-es.con-fondo .nv-es-par { mix-blend-mode: multiply; }
+.nv-es-par .foto, .nv-es-par .arte { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+.nv-es-par .nv-es-recorte { position: absolute; left: 50%; top: 50%; height: auto; max-width: none; }
+.nv-es-sala[data-modo="1"]:not(.par) .nv-es-par.r { opacity: 0; }
+
+.nv-es-ins {
+  position: absolute; transform: translate(-50%, -50%); padding: 4px 9px; border-radius: 999px; background: #17132E; color: #FFFFFF; font-size: 12.5px; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  transition: left .55s cubic-bezier(.3, 1.25, .5, 1), top .55s cubic-bezier(.3, 1.25, .5, 1);
+}
+.nv-es-sala[data-modo="2"] .nv-es-ins.g { background: #3B12D9; }
+.nv-es-sala[data-modo="2"] .nv-es-ins.t { background: #D0103A; }
+
+.nv-es-vos { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.nv-es-vos svg { display: block; width: 50px; height: 50px; margin: 1px auto 0; filter: drop-shadow(0 4px 6px rgba(23, 19, 46, .28)); transition: transform .15s ease; }
+.nv-es-vos span { position: absolute; left: 50%; top: 30px; transform: translate(-50%, -50%); font: 800 11.5px/1 'Archivo', system-ui, sans-serif; color: #17132E; pointer-events: none; margin-top: 1px; }
+.nv-es-vos.moviendo { cursor: grabbing; }
+.nv-es-vos.moviendo svg { transform: scale(1.1); }
+.nv-es-vos:focus-visible { outline: 3px solid #3B12D9; outline-offset: 0; border-radius: 50%; }
+
+/* Controles */
+.nv-es-controles { display: grid; gap: 12px; }
+.nv-es-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #ECE9F7; }
+.nv-es-modos button { min-height: 44px; padding: 0 8px; border: 0; border-radius: 9px; background: none; color: #4A4468; font: 750 15px/1.1 'Archivo', system-ui, sans-serif; cursor: pointer; }
+.nv-es-modos button[aria-pressed="true"] { background: #FFFFFF; color: #3B12D9; box-shadow: 0 1px 4px rgba(23, 19, 46, .18); }
+.nv-es-play { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border: 0; border-radius: 10px; background: #3B12D9; color: #FFFFFF; font: 800 17px/1 'Archivo', system-ui, sans-serif; cursor: pointer; }
+.nv-es-play:hover { background: #2E0EAE; }
+.nv-es-play svg { width: 20px; height: 20px; fill: #FFD400; }
+.nv-es-play .s, .nv-es-play[aria-pressed="true"] .p { display: none; }
+.nv-es-play[aria-pressed="true"] .s { display: inline; }
+.nv-es-modos button:focus-visible, .nv-es-play:focus-visible { outline: 3px solid #17132E; outline-offset: 2px; }
+.nv-es-dice { min-height: 4.2em; font-size: 15.5px; line-height: 1.4; }
+.nv-es-compra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-top: 12px; border-top: 1px solid var(--borde, #DDD9EA); }
+.nv-es-compra p { display: grid; }
+.nv-es-compra p span { font-size: 14px; color: #4A4468; }
+.nv-es-compra p b { font-size: 26px; font-weight: 800; font-stretch: 110%; letter-spacing: -.02em; }
+.nv-es-boton .boton { min-height: 48px; padding: 0 20px; }
+.nv-es-listo { background: #FFFFFF; color: #3B12D9; border: 2px solid #3B12D9; }
+.nv-es-nota { font-size: 13px; line-height: 1.4; color: #635D80; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nv-es-sala.sonando .nv-es-ondas circle { r: 152px; animation: nv-es-onda 2.6s linear infinite; animation-delay: calc(var(--i) * -.65s); }
+  .nv-es-sala.sonando .nv-es-ins { animation: nv-es-late 1.304s ease-out infinite; }
+  .nv-es-sala.sonando .nv-es-ins.g { animation-duration: .326s; }
+  .nv-es-sala.sonando .nv-es-ins.t { animation-delay: .652s; }
+}
+@keyframes nv-es-onda { from { transform: scale(.16); opacity: .75; } to { transform: scale(1); opacity: 0; } }
+@keyframes nv-es-late { 0% { box-shadow: 0 0 0 0 rgba(255, 212, 0, .95); } 100% { box-shadow: 0 0 0 9px rgba(255, 212, 0, 0); } }
+.nv-es.quieto * { transition: none !important; }
+
+@media (min-width: 860px) {
+  .nv-es { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 16px 32px; padding: 26px 28px; align-items: start; }
+  .nv-es-sala { grid-row: 1 / span 2; justify-self: start; }
+  .nv-es-texto { grid-column: 2; grid-row: 1; }
+  .nv-es-controles { grid-column: 2; grid-row: 2; }
+  .nv-es h2 { font-size: 30px; }
+}

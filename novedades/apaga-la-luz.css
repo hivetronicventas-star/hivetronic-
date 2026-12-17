@@ -1,0 +1,55 @@
+/* novedades/apaga-la-luz.css — "Apagá la luz" en fichas de productos con luces (2026-12-17, idea: GravaStar). Lo carga js/novedades.js en #/p/… */
+
+/* La cuerda del velador */
+.nv-al-cuerda {
+  --tiro: 0px; position: absolute; z-index: 3; top: 0; left: 14px; min-width: 64px; height: 92px; padding: 0; margin: 0; border: 0; background: none;
+  display: flex; align-items: flex-start; gap: 8px; color: #17132E; cursor: pointer; touch-action: pan-x; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+.nv-al-cuerda[hidden] { display: none; }
+.nv-al-cuerda.con-insignia { left: 96px; }
+.nv-al-hilo { position: relative; flex: none; width: 20px; height: 100%; }
+.nv-al-hilo::before { content: ''; position: absolute; left: 9px; top: 0; width: 2px; height: 54px; background: repeating-linear-gradient(180deg, #8F87B8 0 3px, #C9C4E4 3px 5px); transform-origin: top; transform: scaleY(calc(1 + var(--tiro) / 54px)); }
+.nv-al-hilo i {
+  position: absolute; left: 0; top: 52px; width: 20px; height: 26px; border-radius: 9px 9px 11px 11px; transform: translateY(var(--tiro));
+  background: linear-gradient(90deg, #3B12D9, #6A48F0 45%, #2E0EAE); box-shadow: 0 4px 8px rgba(23, 19, 46, .3), inset 0 -5px 0 rgba(255, 212, 0, .95);
+}
+.nv-al-cuerda:not(.tirando) .nv-al-hilo i, .nv-al-cuerda:not(.tirando) .nv-al-hilo::before { transition: transform .5s cubic-bezier(.3, 2.2, .5, 1); }
+.nv-al-txt { margin-top: 53px; padding: 5px 9px; border-radius: 999px; background: rgba(255, 255, 255, .92); font: 750 13px/1.1 'Archivo', system-ui, sans-serif; font-stretch: 95%; white-space: nowrap; box-shadow: 0 1px 4px rgba(23, 19, 46, .16); }
+.nv-al-cuerda:focus-visible { outline: 3px solid var(--violeta, #3B12D9); outline-offset: 2px; border-radius: 10px; }
+.nv-al-on .nv-al-cuerda:focus-visible { outline-color: #FFD400; }
+.nv-al-on .nv-al-txt { background: rgba(255, 255, 255, .12); color: #FFFFFF; box-shadow: none; }
+
+/* El cuarto a oscuras */
+.ficha-galeria.nv-al-on { background: rgb(24, 18, 58); }
+.nv-al-on .insignias, .nv-al-on .miniaturas { opacity: .45; transition: opacity .4s ease; }
+.nv-al-on .miniaturas:hover, .nv-al-on .miniaturas:focus-within { opacity: 1; }
+.ficha-imagen { position: relative; }
+.nv-al-capas {
+  position: absolute; inset: 0; isolation: isolate; opacity: 0; pointer-events: none; transition: opacity .4s ease;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.nv-al-on .nv-al-capas { opacity: 1; transition-duration: .12s; }
+.nv-al-capas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.nv-al-pared, .nv-al-brillo, .nv-al-luces { mix-blend-mode: screen; opacity: 0; }
+.nv-al-on .nv-al-pared { opacity: .85; }
+.nv-al-on .nv-al-brillo { opacity: var(--fuerza, .6); }
+.nv-al-on .nv-al-luces { opacity: 1; }
+/* El brillo del giroscopio no va a oscuras */
+.nv-al-on .ficha-imagen.tilt::after { display: none; }
+
+.nv-al-nota { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; margin: 0; font-size: 12.5px; line-height: 1.3; color: #C6BFEE; text-align: center; text-shadow: 0 0 6px rgb(24, 18, 58); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Arranca titilando, como un LED que prende, y después el color va pasando despacio */
+  .nv-al-on .nv-al-luces { animation: nv-al-prende .9s steps(1) .15s backwards, nv-al-color 14s linear 1.2s infinite; }
+  .nv-al-on .nv-al-brillo { animation: nv-al-prende .9s steps(1) .15s backwards, nv-al-color 14s linear 1.2s infinite, nv-al-late 2.8s ease-in-out 1.2s infinite alternate; }
+  .nv-al-on .nv-al-pared { animation: nv-al-aparece 1.4s ease .5s backwards, nv-al-color 14s linear 1.2s infinite; }
+}
+@keyframes nv-al-prende { 0% { opacity: 0; } 18% { opacity: 1; } 28% { opacity: .1; } 44% { opacity: .9; } 56% { opacity: .25; } 72% { opacity: 1; } }
+@keyframes nv-al-color { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+@keyframes nv-al-late { from { opacity: calc(var(--fuerza, .6) * 1.1); } to { opacity: calc(var(--fuerza, .6) * .6); } }
+@keyframes nv-al-aparece { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .nv-al-capas { transform: none; }
+  .nv-al-capas, .nv-al-cuerda * { transition: none !important; }
+}

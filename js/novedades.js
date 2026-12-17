@@ -28,6 +28,9 @@
     { nombre: 'perilla-precio', rutas: ['c', 'buscar', 'todo', 'ofertas'], v: '027892f855', vcss: '236e2f54c5' },
     { nombre: 'rebobinar', rutas: ['p'], v: '665084676e', vcss: 'a1e03f3a02' },
     { nombre: 'por-partes', rutas: ['p'], v: '204f92102e', vcss: 'f3a96ca900' },
+    { nombre: 'contornos', rutas: ['black'], v: '36c32eed39', vcss: '737a45c1dd' },
+    { nombre: 'apaga-la-luz', rutas: ['p'], v: '12d07f085d', vcss: '6977ef1b7c' },
+    { nombre: 'en-estereo', rutas: ['p'], v: 'c418aece2c', vcss: '32c1cd38a5' },
     { nombre: 'dibujar-pixel', rutas: [], pantallas: ['pixel'], v: 'fb563c66ae', vcss: '93f9e607d8' }
   ];
 
