@@ -1305,3 +1305,25 @@ body.en-black .pie { background: #0D0B12; color: var(--gris-calido); }
 .lab-cta-botones .boton { min-height: 48px; padding: 0 22px; }
 .lab-cta .lab-nota { font-size: 13.5px; margin: 16px 0 0; color: #A9A3D6; }
 @media (prefers-reduced-motion: reduce) { .lab-paso.ahora { transform: none; } }
+
+/* ---------- Vista 360 (cuadros del video del producto) ---------- */
+.giro360 { position: relative; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; border-radius: 10px; outline: none; }
+.giro360:active { cursor: grabbing; }
+.giro360:focus-visible { box-shadow: 0 0 0 3px var(--violeta); }
+.giro360-primera, .giro360-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.giro360-primera { object-fit: contain; object-position: 50% 100%; padding: 4.8% 6% 4.8%; box-sizing: border-box; pointer-events: none; }
+.giro360.listo .giro360-primera { visibility: hidden; }
+.giro360-pista svg, .giro360-mini svg { width: 18px; height: 18px; flex: none; }
+.giro360-pista { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
+  background: rgba(255, 255, 255, .92); color: var(--tinta); font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 14px rgba(23, 19, 46, .12); transition: opacity .4s ease; pointer-events: none; }
+.giro360.usado .giro360-pista { opacity: 0; }
+.giro360-carga { position: absolute; left: 22%; right: 22%; bottom: 0; height: 3px; border-radius: 3px; background: rgba(23, 19, 46, .1); overflow: hidden; transition: opacity .4s ease; }
+.giro360-carga i { display: block; height: 100%; background: var(--violeta); transform: scaleX(0); transform-origin: left; transition: transform .2s linear; }
+.giro360.cargado .giro360-carga { opacity: 0; }
+.miniatura-360 { position: relative; }
+.miniatura-360 span { position: absolute; inset: auto 2px 2px auto; background: var(--tinta); color: #fff; font-size: 10px; font-weight: 800; border-radius: 6px; padding: 1px 4px; }
+.giro360-mini { position: absolute; right: 8px; bottom: 6px; display: inline-flex; align-items: center; gap: 3px; padding: 3px 7px 3px 5px; border-radius: 999px; background: rgba(23, 19, 46, .86); color: #fff; font-size: 11px; font-weight: 800; }
+.giro360-tarjeta { position: absolute; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+.tarjeta-img.girando .giro360-tarjeta { opacity: 1; }
+.tarjeta-img > .foto { transition: opacity .25s ease; }
+.tarjeta-img.girando > .foto { opacity: 0; }

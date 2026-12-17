@@ -64,7 +64,7 @@
   const PORTADA = ['jbl-boombox-3', 'jbl-xtreme-4', 'parlante-bluetooth-jbl-charge-6', 'lidimi-ld-s986ac'];
   function parlantesPortada() {
     return PORTADA.map((id) => S.producto(id)).filter((p) => p && S.disponible(p))
-      .map((p) => ({ id: p.id, src: `uploads/black/${p.id}.webp`, nombre: p.nombre, precio: p.precio }));
+      .map((p) => ({ id: p.id, src: `uploads/black/${p.id}.webp`, nombre: p.nombre, precio: p.precio, giro: p.giro360 || null }));
   }
   function mostrarChip(p) {
     const chip = document.getElementById('hero-chip');
@@ -209,6 +209,7 @@
     if (window.matchMedia('(pointer: coarse)').matches && !h.classList.contains('con-giro')) h.classList.add('pedir-giro');
   }, 1800);
   function observar(raiz) {
+    if (window.Giro360) window.Giro360.tarjetas(raiz);
     if (reducir) return;
     if (!io) io = new IntersectionObserver((es) => es.forEach((x) => (x.isIntersecting ? activos.add(x.target) : activos.delete(x.target))), { rootMargin: '80px' });
     $$('[data-tilt], .tarjeta-img, .ficha-imagen', raiz).forEach((el) => {

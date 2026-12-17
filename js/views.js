@@ -4,6 +4,7 @@
   const { $, $$, esc, plata, porcentaje, leer, guardar, estrellas, debounce } = window.U;
   const S = window.Store;
   const Art = window.Art;
+  const G = window.Giro360;
 
   const urlProducto = (p) => `#/p/${encodeURIComponent(p.id)}`;
 
@@ -82,9 +83,9 @@
       compra = `${selector(1, Math.max(1, restante), 'tarjeta')}
                <button type="button" class="boton boton-compra" data-accion="agregar" data-id="${esc(p.id)}" ${restante <= 0 ? 'disabled' : ''}>${restante <= 0 ? 'En tu carrito' : 'Agregar'}</button>`;
     return `<article class="tarjeta ${!S.disponible(p) ? 'agotado' : ''} ${S.aConsultar(p) ? 'consultar' : ''}" data-id="${esc(p.id)}">
-      <a class="tarjeta-img" href="${urlProducto(p)}" style="--cat:${cat ? cat.color : '#3B12D9'}" tabindex="-1" aria-hidden="true">
+      <a class="tarjeta-img" href="${urlProducto(p)}" style="--cat:${cat ? cat.color : '#3B12D9'}" tabindex="-1" aria-hidden="true"${G.datosTarjeta(p)}>
         ${Art.producto(p)}
-        ${insignias(p)}
+        ${insignias(p)}${G.marcaTarjeta(p)}
       </a>
       <div class="tarjeta-cuerpo">
         <p class="tarjeta-marca">${esc(p.marca || nombreCategoriaCorta(p))}</p>
@@ -498,6 +499,7 @@
     const cpGuardado = leer('cp', '');
     const specs = Object.entries(p.especificaciones || {});
     const fotos = [p.imagen, ...(p.imagenes || [])].filter(Boolean);
+    const con360 = G.valido(p);
     const ent = cfg.entregas || {};
     const puntos = (ent.puntosEncuentro || []).filter((x) => x.id !== 'otro').map((x) => x.nombre);
 
@@ -524,9 +526,9 @@
       <article class="ficha">
         <div class="ficha-galeria" style="--cat:${cat ? cat.color : '#3B12D9'}">
           ${insignias(p)}
-          <div class="ficha-imagen" data-galeria>${Art.producto(p, { clase: 'grande' })}</div>
-          ${fotos.length > 1 ? `<div class="miniaturas" role="group" aria-label="Fotos del producto">${fotos
-            .map((f, i) => `<button type="button" class="miniatura ${i === 0 ? 'activa' : ''}" data-foto="${esc(f)}" aria-label="Ver foto ${i + 1} de ${fotos.length}" ${i === 0 ? 'aria-current="true"' : ''}><img src="${esc(f)}" alt="" loading="lazy"></button>`)
+          <div class="ficha-imagen" data-galeria>${con360 ? G.html(p) : Art.producto(p, { clase: 'grande' })}</div>
+          ${fotos.length > 1 || (con360 && fotos.length) ? `<div class="miniaturas" role="group" aria-label="Fotos del producto">${con360 ? `<button type="button" class="miniatura miniatura-360 activa" data-giro aria-label="Ver el producto en 360 grados" aria-current="true"><img src="${esc(G.ruta(p.giro360, 0, true))}" alt="" loading="lazy"><span aria-hidden="true">360°</span></button>` : ''}${fotos
+            .map((f, i) => `<button type="button" class="miniatura ${i === 0 && !con360 ? 'activa' : ''}" data-foto="${esc(f)}" aria-label="Ver foto ${i + 1} de ${fotos.length}" ${i === 0 && !con360 ? 'aria-current="true"' : ''}><img src="${esc(f)}" alt="" loading="lazy"></button>`)
             .join('')}</div>` : ''}
         </div>
         <div class="ficha-info">
@@ -601,9 +603,11 @@
           x.classList.toggle('activa', x === b);
           x === b ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current');
         });
-        visor.innerHTML = `<img class="foto grande" src="${esc(b.dataset.foto)}" alt="${esc(p.nombre)}">`;
+        if (b.hasAttribute('data-giro')) { visor.innerHTML = G.html(p); G.iniciar($('[data-giro360]', visor), p); }
+        else visor.innerHTML = `<img class="foto grande" src="${esc(b.dataset.foto)}" alt="${esc(p.nombre)}">`;
       })
     );
+    if (con360) G.iniciar($('[data-giro360]', visor), p);
 
     // Combo: total dinámico
     const combos = $$('[data-combo]', main);

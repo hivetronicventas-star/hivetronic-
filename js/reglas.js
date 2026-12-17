@@ -63,6 +63,11 @@
       activo: p.activo !== false
     };
     if (precioAnterior) producto.precioAnterior = precioAnterior;
+    // Vista 360 (la arma scripts/video-360.py); se conserva al editar el producto
+    const g = p.giro360;
+    if (g && typeof g === 'object' && /^uploads\/360\/[a-z0-9-]+$/.test(String(g.carpeta || '')) && Number(g.cuadros) > 1) {
+      producto.giro360 = { carpeta: String(g.carpeta), cuadros: Math.round(Number(g.cuadros)), sentido: Number(g.sentido) === -1 ? -1 : 1, ancho: Math.round(Number(g.ancho) || 0), alto: Math.round(Number(g.alto) || 0) };
+    }
     return { producto };
   }
 
