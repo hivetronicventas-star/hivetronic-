@@ -27,8 +27,10 @@
     return `<section class="hero-max" aria-labelledby="hero-max-titulo">
       <div class="hero-max-escena" id="hero-escena">
         <div class="hero-max-poster" aria-hidden="true">${iconoHex()}</div>
-        <canvas id="hero-canvas" role="img" aria-label="Parlante Hivetronic en 3D: arrastralo para girarlo y tocalo para que lata más fuerte."></canvas>
-        <p class="hero-max-pista" aria-hidden="true">Arrastralo para girarlo. Tocalo para el drop.</p>
+        <canvas id="hero-canvas" role="img" aria-label="Parlantes que vendemos, en movimiento: movelo con el dedo y tocalo para ver otro."></canvas>
+        <p class="hero-max-pista" aria-hidden="true">Movelo con el dedo. Tocalo para ver otro parlante.</p>
+        <a class="hero-chip" id="hero-chip" href="#/c/parlantes" hidden></a>
+        <button type="button" class="hero-otro" data-accion="otro-parlante" aria-label="Ver otro parlante" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         ${lucesHTML()}
       </div>
       <div class="hero-max-texto">
@@ -58,6 +60,24 @@
     return `<div class="hero-luces" role="group" aria-label="Luz del parlante"><span aria-hidden="true">Luz</span>${MODOS_LUZ.map((m) => `<button type="button" class="hero-luz" data-luz="${m.id}" aria-pressed="${m.id === actual}" aria-label="Luz: ${m.n}" title="${m.n}" style="--c:${m.c}"></button>`).join('')}</div>`;
   }
   let hero = null;
+  // Parlantes reales de la portada (fotos recortadas de la Vitrina Black); al tocarlo pasa al siguiente
+  const PORTADA = ['jbl-boombox-3', 'jbl-xtreme-4', 'parlante-bluetooth-jbl-charge-6', 'lidimi-ld-s986ac'];
+  function parlantesPortada() {
+    return PORTADA.map((id) => S.producto(id)).filter((p) => p && S.disponible(p))
+      .map((p) => ({ id: p.id, src: `uploads/black/${p.id}.webp`, nombre: p.nombre, precio: p.precio }));
+  }
+  function mostrarChip(p) {
+    const chip = document.getElementById('hero-chip');
+    if (!chip || !p) return;
+    const precio = Number(p.precio) > 0 ? plata(p.precio) : 'Consultar';
+    chip.classList.add('cambia');
+    setTimeout(() => {
+      chip.href = `#/p/${encodeURIComponent(p.id)}`;
+      chip.setAttribute('aria-label', `${p.nombre}, ${precio}. Ver producto`);
+      chip.innerHTML = `<span class="hero-chip-nombre">${esc(corto(p.nombre.replace(/^Parlante (Bluetooth )?/i, ''), 30))}</span><span class="hero-chip-precio">${esc(precio)}</span><span class="hero-chip-ver">Ver</span>`;
+      chip.hidden = false; chip.classList.remove('cambia');
+    }, 160);
+  }
   function iniciarHero(main) {
     const canvas = main.querySelector('#hero-canvas');
     if (!canvas) return;
@@ -71,7 +91,9 @@
         .then((m) => {
           if (!document.contains(canvas)) return;
           salirHero();
-          hero = m.iniciar(canvas, { reducir, luz: luzGuardada() });
+          const lista = parlantesPortada();
+          hero = m.iniciar(canvas, { reducir, luz: luzGuardada(), parlantes: lista, alCambiar: (i) => mostrarChip(lista[i]) });
+          const otro = escena.querySelector('.hero-otro'); if (otro && lista.length > 1) otro.hidden = false;
           escena.classList.add('listo');
           const quitarPista = () => escena.classList.add('usado');
           canvas.addEventListener('pointerdown', quitarPista, { once: true });
@@ -383,6 +405,7 @@
     if (a === 'abrir-asistente') { e.preventDefault(); abrirAsistente(); }
     else if (a === 'cerrar-asistente') { e.preventDefault(); cerrarAsistente(); }
     else if (a === 'activar-movimiento') { e.preventDefault(); activarMovimiento(el); }
+    else if (a === 'otro-parlante') { e.preventDefault(); if (hero && hero.siguiente) hero.siguiente(); }
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.hero-luz');
