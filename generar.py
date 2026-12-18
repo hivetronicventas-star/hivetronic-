@@ -19,7 +19,7 @@ spec.json:
   "productos": [{"id": "...", "marca": "JBL", "titulo": "Charge 6",
                  "bajada": "Parlante portátil", "puntos": ["..."],
                  "precio": true, "imagen": "uploads/...webp",
-                 "tarjeta": [0, 0.03, 1, 0.8]}],   (opcional, solo duo: muestra la foto original sin recortar
+                 "tarjeta": [0, 0.03, 1, 0.8]}],   (opcional, duo o historia de producto: muestra la foto original sin recortar
                                                     en una tarjeta blanca; sirve para cables o productos negros
                                                     finos. Son las fracciones x0, y0, x1, y1 a encuadrar)
                                                    "al_borde": true  (solo post de producto: pega la foto al borde
@@ -187,7 +187,10 @@ def html_historia(spec, prods):
     arriba = f'<div class="logo">{LOGO}Hivetronic</div>{chip}'
     if pl == "producto":
         p = prods[0]
-        medio = (f'<div class="hexa" style="width:700px;height:780px">{HEXA}<img src="{p["img"]}"></div>'
+        foto = (f'<div class="tarjeta" style="width:660px;height:660px;border-radius:48px;margin:40px 0 50px">'
+                f'<img src="{p["img"]}"></div>' if p["tarjeta"] else
+                f'<div class="hexa" style="width:700px;height:780px">{HEXA}<img src="{p["img"]}"></div>')
+        medio = (foto
                  + bloque_producto(p)
                  + (f'<div class="precio">{e(p["precio"])}</div>' if p["precio"] else ""))
     elif pl == "duo":
