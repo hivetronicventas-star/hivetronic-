@@ -1327,3 +1327,75 @@ body.en-black .pie { background: #0D0B12; color: var(--gris-calido); }
 .tarjeta-img.girando .giro360-tarjeta { opacity: 1; }
 .tarjeta-img > .foto { transition: opacity .25s ease; }
 .tarjeta-img.girando > .foto { opacity: 0; }
+
+/* ---------- Movimiento: fotos que entran flotando, luz en la ficha y cinta (18/12) ---------- */
+/* Lo blanco de las fotos toma el color de fondo: el producto queda suelto, sin recuadro */
+.tarjeta-img > .foto, .ficha-imagen > .foto, .cinta-foto img { mix-blend-mode: multiply; }
+.tarjeta-img { isolation: isolate; }
+/* Sombra de piso bajo el producto */
+.tarjeta-img::before { content: ''; position: absolute; z-index: -1; left: 20%; right: 20%; bottom: 5%; height: 10%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(23, 19, 46, .17), rgba(23, 19, 46, 0)); transition: scale .35s ease, opacity .35s ease; }
+.tarjeta-img > .foto, .tarjeta-img > .arte { transition: translate .35s cubic-bezier(.2, .8, .3, 1.2), opacity .25s ease; }
+.tarjeta:hover .tarjeta-img > .foto, .tarjeta:hover .tarjeta-img > .arte { translate: 0 -6px; }
+.tarjeta:hover .tarjeta-img::before { scale: .82; opacity: .7; }
+/* Brillo que cruza la foto una vez */
+.tarjeta-brillo { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.tarjeta-brillo::before { content: ''; position: absolute; top: -10%; bottom: -10%; width: 46%; left: -60%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .55) 50%, rgba(255, 255, 255, 0)); transform: skewX(-12deg); opacity: 0; }
+@keyframes entra-foto { from { translate: 0 26px; scale: .9; opacity: 0; } 55% { opacity: 1; } to { translate: 0 0; scale: 1; opacity: 1; } }
+@keyframes entra-sombra { from { scale: .4; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes cruza-brillo { 0% { left: -60%; opacity: 0; } 15% { opacity: 1; } 100% { left: 130%; opacity: 0; } }
+.tarjeta-img[data-entra]:not(.entra) > .foto, .tarjeta-img[data-entra]:not(.entra) > .arte { opacity: 0; }
+.tarjeta-img.entra > .foto, .tarjeta-img.entra > .arte { animation: entra-foto .75s cubic-bezier(.2, .9, .25, 1.12) var(--retraso, 0s) backwards; }
+.tarjeta-img.entra::before { animation: entra-sombra .75s ease var(--retraso, 0s) backwards; }
+.tarjeta-img.entra .tarjeta-brillo::before { animation: cruza-brillo 1.1s ease-in-out calc(var(--retraso, 0s) + .45s) 1; }
+
+/* Ficha: halo del color de la categoría con un aro de luz que gira detrás del producto */
+.ficha-imagen { position: relative; isolation: isolate; }
+.ficha-imagen::before { content: ''; position: absolute; z-index: -1; left: 4%; top: 4%; width: 92%; height: 92%; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--cat, #3B12D9) 20%, #fff) 0%, color-mix(in srgb, var(--cat, #3B12D9) 9%, #fff) 62%, color-mix(in srgb, var(--cat, #3B12D9) 6%, #F7F7FB) 95.5%, transparent 96%),
+    conic-gradient(from 0deg, transparent 0 52%, color-mix(in srgb, var(--cat, #3B12D9) 35%, #fff) 66%, var(--cat, #3B12D9) 76%, color-mix(in srgb, var(--cat, #3B12D9) 30%, #fff) 82%, transparent 90%);
+  animation: aro-ficha 10s linear infinite; }
+@keyframes aro-ficha { to { rotate: 360deg; } }
+
+/* Al abrir un producto, la foto viaja de la tarjeta a la ficha */
+::view-transition-group(foto-producto) { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .24s; }
+
+/* Cinta de productos en la portada */
+.cinta { margin-top: 34px; }
+.cinta-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.cinta-cab h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.015em; font-stretch: 115%; }
+.cinta-cab p { font-size: 14px; color: var(--tinta-2); margin-top: 2px; }
+.cinta-pausa { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--tinta); background: #fff; color: var(--tinta); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.cinta-pausa svg { width: 20px; height: 20px; grid-area: 1 / 1; }
+.cinta-pausa .i-play, .cinta.pausada .cinta-pausa .i-pausa { display: none; }
+.cinta.pausada .cinta-pausa .i-play { display: block; }
+.cinta-pausa:focus-visible { outline: 3px solid var(--violeta); outline-offset: 2px; }
+.cinta-ventana { overflow: hidden; margin: 0 calc(50% - 50vw); padding: 6px 0 12px;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.cinta-pista { display: flex; gap: 12px; width: max-content; padding-left: 14px; animation: cinta-pasa var(--vuelta, 60s) linear infinite; }
+.cinta:hover .cinta-pista, .cinta:focus-within .cinta-pista, .cinta.pausada .cinta-pista, .cinta.frenada .cinta-pista { animation-play-state: paused; }
+@keyframes cinta-pasa { to { translate: calc(-50% - 6px) 0; } }
+.cinta-item { flex: none; width: 150px; display: grid; gap: 4px; text-decoration: none; color: var(--tinta); }
+.cinta-foto { display: block; aspect-ratio: 1; border-radius: 16px; padding: 12px; position: relative; isolation: isolate;
+  background: radial-gradient(circle at 50% 42%, #fff 0 30%, color-mix(in srgb, var(--cat) 14%, #F4F3FA) 75%); }
+.cinta-foto::after { content: ''; position: absolute; z-index: -1; left: 24%; right: 24%; bottom: 7%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(23, 19, 46, .18), rgba(23, 19, 46, 0)); }
+.cinta-foto img { width: 100%; height: 100%; object-fit: contain; transition: translate .3s cubic-bezier(.2, .8, .3, 1.3); }
+.cinta-item:hover .cinta-foto img, .cinta-item:focus-visible .cinta-foto img { translate: 0 -5px; }
+.cinta-item:nth-child(3n + 1) .cinta-foto img { animation: flota 4.2s ease-in-out infinite; }
+.cinta-item:nth-child(3n + 2) .cinta-foto img { animation: flota 4.8s ease-in-out -1.6s infinite; }
+.cinta-item:nth-child(3n) .cinta-foto img { animation: flota 5.3s ease-in-out -3s infinite; }
+@keyframes flota { 50% { translate: 0 -5px; } }
+.cinta-nombre { font-size: 13px; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
+.cinta-precio { font-size: 15px; font-weight: 800; }
+.cinta-item:focus-visible { outline: 3px solid var(--violeta); outline-offset: 3px; border-radius: 16px; }
+@media (min-width: 900px) { .cinta-item { width: 176px; } .cinta-ventana { margin: 0; } .cinta-pista { padding-left: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ficha-imagen::before { animation: none; }
+  .cinta-pista { animation: none; }
+  .cinta-ventana { overflow-x: auto; -webkit-mask: none; mask: none; }
+  .cinta-item[aria-hidden="true"], .cinta-pausa { display: none; }
+  .cinta-foto img { animation: none !important; }
+}

@@ -239,7 +239,7 @@
       // Si el catálogo cambia (por ejemplo desde el panel), redibujar la pantalla actual
       if (!document.body.classList.contains('en-admin')) render();
     });
-    window.addEventListener('hashchange', render);
+    window.addEventListener('hashchange', () => (window.Movimiento ? window.Movimiento.transicion(render) : render()));
     render();
     document.body.classList.add('listo');
   }

@@ -210,6 +210,7 @@
   }, 1800);
   function observar(raiz) {
     if (window.Giro360) window.Giro360.tarjetas(raiz);
+    if (window.Movimiento) window.Movimiento.observar(raiz);
     if (reducir) return;
     if (!io) io = new IntersectionObserver((es) => es.forEach((x) => (x.isIntersecting ? activos.add(x.target) : activos.delete(x.target))), { rootMargin: '80px' });
     $$('[data-tilt], .tarjeta-img, .ficha-imagen', raiz).forEach((el) => {

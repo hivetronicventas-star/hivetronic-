@@ -85,6 +85,7 @@
     return `<article class="tarjeta ${!S.disponible(p) ? 'agotado' : ''} ${S.aConsultar(p) ? 'consultar' : ''}" data-id="${esc(p.id)}">
       <a class="tarjeta-img" href="${urlProducto(p)}" style="--cat:${cat ? cat.color : '#3B12D9'}" tabindex="-1" aria-hidden="true"${G.datosTarjeta(p)}>
         ${Art.producto(p)}
+        <span class="tarjeta-brillo" aria-hidden="true"></span>
         ${insignias(p)}${G.marcaTarjeta(p)}
       </a>
       <div class="tarjeta-cuerpo">
@@ -157,6 +158,8 @@
           })
           .join('')}
       </section>
+
+      ${window.Movimiento ? window.Movimiento.cintaHTML() : ''}
 
       ${window.Max ? window.Max.teaserBlackHTML() : ''}
 
