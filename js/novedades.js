@@ -31,7 +31,9 @@
     { nombre: 'contornos', rutas: ['black'], v: '36c32eed39', vcss: '737a45c1dd' },
     { nombre: 'apaga-la-luz', rutas: ['p'], v: '12d07f085d', vcss: '6977ef1b7c' },
     { nombre: 'en-estereo', rutas: ['p'], v: 'c418aece2c', vcss: '32c1cd38a5' },
-    { nombre: 'dibujar-pixel', rutas: [], pantallas: ['pixel'], v: 'fb563c66ae', vcss: '93f9e607d8' }
+    { nombre: 'dibujar-pixel', rutas: [], pantallas: ['pixel'], v: 'fb563c66ae', vcss: '93f9e607d8' },
+    { nombre: 'a-cuantos-w', rutas: ['p'], v: '25ae4b7dc3', vcss: '10caf4dcb6' },
+    { nombre: 'cuanto-entra', rutas: ['p'], v: '439fb1a295', vcss: '97e315c494' }
   ];
 
   const promesas = {};

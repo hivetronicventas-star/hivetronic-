@@ -1,0 +1,119 @@
+/* novedades/a-cuantos-w.css — "¿A cuántos W te carga?" (2026-12-18, idea: Sharge). Fichas de cargadores y cables tipo C. */
+.nv-aw {
+  position: relative; overflow: hidden; display: grid; gap: 12px; min-width: 0;
+  padding: 16px 16px 14px; border-radius: 14px;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(59, 18, 217, .55), rgba(59, 18, 217, 0) 60%),
+    linear-gradient(180deg, #1B1638, #110D26);
+  color: #FFFFFF; font-family: 'Archivo', system-ui, sans-serif;
+  box-shadow: 0 10px 26px rgba(23, 19, 46, .22);
+  --vel: 1s;
+}
+.nv-aw > * { position: relative; min-width: 0; }
+.nv-aw-cab { display: flex; gap: 12px; align-items: center; }
+.nv-aw-ico {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: #FFD400; color: #17132E; box-shadow: 0 0 18px rgba(255, 212, 0, .35);
+}
+.nv-aw-ico svg { width: 24px; height: 24px; }
+.nv-aw h2 { margin: 0; font-size: 18px; font-weight: 850; font-stretch: 110%; letter-spacing: -.01em; color: #FFFFFF; }
+.nv-aw-cab p { margin: 2px 0 0; font-size: 14px; color: #CFC7FF; }
+
+/* Pantalla de puntos */
+.nv-aw-pantalla {
+  padding: 10px 10px 8px; border-radius: 12px; background: #05030F;
+  border: 1px solid rgba(150, 130, 255, .3);
+  box-shadow: inset 0 0 0 3px #0E0A22, inset 0 10px 24px rgba(0, 0, 0, .6);
+}
+.nv-aw-pantalla canvas { display: block; width: 100%; }
+.nv-aw-tira {
+  display: flex; justify-content: space-between; gap: 8px; margin: 0 2px 6px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .12em; font-stretch: 80%; color: #9C8CFF;
+}
+.nv-aw-estado { color: #FFD400; }
+.nv-aw-frena .nv-aw-estado { color: #FF5A72; }
+.nv-aw-quieto .nv-aw-estado { color: #9C8CFF; }
+
+/* Cadena cargador → cable → equipo */
+.nv-aw-cadena { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; }
+.nv-aw-es {
+  position: relative; flex: none; width: 84px; display: grid; justify-items: center; align-content: center; gap: 2px;
+  padding: 8px 4px 7px; border-radius: 12px; box-sizing: border-box;
+  border: 1.5px solid rgba(207, 199, 255, .3); background: rgba(255, 255, 255, .04); color: #CFC7FF;
+  transition: border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+.nv-aw-es b { font-size: 17px; font-weight: 850; font-stretch: 90%; font-variant-numeric: tabular-nums; color: #FFFFFF; line-height: 1.1; }
+.nv-aw-es span { font-size: 11.5px; font-weight: 700; line-height: 1.15; text-align: center; color: #B9AEFF; }
+.nv-aw-es.nv-aw-ok { border-color: #FFD400; color: #FFD400; box-shadow: 0 0 16px rgba(255, 212, 0, .25); }
+.nv-aw-es.nv-aw-limite { border-color: #FF5A72; color: #FF5A72; box-shadow: 0 0 16px rgba(255, 43, 78, .3); }
+.nv-aw-es.nv-aw-limite::after {
+  content: 'FRENA'; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+  padding: 1px 6px; border-radius: 6px; background: #FF2B4E; color: #FFFFFF;
+  font-size: 10px; font-weight: 850; letter-spacing: .1em;
+}
+.nv-aw-hilo { flex: 1; min-width: 10px; height: 6px; position: relative; align-self: center; }
+.nv-aw-hilo i {
+  position: absolute; inset: 0; border-radius: 3px; background-color: rgba(255, 212, 0, .18);
+  background-image: radial-gradient(circle, #FFD400 0 2px, transparent 2.5px);
+  background-size: 12px 6px; background-repeat: repeat-x;
+  animation: nv-aw-flujo var(--vel) linear infinite;
+}
+.nv-aw-frena .nv-aw-hilo i { background-color: rgba(255, 90, 114, .16); background-image: radial-gradient(circle, #FF5A72 0 2px, transparent 2.5px); }
+.nv-aw-quieto .nv-aw-hilo i { animation: none; opacity: .35; }
+@keyframes nv-aw-flujo { from { background-position-x: 0; } to { background-position-x: 12px; } }
+
+.nv-aw-ver { margin: 0; font-size: 15px; font-weight: 650; line-height: 1.4; color: #FFFFFF; }
+
+/* Producto sugerido */
+.nv-aw-sug { display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 212, 0, .08); border: 1px solid rgba(255, 212, 0, .35); }
+.nv-aw-sug[hidden] { display: none; }
+.nv-aw-sug > p { margin: 0; font-size: 14px; font-weight: 700; color: #FFE680; }
+.nv-aw-prod { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.nv-aw-foto { display: block; width: 56px; height: 56px; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.nv-aw-foto img, .nv-aw-foto svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.nv-aw-prod a:not(.nv-aw-foto) {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 13.5px; font-weight: 650; line-height: 1.25; color: #FFFFFF; text-decoration: underline; text-underline-offset: 2px;
+}
+.nv-aw-prod strong { display: block; margin-top: 2px; font-size: 15px; font-weight: 850; color: #FFD400; }
+.nv-aw-prod .boton { min-height: 44px; padding: 0 14px; }
+
+/* Opciones */
+.nv-aw-grupo { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 8px; }
+.nv-aw-grupo legend { padding: 0; margin-bottom: 8px; font-size: 14.5px; font-weight: 800; color: #E9E5FF; }
+.nv-aw-ops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.nv-aw-cables .nv-aw-ops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nv-aw-op { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nv-aw-op input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nv-aw-op span {
+  display: grid; place-items: center; align-content: center; gap: 1px; min-height: 48px; padding: 4px 4px; box-sizing: border-box;
+  border: 1.5px solid rgba(207, 199, 255, .35); border-radius: 10px; background: rgba(255, 255, 255, .04);
+  font-size: 15px; font-weight: 800; font-stretch: 88%; font-variant-numeric: tabular-nums; line-height: 1.1; text-align: center; color: #FFFFFF;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.nv-aw-op small { font-size: 11.5px; font-weight: 700; letter-spacing: .03em; color: #B9AEFF; }
+.nv-aw-op:hover span { border-color: rgba(255, 212, 0, .7); }
+.nv-aw-op input:checked + span { background: #FFD400; border-color: #FFD400; color: #17132E; box-shadow: 0 0 16px rgba(255, 212, 0, .3); }
+.nv-aw-op input:checked + span small { color: #3B2F00; }
+.nv-aw-op input:focus-visible + span { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+
+.nv-aw-otro[hidden] { display: none; }
+.nv-aw-campo { display: flex; align-items: center; height: 48px; border-radius: 10px; background: #FFFFFF; color: #17132E; padding: 0 14px 0 0; }
+.nv-aw-campo:focus-within { outline: 3px solid #FFD400; outline-offset: 2px; }
+.nv-aw-campo input {
+  flex: 1; min-width: 0; height: 100%; border: 0; background: none; padding: 0 12px 0 14px; border-radius: 10px;
+  font: 800 18px/1 'Archivo', system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #17132E; outline: none;
+}
+.nv-aw-campo span { font-weight: 800; font-size: 14px; color: #4A4566; }
+.nv-aw-ayuda { margin: 0; font-size: 13px; line-height: 1.4; color: #CFC7FF; }
+.nv-aw-ayuda.nv-aw-error { color: #FFD400; font-weight: 700; }
+.nv-aw-nota { margin: 0; font-size: 12.5px; line-height: 1.45; color: #B9AEFF; }
+
+@media (max-width: 360px) {
+  .nv-aw-es { width: 74px; }
+  .nv-aw-es b { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-aw-hilo i { animation: none; }
+  .nv-aw-es, .nv-aw-op span { transition: none; }
+}
