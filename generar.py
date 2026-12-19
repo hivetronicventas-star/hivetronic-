@@ -119,7 +119,7 @@ body{font-family:'Archivo',sans-serif;color:#fff;background:#0B0920;
  margin-bottom:16px}
 .tarjeta img{display:block;width:100%;height:100%;object-fit:cover}
 .trio{position:relative;width:920px;height:500px;display:flex;justify-content:center}
-.trio .lado{position:absolute;bottom:40px;object-fit:contain;max-width:290px;max-height:290px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.5))}
+.trio .lado{position:absolute;z-index:1;bottom:40px;object-fit:contain;max-width:260px;max-height:290px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.5))}
 .paso{display:flex;gap:36px;align-items:center;text-align:left;width:860px}
 .paso .num{position:relative;flex:none;width:112px;height:126px;display:flex;align-items:center;justify-content:center;
  font-family:'Serif',serif;font-size:66px;color:#FFD400}
@@ -252,7 +252,7 @@ def html_post(spec, prods):
             img = f'<div style="display:flex;justify-content:center"><div class="hexa" style="width:440px;height:470px">{HEXA}<img src="{prods[0]["img"]}"></div></div>'
         if len(prods) >= 3:
             img = (f'<div class="trio"><img class="lado" style="left:0" src="{prods[1]["img"]}"><img class="lado" style="right:0" src="{prods[2]["img"]}">'
-                   f'<div class="hexa" style="width:470px;height:500px">{HEXA}<img style="max-height:88%" src="{prods[0]["img"]}"></div></div>')
+                   f'<div class="hexa" style="width:470px;height:500px">{HEXA}<img style="max-height:88%;max-width:80%" src="{prods[0]["img"]}"></div></div>')
         medio = (chip + img
                  + f'<div class="serif" style="font-size:{spec.get("tam_titulo", 116)}px">{e(spec.get("titulo", ""))}</div>'
                  + (f'<div class="bajada">{e(spec["bajada"])}</div>' if spec.get("bajada") else "")
