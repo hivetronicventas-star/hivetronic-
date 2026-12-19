@@ -278,6 +278,7 @@ input[type=number] { -moz-appearance: textfield; }
 .insignia-oferta { background: var(--amarillo); color: var(--tinta); font-stretch: 120%; transform: skewX(-8deg); box-shadow: 2px 2px 0 var(--tinta); }
 .insignia-top { background: var(--violeta); color: var(--blanco); }
 .insignia-nuevo { background: var(--tinta); color: var(--blanco); }
+.insignia-seminuevo { background: #E8F4F5; color: #0B5F66; box-shadow: inset 0 0 0 1.5px #0E7C86; }
 
 /* ---------- Precios ---------- */
 .precio-bloque { margin-top: 4px; }

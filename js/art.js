@@ -380,6 +380,31 @@
         <circle cx="78" cy="118" r="12" fill="${tono(c, -0.3)}" stroke="${tono(c, 0.2)}" stroke-width="2"/><circle cx="122" cy="118" r="12" fill="${tono(c, -0.3)}" stroke="${tono(c, 0.2)}" stroke-width="2"/>`;
     },
 
+    celular(c, a, id, d, ar) {
+      // Frente (pantalla) atrás y dorso con cámaras adelante; el módulo cambia según la marca
+      const cam = (ar && ar.camara) || 'iphone';
+      const lente = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#0d0c14" stroke="${tono(c, -0.35)}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r * 0.55}" fill="#1d2440"/><circle cx="${x - r * 0.28}" cy="${y - r * 0.3}" r="${r * 0.18}" fill="#fff" opacity=".55"/>`;
+      let modulo = '';
+      if (cam === 'iphone' || cam === 'iphone-pro') {
+        modulo = `<rect x="94" y="40" width="${cam === 'iphone-pro' ? 40 : 34}" height="${cam === 'iphone-pro' ? 40 : 38}" rx="11" fill="${tono(c, luminancia(c) > 0.6 ? -0.08 : 0.12)}" stroke="${d.borde}" stroke-width="1"/>`
+          + (cam === 'iphone-pro' ? lente(104, 50, 6.5) + lente(104, 70, 6.5) + lente(123, 60, 6.5) : lente(103, 50, 6.5) + lente(117, 66, 6.5));
+      } else if (cam === 'samsung') {
+        modulo = lente(103, 48, 7) + lente(103, 66, 7) + lente(103, 84, 7);
+      } else if (cam === 'xiaomi') {
+        modulo = `<rect x="92" y="38" width="46" height="46" rx="12" fill="${tono(c, -0.12)}" stroke="${d.borde}" stroke-width="1"/>` + lente(104, 50, 6.5) + lente(126, 50, 6.5) + lente(104, 72, 6.5) + `<circle cx="126" cy="72" r="3" fill="#ffe9b0"/>`;
+      } else {
+        modulo = `<rect x="92" y="38" width="22" height="48" rx="11" fill="${tono(c, -0.12)}" stroke="${d.borde}" stroke-width="1"/>` + lente(103, 51, 7) + lente(103, 73, 7);
+      }
+      return `${sombra(108, 184, 62, 6)}
+        <rect x="36" y="26" width="80" height="154" rx="16" fill="#14121f"/>
+        <rect x="40" y="30" width="72" height="146" rx="13" fill="${a}"/>
+        <rect x="40" y="30" width="72" height="146" rx="13" fill="url(#v${id})" opacity=".35"/>
+        <circle cx="62" cy="80" r="34" fill="#fff" opacity=".18"/><circle cx="92" cy="140" r="26" fill="#fff" opacity=".12"/>
+        <rect x="66" y="35" width="20" height="5" rx="2.5" fill="#14121f"/>
+        <rect x="84" y="30" width="82" height="154" rx="17" fill="url(#v${id})" stroke="${d.borde}" stroke-width="1.5"/>
+        <rect x="88" y="34" width="74" height="146" rx="14" fill="none" stroke="#fff" stroke-opacity=".18"/>
+        ${modulo}`;
+    },
     generico(c, a, id, d) {
       return `${sombra(100, 170, 56, 7)}
         <rect x="46" y="46" width="108" height="118" rx="20" fill="url(#v${id})" stroke="${d.borde}" stroke-width="1.5"/>
@@ -410,6 +435,7 @@
     ['neon', 'Neón LED'],
     ['soporte-auto', 'Soporte para auto'],
     ['joystick', 'Joystick'],
+    ['celular', 'Celular'],
     ['generico', 'Genérico']
   ];
 

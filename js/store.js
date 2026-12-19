@@ -107,6 +107,7 @@
       if (desc) out.push({ tipo: 'oferta', texto: `${desc}% OFF` });
       if (this.esMasVendido(p)) out.push({ tipo: 'top', texto: 'Más vendido' });
       if ((p.etiquetas || []).includes('nuevo')) out.push({ tipo: 'nuevo', texto: 'Nuevo' });
+      if ((p.etiquetas || []).includes('seminuevo')) out.push({ tipo: 'seminuevo', texto: 'Seminuevo' });
       return out;
     },
 
