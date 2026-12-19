@@ -503,6 +503,7 @@
     const specs = Object.entries(p.especificaciones || {});
     const fotos = [p.imagen, ...(p.imagenes || [])].filter(Boolean);
     const con360 = G.valido(p);
+    const M3 = window.Modelo3D; const con3d = !!(M3 && M3.valido(p));
     const ent = cfg.entregas || {};
     const puntos = (ent.puntosEncuentro || []).filter((x) => x.id !== 'otro').map((x) => x.nombre);
 
@@ -530,7 +531,8 @@
         <div class="ficha-galeria" style="--cat:${cat ? cat.color : '#3B12D9'}">
           ${insignias(p)}
           <div class="ficha-imagen" data-galeria>${con360 ? G.html(p) : Art.producto(p, { clase: 'grande' })}</div>
-          ${fotos.length > 1 || (con360 && fotos.length) ? `<div class="miniaturas" role="group" aria-label="Fotos del producto">${con360 ? `<button type="button" class="miniatura miniatura-360 activa" data-giro aria-label="Ver el producto en 360 grados" aria-current="true"><img src="${esc(G.ruta(p.giro360, 0, true))}" alt="" loading="lazy"><span aria-hidden="true">360°</span></button>` : ''}${fotos
+          ${con3d ? M3.boton() : ''}
+          ${fotos.length > 1 || (con360 && fotos.length) || con3d ? `<div class="miniaturas" role="group" aria-label="Fotos del producto">${con360 ? `<button type="button" class="miniatura miniatura-360 activa" data-giro aria-label="Ver el producto en 360 grados" aria-current="true"><img src="${esc(G.ruta(p.giro360, 0, true))}" alt="" loading="lazy"><span aria-hidden="true">360°</span></button>` : ''}${con3d ? M3.miniatura() : ''}${fotos
             .map((f, i) => `<button type="button" class="miniatura ${i === 0 && !con360 ? 'activa' : ''}" data-foto="${esc(f)}" aria-label="Ver foto ${i + 1} de ${fotos.length}" ${i === 0 && !con360 ? 'aria-current="true"' : ''}><img src="${esc(f)}" alt="" loading="lazy"></button>`)
             .join('')}</div>` : ''}
         </div>
@@ -607,10 +609,13 @@
           x === b ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current');
         });
         if (b.hasAttribute('data-giro')) { visor.innerHTML = G.html(p); G.iniciar($('[data-giro360]', visor), p); }
+        else if (b.hasAttribute('data-m3d')) M3.abrir(visor, p);
         else visor.innerHTML = `<img class="foto grande" src="${esc(b.dataset.foto)}" alt="${esc(p.nombre)}">`;
       })
     );
     if (con360) G.iniciar($('[data-giro360]', visor), p);
+    const abrir3d = $('[data-m3d-abrir]', main);
+    if (abrir3d) abrir3d.addEventListener('click', () => { const m = $('.miniatura[data-m3d]', main); if (m) m.click(); visor.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
 
     // Combo: total dinámico
     const combos = $$('[data-combo]', main);

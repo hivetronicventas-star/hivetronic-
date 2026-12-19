@@ -68,6 +68,13 @@
     if (g && typeof g === 'object' && /^uploads\/360\/[a-z0-9-]+$/.test(String(g.carpeta || '')) && Number(g.cuadros) > 1) {
       producto.giro360 = { carpeta: String(g.carpeta), cuadros: Math.round(Number(g.cuadros)), sentido: Number(g.sentido) === -1 ? -1 : 1, ancho: Math.round(Number(g.ancho) || 0), alto: Math.round(Number(g.alto) || 0) };
     }
+    // Auricular 3D ilustrativo: solo colores en formato #rrggbb
+    const m3 = p.modelo3d; const hex = (x) => /^#[0-9a-fA-F]{6}$/.test(String(x || ''));
+    if (m3 && Array.isArray(m3.colores)) {
+      const colores = m3.colores.filter((c) => c && hex(c.copa) && hex(c.almohadilla) && hex(c.vincha)).slice(0, 8)
+        .map((c) => ({ nombre: String(c.nombre || '').slice(0, 30), copa: c.copa, almohadilla: c.almohadilla, vincha: c.vincha }));
+      if (colores.length) producto.modelo3d = { tipo: 'vincha-max', colores };
+    }
     return { producto };
   }
 
