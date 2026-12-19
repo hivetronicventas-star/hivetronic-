@@ -44,6 +44,8 @@
     ['adaptador', 'otg', 'conversor'],
     ['soporte', 'base', 'holder', 'sujetador'],
     ['secador', 'secadores'],
+    ['cortadora', 'cortadoras', 'maquinita', 'trimmer', 'patillera', 'cortapelo', 'cortapelos'],
+    ['afeitadora', 'afeitadoras', 'rasuradora', 'shaver'],
     ['joystick', 'joistick', 'yostick', 'mando', 'gamepad'],
     ['ps4', 'playstation', 'play'],
     ['tira', 'tiras'],
