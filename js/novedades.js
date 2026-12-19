@@ -33,7 +33,10 @@
     { nombre: 'en-estereo', rutas: ['p'], v: 'c418aece2c', vcss: '32c1cd38a5' },
     { nombre: 'dibujar-pixel', rutas: [], pantallas: ['pixel'], v: 'fb563c66ae', vcss: '93f9e607d8' },
     { nombre: 'a-cuantos-w', rutas: ['p'], v: '25ae4b7dc3', vcss: '10caf4dcb6' },
-    { nombre: 'cuanto-entra', rutas: ['p'], v: '439fb1a295', vcss: '97e315c494' }
+    { nombre: 'cuanto-entra', rutas: ['p'], v: '439fb1a295', vcss: '97e315c494' },
+    { nombre: 'guardados', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p'], pantallas: ['guardados'], v: '435ff4c68b', vcss: '33f8a33240' },
+    { nombre: 'comparar', rutas: ['p', 'guardados'], v: '688ecfe3c3', vcss: '25fdaec1da' },
+    { nombre: 'comparar-tabla', rutas: [], pantallas: ['comparar'], v: '15608f3fe5', vcss: 'd5b8462326' }
   ];
 
   const promesas = {};

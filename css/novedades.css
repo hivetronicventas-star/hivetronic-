@@ -7,3 +7,13 @@
   --nv-tinta: #17132E;
   --nv-noche: #0B0820;
 }
+
+/* Fila de acciones chicas debajo de la compra en la ficha (Guardar, Comparar…) */
+.nv-acciones-ficha { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.nv-accion {
+  flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  border-radius: 999px; border: 1.5px solid #D5D2E4; background: #fff; color: var(--nv-tinta); font: inherit; font-weight: 800; font-size: 15px; cursor: pointer;
+}
+.nv-accion:hover { border-color: var(--nv-violeta); color: var(--nv-violeta); }
+.nv-accion:focus-visible { outline: 3px solid var(--nv-violeta); outline-offset: 2px; }
+.nv-accion svg { width: 20px; height: 20px; flex: none; fill: transparent; stroke: currentColor; stroke-width: 1.9; }
