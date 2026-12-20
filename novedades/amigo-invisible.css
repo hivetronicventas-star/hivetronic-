@@ -1,0 +1,135 @@
+/* novedades/amigo-invisible.css — "Amigo invisible" (2026-12-20, idea: Best Buy). Clases con prefijo nv-ai-. */
+.nv-ai-lugar { display: block; }
+.nv-ai { margin-top: 22px; border-radius: 20px; background: #fff; border: 1px solid #E1E0EB; overflow: hidden; scroll-margin-top: 150px; }
+.nv-ai:focus { outline: none; }
+.nv-ai:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; }
+.nv-ai-cab { display: flex; align-items: center; gap: 12px; padding: 16px; background: #FFD400; color: #17132E; }
+.nv-ai-sello { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; background: #17132E; color: #FFD400; transform: rotate(-6deg); box-shadow: 3px 3px 0 #FF2B4E; }
+.nv-ai-sello svg, .nv-ai-abrir svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.nv-ai-kicker { margin: 0 0 2px; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-stretch: 125%; }
+.nv-ai-cab h2 { margin: 0; font-size: 22px; font-weight: 800; font-stretch: 110%; letter-spacing: -.015em; line-height: 1.1; }
+.nv-ai-intro { margin: 0; padding: 14px 16px 0; color: #4A4566; font-size: 15px; line-height: 1.45; }
+.nv-ai-cuerpo { padding: 14px 16px 16px; }
+
+/* Armar la lista */
+.nv-ai-form { display: grid; gap: 10px; }
+.nv-ai-label { display: block; padding: 0; font-weight: 800; font-size: 15px; color: #17132E; }
+.nv-ai-label span { font-weight: 500; color: #6E6987; }
+.nv-ai-fila { display: flex; gap: 8px; }
+.nv-ai-input {
+  width: 100%; min-width: 0; min-height: 48px; padding: 0 14px; border: 1.5px solid #D5D2E4; border-radius: 12px; background: #fff;
+  color: #17132E; font: inherit; font-size: 16px;
+}
+.nv-ai-input:focus { outline: none; border-color: #3B12D9; box-shadow: 0 0 0 3px rgba(59, 18, 217, .22); }
+.nv-ai-sumar { flex: none; min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: #3B12D9; color: #fff; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
+.nv-ai-sumar:hover { background: #2A0BA6; }
+.nv-ai-sumar:focus-visible, .nv-ai-sortear:focus-visible, .nv-ai-acciones button:focus-visible, .nv-ai-copiar:focus-visible, .nv-ai-wa:focus-visible, .nv-ai-nombres button:focus-visible { outline: 3px solid #FFD400; outline-offset: 2px; box-shadow: 0 0 0 5px #17132E; }
+.nv-ai-ayuda { margin: -2px 0 0; font-size: 13.5px; color: #6E6987; }
+.nv-ai-error { margin: 0; font-size: 14px; font-weight: 700; color: #C8102E; }
+.nv-ai-error:empty { display: none; }
+.nv-ai-nombres { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.nv-ai-nombres li { display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 0 2px 0 14px; border-radius: 999px; background: #EEEAFE; color: #17132E; font-weight: 700; font-size: 15px; max-width: 100%; }
+.nv-ai-nombres li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nv-ai-nombres button { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #4A4566; font-size: 22px; line-height: 1; cursor: pointer; }
+.nv-ai-nombres button:hover { background: #fff; color: #C8102E; }
+.nv-ai-grupo { border: 0; margin: 4px 0 0; padding: 0; min-width: 0; display: grid; gap: 8px; }
+.nv-ai-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nv-ai-chip { position: relative; cursor: pointer; }
+.nv-ai-chip input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.nv-ai-chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; border-radius: 999px; border: 1.5px solid #D5D2E4; background: #fff; color: #17132E; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.nv-ai-chip:hover input:not(:checked) + span { border-color: #3B12D9; color: #3B12D9; }
+.nv-ai-chip input:checked + span { background: #17132E; border-color: #17132E; color: #FFD400; }
+.nv-ai-chip input:focus-visible + span { outline: 3px solid #3B12D9; outline-offset: 2px; }
+.nv-ai-otro { display: grid; gap: 4px; font-size: 14px; font-weight: 700; color: #4A4566; }
+.nv-ai-otro[hidden] { display: none; }
+.nv-ai-form > .nv-ai-label[for="nv-ai-grupo"] { margin-top: 4px; }
+.nv-ai-sortear {
+  margin-top: 6px; min-height: 54px; border: 0; border-radius: 14px; background: #FF2B4E; color: #fff; cursor: pointer;
+  font: inherit; font-weight: 800; font-size: 17px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18);
+}
+.nv-ai-sortear:hover:not(:disabled) { background: #D8133A; }
+.nv-ai-sortear:disabled { background: #E6E4EE; color: #6E6987; box-shadow: none; cursor: not-allowed; }
+.nv-ai-nota { margin: 0; font-size: 13.5px; color: #6E6987; }
+
+/* Barajando */
+.nv-ai-baraja { display: grid; place-items: center; min-height: 150px; border-radius: 14px; background: #17132E; padding: 12px; }
+.nv-ai-baraja b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #FFD400; font-size: 34px; font-weight: 900; font-stretch: 120%; letter-spacing: -.01em; }
+
+/* Sorteo hecho */
+.nv-ai-listo { display: flex; align-items: center; gap: 12px; }
+.nv-ai-check { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #0A8754; color: #fff; }
+.nv-ai-check svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.nv-ai-listo h3 { margin: 0; font-size: 20px; font-weight: 800; font-stretch: 108%; }
+.nv-ai-listo h3:focus { outline: none; }
+.nv-ai-listo p { margin: 2px 0 0; font-size: 14.5px; color: #4A4566; }
+.nv-ai-paso { margin: 14px 0 10px; font-size: 15px; color: #4A4566; line-height: 1.4; }
+.nv-ai-cuenta { display: inline-block; margin-left: 4px; padding: 1px 9px; border-radius: 999px; background: #EEEAFE; color: #3B12D9; font-weight: 800; font-size: 13.5px; white-space: nowrap; }
+.nv-ai-envios { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.nv-ai-envios li { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 14px; border: 1px solid #E1E0EB; background: #FAFAFD; }
+.nv-ai-envios li.nv-ai-ok { background: #E3F6EC; border-color: #BFE6D1; }
+.nv-ai-quien { flex: 1 1 auto; min-width: 0; display: grid; }
+.nv-ai-quien b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+.nv-ai-quien small { font-size: 12.5px; color: #6E6987; }
+.nv-ai-ok .nv-ai-quien small { color: #0A6B43; font-weight: 700; }
+.nv-ai-wa, .nv-ai-copiar { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 13px; border-radius: 999px; font: inherit; font-weight: 800; font-size: 14.5px; text-decoration: none; cursor: pointer; }
+.nv-ai-wa { background: #128C4A; color: #fff; border: 0; }
+.nv-ai-wa:hover { background: #0B7039; }
+.nv-ai-copiar { background: #fff; color: #17132E; border: 1.5px solid #D5D2E4; }
+.nv-ai-copiar:hover { border-color: #3B12D9; color: #3B12D9; }
+.nv-ai-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.nv-ai-acciones button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #D5D2E4; background: #fff; color: #17132E; font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+.nv-ai-acciones button:hover { border-color: #3B12D9; color: #3B12D9; }
+@media (prefers-reduced-motion: no-preference) {
+  .nv-ai-recien .nv-ai-check { animation: nv-ai-pop .5s cubic-bezier(.2, .9, .3, 1.5) both; }
+  .nv-ai-cuerpo .nv-ai-envios li { animation: nv-ai-sube .4s ease-out both; animation-delay: calc(var(--i, 0) * 40ms); }
+}
+@keyframes nv-ai-pop { from { transform: scale(.3); opacity: 0; } }
+@keyframes nv-ai-sube { from { transform: translateY(8px); opacity: 0; } }
+
+/* Revelar */
+.nv-ai-revela {
+  margin: 0 0 22px; padding: 20px 16px; border: 0; color: #fff; text-align: center; display: grid; gap: 12px; justify-items: center;
+  background: radial-gradient(110% 80% at 50% 0%, rgba(123, 92, 255, .55), transparent 65%), radial-gradient(80% 60% at 50% 100%, rgba(255, 212, 0, .16), transparent 70%), #17132E;
+}
+.nv-ai-revela .nv-ai-kicker { color: #FFD400; }
+.nv-ai-revela h2 { margin: 0; font-size: 30px; font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.05; overflow-wrap: anywhere; }
+.nv-ai-sub { margin: 0; color: #D9D5F2; font-size: 15.5px; }
+.nv-ai-pantalla { width: 100%; max-width: 560px; border-radius: 14px; background: #07060C; padding: 8px; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 0 40px -10px rgba(123, 92, 255, .7); }
+.nv-ai-pantalla canvas { display: block; width: 100%; }
+.nv-ai-abrir {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 24px; border: 0; border-radius: 999px; cursor: pointer;
+  background: #FFD400; color: #17132E; font: inherit; font-weight: 800; font-size: 18px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .16);
+}
+.nv-ai-abrir:hover { background: #FFE14D; }
+.nv-ai-abrir:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.nv-ai-abrir[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .nv-ai-abrir { animation: nv-ai-late 1.8s ease-in-out infinite; }
+  .nv-ai-res:not([hidden]) .nv-ai-a { animation: nv-ai-pop .6s cubic-bezier(.2, .9, .3, 1.4) both; }
+  .nv-ai-ideas:not([hidden]) { animation: nv-ai-sube .5s .25s ease-out both; }
+}
+@keyframes nv-ai-late { 0%, 100% { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .16), 0 0 0 0 rgba(255, 212, 0, .55); } 50% { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .16), 0 0 0 12px rgba(255, 212, 0, 0); } }
+.nv-ai-res { display: grid; gap: 2px; }
+.nv-ai-res:focus { outline: none; }
+.nv-ai-res[hidden], .nv-ai-ideas[hidden] { display: none; }
+.nv-ai-le { margin: 0; font-size: 15px; font-weight: 700; color: #D9D5F2; text-transform: uppercase; letter-spacing: .08em; font-stretch: 120%; }
+.nv-ai-a { margin: 0; font-size: 42px; font-weight: 900; font-stretch: 118%; letter-spacing: -.02em; line-height: 1.05; color: #FFD400; overflow-wrap: anywhere; }
+.nv-ai-tope { margin: 4px 0 0; color: #EEEBFF; font-size: 15.5px; }
+.nv-ai-ideas { width: 100%; display: grid; gap: 12px; text-align: left; }
+.nv-ai-ideas h3 { margin: 6px 0 0; font-size: 18px; font-weight: 800; text-align: center; }
+.nv-ai-ideas .nv-rg-card { color: #17132E; }
+.nv-ai-mas { justify-self: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .5); background: transparent; color: #fff; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
+.nv-ai-mas:hover { background: rgba(255, 255, 255, .1); }
+.nv-ai-mas:focus-visible, .nv-ai-otro-link:focus-visible { outline: 3px solid #FFD400; outline-offset: 2px; }
+.nv-ai-revela .nv-ai-nota { color: #CFCAEA; }
+.nv-ai-otro-link { display: inline-flex; align-items: center; min-height: 44px; color: #FFD400; font-weight: 700; font-size: 15px; text-underline-offset: 3px; }
+
+@media (min-width: 901px) {
+  .nv-ai-cab { padding: 18px 22px; }
+  .nv-ai-intro { padding: 16px 22px 0; }
+  .nv-ai-cuerpo { padding: 16px 22px 22px; }
+  .nv-ai-form { max-width: 620px; }
+  .nv-ai-envios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nv-ai-revela { padding: 28px; }
+  .nv-ai-revela .nv-rg-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 820px; margin: 0 auto; }
+}

@@ -36,7 +36,9 @@
     { nombre: 'cuanto-entra', rutas: ['p'], v: '439fb1a295', vcss: '97e315c494' },
     { nombre: 'guardados', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p'], pantallas: ['guardados'], v: '435ff4c68b', vcss: '33f8a33240' },
     { nombre: 'comparar', rutas: ['p', 'guardados'], v: '688ecfe3c3', vcss: '25fdaec1da' },
-    { nombre: 'comparar-tabla', rutas: [], pantallas: ['comparar'], v: '15608f3fe5', vcss: 'd5b8462326' }
+    { nombre: 'comparar-tabla', rutas: [], pantallas: ['comparar'], v: '15608f3fe5', vcss: 'd5b8462326' },
+    { nombre: 'regalos', rutas: [''], pantallas: ['regalos'], v: '9d657d86a0', vcss: 'c48935cde9' },
+    { nombre: 'amigo-invisible', rutas: ['regalos'], v: 'f1c89afbfe', vcss: 'de1e053015' }
   ];
 
   const promesas = {};
