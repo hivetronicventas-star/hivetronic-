@@ -51,14 +51,6 @@
 .nv-rg-ir:hover:not(:disabled) { background: #FFE14D; }
 .nv-rg-ir:disabled { opacity: .55; cursor: not-allowed; }
 .nv-rg-ir:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.nv-rg-amigo {
-  display: flex; align-items: center; gap: 10px; min-height: 44px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .14);
-  color: #fff; text-decoration: none; font-size: 15px; line-height: 1.3;
-}
-.nv-rg-amigo svg { width: 24px; height: 24px; flex: none; fill: none; stroke: #FFD400; stroke-width: 1.8; stroke-linejoin: round; }
-.nv-rg-amigo strong { color: #FFD400; }
-.nv-rg-amigo:hover span { text-decoration: underline; text-underline-offset: 3px; }
-.nv-rg-amigo:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 6px; }
 
 /* Pantalla #/regalos */
 .nv-rg { display: grid; gap: 18px; }
@@ -108,11 +100,10 @@
   .nv-rg-lista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 901px) {
-  .nv-rg-portada { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); grid-template-areas: 'led form' 'txt form' 'txt amigo'; gap: 16px 28px; padding: 22px; align-items: start; }
+  .nv-rg-portada { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); grid-template-areas: 'led form' 'txt form'; gap: 16px 28px; padding: 22px; align-items: start; }
   .nv-rg-portada .nv-rg-pantalla { grid-area: led; }
   .nv-rg-portada-txt { grid-area: txt; }
   .nv-rg-portada form { grid-area: form; }
-  .nv-rg-portada .nv-rg-amigo { grid-area: amigo; }
   .nv-rg-compacto .nv-rg-chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
   .nv-rg-cab { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding: 24px; align-items: center; }
   .nv-rg-cab h1 { font-size: 36px; }

@@ -1,6 +1,5 @@
 /* novedades/regalos.js — 2026-12-20 — "Generador de regalos" (portada y #/regalos). Idea de Best Buy (bestbuy.com/gifts:
-   "gift idea generator" con qué le gusta y rango de precio). Caja de regalo en LEDs + productos REALES (precio y stock de hoy).
-   Deja window.Novedades.regalos para el Amigo invisible. */
+   "gift idea generator" con qué le gusta y rango de precio). Caja de regalo en LEDs + productos REALES (precio y stock de hoy). */
 (function () {
   'use strict';
   try {
@@ -43,7 +42,6 @@
     { id: '5', min: 100000, max: Infinity }
   ];
   const nombreBanda = (b) => (b.min === 0 ? 'Hasta ' + plata(b.max) : b.max === Infinity ? 'Más de ' + plata(b.min) : plata(b.min) + ' a ' + plata(b.max));
-  const bandaDe = (precio) => (BANDAS.find((b) => precio > b.min && precio <= b.max) || BANDAS[1]).id;
   const cuenta = (n) => (n === 0 ? 'Sin ideas' : n === 1 ? '1 idea' : n + ' ideas');
 
   function temporada() {
@@ -97,7 +95,7 @@
     const W = o.W || 64, H = o.H || 20, caja = o.caja || null;
     const col = new Array(W * H), luz = new Float32Array(W * H);
     let pant = null, ancho = 0, k = 0, reloj = 0, ver = false, io = null;
-    let estado = 'cerrada', t0 = 0, auto = false, luegoAbrir = false, conf = [], textos = o.textos || [], numObj = null, numVis = null, marq = null, mx = 0, mcols = null;
+    let estado = 'cerrada', t0 = 0, auto = false, luegoAbrir = false, conf = [], textos = o.textos || [], numObj = null, numVis = null;
     const crear = () => { ancho = canvas.clientWidth; if (!ancho) return false; pant = Px.crearPantalla(canvas, { filas: H, celda: ancho / (W + 0.01) }); return true; };
     const s = (x, y, c, b) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= W || y >= H) return; const i = y * W + x; col[i] = c; luz[i] = b == null ? 1 : b; };
     const glifos = (txt, x, y, color) => {
@@ -152,10 +150,6 @@
       conf.forEach((p) => s(p.x, p.y, p.c, p.edad > p.vida * 0.6 ? Math.max(0, 1 - (p.edad - p.vida * 0.6) / (p.vida * 0.4)) : 1));
       textos.forEach((tx) => glifos(tx.s, tx.x, tx.y, tx.c === 'arco' ? arco : tx.c || '#E9E6FB'));
       if (o.numero && numVis != null) glifos(String(Math.round(numVis)), o.numero.x, o.numero.y, '#FFD400');
-      if (marq && mcols) {
-        const x0 = mcols.length <= W ? Math.floor((W - mcols.length) / 2) : Math.floor(mx);
-        mcols.forEach((c, i) => c.forEach((on, j) => { if (on) s(x0 + i, marq.y + j, arco(x0 + i), 1); }));
-      }
       pant.limpiar();
       for (let i = 0; i < luz.length; i++) if (luz[i] > 0.03) pant.prender(i % W, Math.floor(i / W), col[i], Math.min(1, luz[i]));
       pant.dibujar();
@@ -179,7 +173,6 @@
       conf.forEach((p) => { p.edad++; p.vy += 0.11; p.x += p.vx; p.y += p.vy; if (p.y >= H - 1) { p.y = H - 1; p.vy = 0; p.vx *= 0.5; } });
       conf = conf.filter((p) => p.edad < p.vida);
       if (numVis != null && numObj != null && numVis !== numObj) numVis = Math.abs(numObj - numVis) < 0.6 ? numObj : numVis + (numObj - numVis) * 0.28;
-      if (marq && mcols && mcols.length > W) { mx -= 0.9; if (mx < -mcols.length) mx = W; }
       pintar();
     }
 
@@ -196,7 +189,6 @@
     function negar() { luegoAbrir = false; if (reducir()) { estado = 'cerrada'; pintar(); return; } estado = 'sacude'; t0 = k; }
     function contar(n) { numObj = n; if (numVis == null || reducir()) numVis = n; pintar(); }
     function poner(txts) { textos = txts || []; pintar(); }
-    function marquesina(m) { marq = m || null; mcols = null; if (!m) return pintar(); let txt = m.s; if (reducir() && m.corto) txt = m.corto; mcols = Px.textoAColumnas(txt); if (reducir()) while (mcols.length > W && txt.length > 1) { txt = txt.slice(0, -1); mcols = Px.textoAColumnas(txt); } mx = W; pintar(); }
     const alCambiar = () => { if (Math.abs(canvas.clientWidth - ancho) < 1) return; if (crear()) pintar(); };
     function parar() { frenar(); if (io) io.disconnect(); io = null; window.removeEventListener('resize', alCambiar); }
 
@@ -207,7 +199,7 @@
       io.observe(canvas);
     } else { ver = true; arrancar(); }
     pintar();
-    return { abrir, negar, contar, poner, marquesina, parar, pintar };
+    return { abrir, negar, contar, poner, parar, pintar };
   }
 
   // ---------- Controles (portada y #/regalos) ----------
@@ -261,8 +253,7 @@
       </div>
       <form class="nv-rg-form nv-rg-compacto" novalidate>${controles('nv-rgp')}
         <button type="submit" class="nv-rg-ir">Ver ideas</button>
-      </form>
-      <a class="nv-rg-amigo" href="#/regalos?ver=amigo">${icono('todo')}<span>¿Organizás el <strong>amigo invisible</strong>? Sorteálo acá</span></a>`;
+      </form>`;
     ancla.after(sec);
     const form = sec.querySelector('form'), ir = sec.querySelector('.nv-rg-ir');
     const textoIr = (n) => { ir.textContent = n ? `Ver ${cuenta(n)}` : 'Ver ideas'; ir.disabled = !n; };
@@ -280,14 +271,12 @@
     if (PARA.some((x) => x.id === params.get('para'))) estado.para = params.get('para');
     if (BANDAS.some((b) => b.id === params.get('r'))) estado.r = params.get('r');
     estado.pag = 0;
-    const revelar = params.has('amigo');
     document.title = 'Generador de regalos | ' + S.config.tienda.nombre;
     const ent = S.config.entregas || {};
     const puntos = (ent.puntosEncuentro || []).filter((x) => x.id !== 'otro').map((x) => x.nombre);
     const wa = S.whatsapp(`Hola ${S.config.tienda.nombre}! Estoy buscando un regalo y quería consultar.`);
     vista.innerHTML = `
       <nav class="migas" aria-label="Estás en"><ol><li><a href="#/">Inicio</a></li><li aria-current="page">Regalos</li></ol></nav>
-      ${revelar ? '<div class="nv-ai-lugar" data-nv-ai="revelar"></div>' : ''}
       <section class="nv-rg" aria-labelledby="nv-rg-t">
         <div class="nv-rg-cab">
           <div class="nv-rg-pantalla"><canvas aria-hidden="true"></canvas></div>
@@ -313,8 +302,7 @@
           <p>Día y horario los coordinamos por WhatsApp.</p>
           ${wa ? `<a class="nv-rg-wa" href="${esc(wa)}" target="_blank" rel="noopener">¿Dudas con un regalo? Escribinos</a>` : ''}
         </aside>
-      </section>
-      ${revelar ? '' : '<div class="nv-ai-lugar" data-nv-ai="organizar"></div>'}`;
+      </section>`;
 
     const sec = vista.querySelector('.nv-rg');
     const form = sec.querySelector('form');
@@ -324,7 +312,6 @@
     form.addEventListener('change', () => { estado.pag = 0; mostrar(true); });
     pagina.otras.addEventListener('click', () => { estado.pag++; mostrar(false, true); });
     mostrar(true, false, true);
-    document.dispatchEvent(new CustomEvent('nv:regalos-listo', { detail: { vista, params } }));
   }
 
   function mostrar(cambio, otras, primera) {
@@ -347,28 +334,14 @@
     if (pg.L) { pg.L.contar(n); pg.L.poner([{ s: n === 1 ? 'IDEA' : 'IDEAS', x: 34, y: 11 }]); if (n) { if (cambio) setTimeout(() => pg.L.abrir({ auto: true }), primera ? 450 : 0); else if (otras) pg.L.abrir({ auto: true }); } else pg.L.negar(); }
     // la dirección queda lista para compartir, sin volver a dibujar
     try {
-      const h = location.hash.split('?'), q = new URLSearchParams(h[1] || '');
-      q.set('para', estado.para); q.set('r', estado.r); q.delete('ver');
-      history.replaceState(history.state, '', h[0] + '?' + q.toString());
+      history.replaceState(history.state, '', location.hash.split('?')[0] + '?para=' + estado.para + '&r=' + estado.r);
     } catch (e) { /* nada */ }
     if (otras) pg.cuantas.scrollIntoView({ block: 'nearest', behavior: reducir() ? 'auto' : 'smooth' });
-  }
-
-  // Para el Amigo invisible: elegir un rango en el generador
-  function elegir(para, r) {
-    if (!pagina || !pagina.sec.isConnected) return false;
-    const a = pagina.form.querySelector(`input[name="para"][value="${para}"]`), c = pagina.form.querySelector(`input[name="r"][value="${r}"]`);
-    if (a) a.checked = true;
-    if (c && !c.disabled) c.checked = true;
-    estado.pag = 0; mostrar(true);
-    pagina.sec.scrollIntoView({ block: 'start', behavior: reducir() ? 'auto' : 'smooth' });
-    return true;
   }
 
   const vivos = [];
   const pararTodo = () => { while (vivos.length) { try { vivos.pop().parar(); } catch (e) { /* nada */ } } };
 
-  N.regalos = { ideas, tarjeta, led, BANDAS, bandaDe, elegir };
   N.modulos.regalos = {
     vista(d) {
       try {
