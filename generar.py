@@ -52,6 +52,25 @@ def precio_txt(p):
 _sesion = None
 
 
+def sin_motas(im):
+    """Borra restos sueltos del recorte (puntitos o rayitas separados del producto, menores al 1 % de la parte más grande)."""
+    try:
+        import numpy as np
+        from PIL import Image
+        from scipy import ndimage
+    except ImportError:
+        return im
+    arr = np.array(im)
+    visible = arr[..., 3] > 12
+    lab, n = ndimage.label(visible, structure=np.ones((3, 3)))
+    if n <= 1:
+        return im
+    tam = ndimage.sum(visible, lab, range(1, n + 1))
+    chicos = np.concatenate([[False], tam < tam.max() * 0.01])
+    arr[..., 3][chicos[lab]] = 0
+    return Image.fromarray(arr)
+
+
 def recorte(repo, ruta_rel, tmp):
     """Devuelve un PNG con fondo transparente y recortado al producto."""
     global _sesion
@@ -65,6 +84,7 @@ def recorte(repo, ruta_rel, tmp):
         if _sesion is None:
             _sesion = new_session("isnet-general-use")
         out = remove(im.convert("RGB"), session=_sesion, post_process_mask=True)
+    out = sin_motas(out)
     a = out.split()[3].point(lambda v: 255 if v > 12 else 0)
     bbox = a.getbbox()
     if bbox:
