@@ -1,0 +1,90 @@
+/* novedades/salud-bateria.css — "Salud de la batería" (2026-12-21, idea: Back Market). Fichas de seminuevos. */
+.nv-sb {
+  position: relative; overflow: hidden; display: grid; gap: 12px; min-width: 0; margin: 14px 0;
+  padding: 16px 16px 14px; border-radius: 14px;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(59, 18, 217, .55), rgba(59, 18, 217, 0) 60%),
+    linear-gradient(180deg, #1B1638, #110D26);
+  color: #FFFFFF; font-family: 'Archivo', system-ui, sans-serif;
+  box-shadow: 0 10px 26px rgba(23, 19, 46, .22);
+}
+.nv-sb::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(160deg, #000, transparent 75%); mask-image: linear-gradient(160deg, #000, transparent 75%);
+}
+.nv-sb > * { position: relative; min-width: 0; }
+.nv-sb-cab { display: flex; gap: 12px; align-items: center; }
+.nv-sb-ico {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: #FFD400; color: #17132E; box-shadow: 0 0 18px rgba(255, 212, 0, .35);
+}
+.nv-sb h2 { margin: 0; font-size: 18px; font-weight: 850; font-stretch: 110%; letter-spacing: -.01em; color: #FFFFFF; }
+.nv-sb-cab p { margin: 2px 0 0; font-size: 14px; line-height: 1.3; color: #CFC7FF; }
+
+.nv-sb-lectura { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.nv-sb-cifra {
+  margin: 0; display: flex; align-items: baseline; line-height: .9; font-size: 52px; font-weight: 900; font-stretch: 72%;
+  font-variant-numeric: tabular-nums; letter-spacing: -.01em; color: #FFFFFF; text-shadow: 0 0 22px rgba(255, 212, 0, .25);
+}
+.nv-sb-pc { font-size: .5em; margin-left: 3px; color: #FFD400; }
+.nv-sb-guion { margin: 0 2px; color: #B9AEFF; }
+.nv-sb-signo { font-size: .62em; margin-right: 1px; color: #FFD400; }
+.nv-sb-fuente {
+  margin: 0 0 4px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(207, 199, 255, .4);
+  font-size: 12.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #E9E5FF;
+}
+
+/* La batería de 20 celdas */
+.nv-sb-bat { display: flex; align-items: center; gap: 4px; }
+.nv-sb-celdas {
+  position: relative; flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 2px;
+  padding: 4px; border-radius: 9px; border: 2px solid #CFC7FF; background: rgba(7, 5, 26, .6);
+}
+.nv-sb-celdas i { display: block; height: 34px; border-radius: 2px; background: rgba(255, 255, 255, .07); transition: background-color .25s ease, box-shadow .25s ease, opacity .25s ease; }
+.nv-sb-on .nv-sb-celdas i { transition-delay: calc(var(--i) * 32ms); }
+.nv-sb-on .nv-sb-celdas i.nv-sb-llena { background: #FFD400; box-shadow: 0 0 8px rgba(255, 212, 0, .45); }
+.nv-sb-on .nv-sb-celdas i.nv-sb-quizas {
+  background: repeating-linear-gradient(135deg, rgba(255, 212, 0, .85) 0 3px, rgba(255, 212, 0, .22) 3px 6px);
+  animation: nv-sb-titila 1.8s ease-in-out infinite; animation-delay: calc(var(--i) * 32ms + .7s);
+}
+@keyframes nv-sb-titila { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.nv-sb-borne { flex: none; width: 6px; height: 16px; border-radius: 0 4px 4px 0; background: #CFC7FF; }
+.nv-sb-80 {
+  position: absolute; top: -6px; bottom: -6px; left: calc(4px + (100% - 8px) * .8 - 1px); width: 2px; border-radius: 2px;
+  background: #FF2B4E; box-shadow: 0 0 8px rgba(255, 43, 78, .7);
+}
+
+.nv-sb-ref { list-style: none; margin: -2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; font-weight: 700; color: #CFC7FF; }
+.nv-sb-ref li { display: inline-flex; align-items: center; gap: 6px; }
+.nv-sb-ref i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.nv-sb-ref i.nv-sb-llena { background: #FFD400; }
+.nv-sb-ref i.nv-sb-quizas { background: repeating-linear-gradient(135deg, rgba(255, 212, 0, .9) 0 2px, rgba(255, 212, 0, .25) 2px 4px); }
+.nv-sb-ref i.nv-sb-linea { width: 3px; height: 14px; border-radius: 2px; background: #FF2B4E; }
+
+.nv-sb-nota { margin: 0; font-size: 13.5px; line-height: 1.4; color: #E9E5FF; }
+
+.nv-sb-rinde { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: rgba(7, 5, 26, .55); border: 1px solid rgba(150, 130, 255, .32); }
+.nv-sb-rinde label { font-size: 14px; font-weight: 700; line-height: 1.35; color: #E9E5FF; }
+.nv-sb-horas { display: inline-block; min-width: 3.2ch; padding: 1px 7px; border-radius: 6px; background: #FFD400; color: #17132E; font-weight: 900; font-variant-numeric: tabular-nums; text-align: center; }
+.nv-sb-rinde input[type="range"] { width: 100%; height: 32px; margin: 0; accent-color: #FFD400; cursor: pointer; }
+.nv-sb-rinde input[type="range"]:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; border-radius: 6px; }
+.nv-sb-res { margin: 0; font-size: 16px; color: #FFFFFF; }
+.nv-sb-res strong { font-weight: 900; font-stretch: 95%; font-variant-numeric: tabular-nums; color: #FFD400; }
+.nv-sb-aclara { margin: 0; font-size: 12.5px; color: #B9AEFF; }
+
+.nv-sb-donde { margin: 0; font-size: 13.5px; line-height: 1.4; color: #E9E5FF; }
+.nv-sb-donde strong { color: #FFFFFF; }
+.nv-sb-wa {
+  justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 1.5px solid #FFD400; color: #FFD400; font-weight: 800; font-size: 15px; text-decoration: none;
+}
+.nv-sb-wa:hover { background: #FFD400; color: #17132E; }
+.nv-sb-wa:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+
+.nv-sb-quieta .nv-sb-celdas i { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nv-sb-celdas i { transition: none; }
+  .nv-sb-on .nv-sb-celdas i.nv-sb-quizas { animation: none; }
+}
