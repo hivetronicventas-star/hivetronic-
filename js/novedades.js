@@ -40,7 +40,10 @@
     { nombre: 'regalos', rutas: [''], pantallas: ['regalos'], v: '3433f0fe8d', vcss: '5d2bd6470a' },
     { nombre: 'versiones', rutas: ['p'], v: 'feac9ae9d5', vcss: '1b1db23836' },
     { nombre: 'salud-bateria', rutas: ['p'], v: '25d630f7a0', vcss: 'e02cce3602' },
-    { nombre: 'probador', rutas: ['p'], pantallas: ['probador'], v: '2c7b27289c', vcss: 'e465f2941e' }
+    { nombre: 'probador', rutas: ['p'], pantallas: ['probador'], v: '2c7b27289c', vcss: 'e465f2941e' },
+    { nombre: 'precio-unidad', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p'], v: '16a4abe29c', vcss: 'c98bd71c9c' },
+    { nombre: 'galeria-zoom', rutas: ['p'], v: '89c7fed3d2', vcss: '3df8dadd8d' },
+    { nombre: 'compartir', rutas: ['p'], v: 'd647476501', vcss: '546fef27fc' }
   ];
 
   const promesas = {};
