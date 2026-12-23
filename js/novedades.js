@@ -43,7 +43,9 @@
     { nombre: 'probador', rutas: ['p'], pantallas: ['probador'], v: '2c7b27289c', vcss: 'e465f2941e' },
     { nombre: 'precio-unidad', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p'], v: '16a4abe29c', vcss: 'c98bd71c9c' },
     { nombre: 'galeria-zoom', rutas: ['p'], v: '89c7fed3d2', vcss: '3df8dadd8d' },
-    { nombre: 'compartir', rutas: ['p'], v: 'd647476501', vcss: '546fef27fc' }
+    { nombre: 'compartir', rutas: ['p'], v: 'd647476501', vcss: '546fef27fc' },
+    { nombre: 'tipo-auricular', rutas: ['p'], v: '445616e551', vcss: '0d0266af23' },
+    { nombre: 'ir-a', rutas: ['p'], v: '8f5b1a3f87', vcss: '54204ab5cc' }
   ];
 
   const promesas = {};
