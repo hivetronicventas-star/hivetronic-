@@ -47,7 +47,9 @@
     { nombre: 'tipo-auricular', rutas: ['p'], v: '445616e551', vcss: '0d0266af23' },
     { nombre: 'ir-a', rutas: ['p'], v: '8f5b1a3f87', vcss: '54204ab5cc' },
     { nombre: 'mi-celu', rutas: ['c', 'buscar', 'p', 'guardados'], v: '872546d8ca', vcss: 'd12dcc1c89' },
-    { nombre: 'preguntas', rutas: ['p'], v: '92434050cf', vcss: '3d014859b5' }
+    { nombre: 'preguntas', rutas: ['p'], v: '92434050cf', vcss: '3d014859b5' },
+    { nombre: 'senal-wifi', rutas: ['p'], v: '40c380a4c6', vcss: '4a3d034bb3' },
+    { nombre: 'resolucion', rutas: ['p'], v: '695cd2892a', vcss: '258e3b1314' }
   ];
 
   const promesas = {};
