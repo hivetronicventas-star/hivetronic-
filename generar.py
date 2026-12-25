@@ -22,6 +22,8 @@ spec.json:
                  "tarjeta": [0, 0.03, 1, 0.8]}],   (opcional, duo o historia de producto: muestra la foto original sin recortar
                                                     en una tarjeta blanca; sirve para cables o productos negros
                                                     finos. Son las fracciones x0, y0, x1, y1 a encuadrar)
+                                                   "sin_negro": true  (fotos ya transparentes con huecos rellenos de negro
+                                                    puro, por ejemplo bajo una manija: los vuelve transparentes)
                                                    "al_borde": true  (solo post de producto: pega la foto al borde
                                                     derecho de la placa; para fotos que ya vienen cortadas a la derecha)
   En post + texto podés poner 3 productos: el primero va al centro y los otros dos a los costados (tapa de carrusel).
@@ -71,7 +73,22 @@ def sin_motas(im):
     return Image.fromarray(arr)
 
 
-def recorte(repo, ruta_rel, tmp):
+def sin_negro(im):
+    """Vuelve transparentes los pixeles casi negros (relleno que quedó en huecos, por ejemplo bajo una manija)
+    y los semitransparentes muy tenues (restos del recorte)."""
+    try:
+        import numpy as np
+        from PIL import Image
+    except ImportError:
+        return im
+    arr = np.array(im.convert("RGBA"))
+    negro = arr[..., :3].max(axis=2) < 36
+    tenue = arr[..., 3] < 64
+    arr[..., 3][negro | tenue] = 0
+    return Image.fromarray(arr)
+
+
+def recorte(repo, ruta_rel, tmp, negro=False):
     """Devuelve un PNG con fondo transparente y recortado al producto."""
     global _sesion
     from PIL import Image
@@ -79,6 +96,8 @@ def recorte(repo, ruta_rel, tmp):
     transparente = im.mode in ("RGBA", "LA") and im.convert("RGBA").getpixel((1, 1))[3] < 10
     if transparente:
         out = im.convert("RGBA")
+        if negro:
+            out = sin_negro(out)
     else:
         from rembg import remove, new_session
         if _sesion is None:
@@ -189,7 +208,7 @@ def preparar_productos(spec, cat, repo, tmp):
             "precio": precio_txt(p) if item.get("precio", True) else "",
             "tarjeta": bool(item.get("tarjeta")),
             "al_borde": bool(item.get("al_borde")),
-            "img": foto_tarjeta(repo, ruta, item["tarjeta"], tmp) if item.get("tarjeta") else recorte(repo, ruta, tmp),
+            "img": foto_tarjeta(repo, ruta, item["tarjeta"], tmp) if item.get("tarjeta") else recorte(repo, ruta, tmp, bool(item.get("sin_negro"))),
         })
     return lista
 
