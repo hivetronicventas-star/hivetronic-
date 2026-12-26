@@ -1,0 +1,131 @@
+/* novedades/probar-joystick.css — "Probá tu joystick" (2026-12-26, idea: 8BitDo). #/joystick. Prefijo nv-pj-. */
+
+/* Pantalla */
+.nv-pj { max-width: 720px; margin: 0 auto; display: grid; gap: 14px; font-family: 'Archivo', system-ui, sans-serif; color: #17132E; min-width: 0; }
+.nv-pj > * { min-width: 0; }
+.nv-pj-cab {
+  position: relative; overflow: hidden; padding: 18px 16px 16px; border-radius: 20px; color: #FFFFFF;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(123, 92, 255, .55), transparent 60%), #17132E;
+  box-shadow: 0 18px 36px -24px rgba(12, 8, 36, .9);
+}
+.nv-pj-cab::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+  background-size: 18px 18px; -webkit-mask-image: linear-gradient(200deg, #000, transparent 70%); mask-image: linear-gradient(200deg, #000, transparent 70%);
+}
+.nv-pj-cab > * { position: relative; }
+.nv-pj-kicker { margin: 0 0 4px; color: #FFD400; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-stretch: 125%; }
+.nv-pj-cab h1 { margin: 0 0 6px; font-size: 30px; font-weight: 850; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.05; color: #FFFFFF; }
+.nv-pj-cab > p:not(.nv-pj-kicker) { margin: 0; font-size: 15px; line-height: 1.4; color: #D9D5F2; }
+
+.nv-pj-estado { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: rgba(7, 5, 26, .6); border: 1px solid rgba(150, 130, 255, .3); font-size: 14.5px; line-height: 1.35; }
+.nv-pj-estado i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #FFB020; box-shadow: 0 0 10px rgba(255, 176, 32, .8); animation: nv-pj-late 1.4s ease-in-out infinite; }
+.nv-pj-estado strong { overflow-wrap: anywhere; }
+.nv-pj[data-modo="pad"] .nv-pj-estado i { background: #2BD67B; box-shadow: 0 0 10px #2BD67B; animation: none; }
+.nv-pj[data-modo="demo"] .nv-pj-estado i { background: #FFD400; box-shadow: 0 0 10px #FFD400; }
+@keyframes nv-pj-late { 50% { opacity: .35; } }
+.nv-pj-pads { display: flex; flex-wrap: wrap; gap: 8px; }
+.nv-pj-pads:not(:empty) { margin-top: 10px; }
+.nv-pj-pad { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1.5px solid rgba(185, 174, 255, .45); background: transparent; color: #FFFFFF; font: inherit; font-size: 13.5px; font-weight: 750; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nv-pj-pad[aria-pressed="true"] { background: #FFD400; border-color: #FFD400; color: #17132E; }
+.nv-pj-demo { margin-top: 12px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(255, 212, 0, .7); background: transparent; color: #FFD400; font: inherit; font-weight: 800; font-size: 14.5px; cursor: pointer; }
+.nv-pj-demo:hover { background: rgba(255, 212, 0, .12); }
+.nv-pj :is(button, a, summary, input):focus-visible { outline: 3px solid #FFD400; outline-offset: 2px; }
+.nv-pj-caja :is(button, a, input):focus-visible, .nv-pj-como summary:focus-visible { outline-color: #3B12D9; }
+
+.nv-pj-como { padding: 0 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E1F0; }
+.nv-pj-como summary { min-height: 48px; display: flex; align-items: center; font-weight: 850; font-size: 16px; cursor: pointer; }
+.nv-pj-como ul { margin: 0 0 14px; padding-left: 18px; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.4; color: #3A3556; }
+
+/* Panel en vivo */
+.nv-pj-panel {
+  position: relative; padding: 14px 10px 12px; border-radius: 20px; background: #0B0820; color: #FFFFFF;
+  background-image: radial-gradient(90% 70% at 50% 0%, rgba(59, 18, 217, .45), transparent 70%), linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: auto, 16px 16px, 16px 16px; box-shadow: inset 0 0 0 1px rgba(150, 130, 255, .25);
+}
+.nv-pj-mando { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; transition: opacity .3s; }
+.nv-pj[data-modo="nada"] .nv-pj-mando { opacity: .5; }
+.nv-pj-cuerpo { fill: #1C1640; stroke: #4A4180; stroke-width: 1.5; }
+.nv-pj-fijo { fill: #2A2352; }
+.nv-pj-b > rect, .nv-pj-b > circle { fill: #2A2352; stroke: #5A4F99; stroke-width: 1.5; transition: fill .06s, stroke .2s; }
+.nv-pj-b text { fill: #CFC7FF; font: 800 11px 'Archivo', system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
+.nv-pj-b.nv-pj-ok > rect, .nv-pj-b.nv-pj-ok > circle { stroke: #FFD400; }
+.nv-pj-b.nv-pj-on > rect, .nv-pj-b.nv-pj-on > circle { fill: #FFD400; stroke: #FFD400; }
+.nv-pj-b.nv-pj-on text { fill: #17132E; }
+.nv-pj-gat-b > .nv-pj-llena { fill: #FFD400; stroke: none; }
+.nv-pj-gat-b.nv-pj-on > rect:first-child { fill: #2A2352; }
+.nv-pj-gat-b text { fill: #FFFFFF; paint-order: stroke; stroke: #17132E; stroke-width: 3px; }
+.nv-pj-gat-b.nv-pj-on text { fill: #FFFFFF; }
+.nv-pj-pal > circle { fill: #120E2A; }
+.nv-pj-perilla circle { fill: #3B12D9; stroke: #8E7BFF; stroke-width: 1.5; }
+.nv-pj-pal.nv-pj-on .nv-pj-perilla circle { fill: #FFD400; stroke: #FFD400; }
+.nv-pj-pal.nv-pj-ok > circle { stroke: #FFD400; }
+.nv-pj-pal .nv-pj-perilla text { fill: #FFFFFF; }
+.nv-pj-pal.nv-pj-on .nv-pj-perilla text { fill: #17132E; }
+
+.nv-pj-gats { display: flex; justify-content: space-between; gap: 10px; padding: 6px 8px 0; }
+.nv-pj-gats p { margin: 0; display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: #B9AEFF; }
+.nv-pj-gats span { font-weight: 850; color: #FFD400; font-stretch: 120%; }
+.nv-pj-gats output { font-variant-numeric: tabular-nums; font-stretch: 85%; font-weight: 700; color: #FFFFFF; }
+
+/* Sin distribución estándar: botones y ejes por número */
+.nv-pj-leds, .nv-pj-ejes { display: none; }
+.nv-pj-generico .nv-pj-mando, .nv-pj-generico .nv-pj-gats { display: none; }
+.nv-pj-generico .nv-pj-leds { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 4px; }
+.nv-pj-leds li { display: grid; place-items: center; height: 38px; border-radius: 50%; background: #2A2352; border: 1.5px solid #5A4F99; font-weight: 800; font-size: 13px; color: #CFC7FF; }
+.nv-pj-leds li.nv-pj-ok { border-color: #FFD400; }
+.nv-pj-leds li.nv-pj-on { background: #FFD400; color: #17132E; }
+.nv-pj-generico .nv-pj-ejes { display: grid; gap: 8px; padding: 12px 4px 0; }
+.nv-pj-eje { display: grid; grid-template-columns: 52px 1fr 40px; gap: 8px; align-items: center; font-size: 13px; color: #B9AEFF; }
+.nv-pj-eje b { position: relative; height: 10px; border-radius: 5px; background: #2A2352; overflow: hidden; }
+.nv-pj-eje i { position: absolute; left: 50%; top: 0; bottom: 0; width: 50%; background: #FFD400; transform-origin: left center; transform: scaleX(0); }
+.nv-pj-eje output { text-align: right; font-variant-numeric: tabular-nums; color: #FFFFFF; }
+
+/* Cajas */
+.nv-pj-caja { display: grid; gap: 10px; padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E1F0; box-shadow: 0 6px 18px -14px rgba(23, 19, 46, .4); min-width: 0; }
+.nv-pj-caja h2 { margin: 0; font-size: 21px; font-weight: 850; font-stretch: 110%; letter-spacing: -.01em; }
+.nv-pj-caja > p { margin: 0; font-size: 14.5px; line-height: 1.45; color: #3A3556; }
+.nv-pj-nota { font-size: 13px !important; color: #5C5778 !important; }
+.nv-pj-palancas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nv-pj-palanca { margin: 0; padding: 8px; border-radius: 14px; background: #0B0820; color: #FFFFFF; min-width: 0; }
+.nv-pj-lienzo { display: block; width: 100%; aspect-ratio: 1; }
+.nv-pj-palanca figcaption { display: grid; gap: 2px; padding: 4px 2px 0; font-size: 12.5px; }
+.nv-pj-palanca figcaption strong { font-size: 13.5px; font-stretch: 115%; }
+.nv-pj-lec { font-variant-numeric: tabular-nums; font-stretch: 85%; color: #CFC7FF; }
+.nv-pj-red { color: #B9AEFF; }
+.nv-pj-red[data-listo="si"] { color: #FFD400; font-weight: 800; }
+.nv-pj-dz { display: grid; gap: 4px; font-weight: 800; font-size: 14.5px; }
+.nv-pj-dz span { display: flex; justify-content: space-between; }
+.nv-pj-dz output { font-variant-numeric: tabular-nums; color: #3B12D9; }
+.nv-pj-dz input { width: 100%; min-height: 36px; accent-color: #3B12D9; margin: 0; }
+.nv-pj-fila { display: flex; flex-wrap: wrap; gap: 8px; }
+.nv-pj-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #3B12D9; background: #3B12D9; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 14.5px; cursor: pointer; }
+.nv-pj-btn:hover { background: #2A0BA6; }
+.nv-pj-btn:disabled { opacity: .7; cursor: default; }
+.nv-pj-btn-2 { background: #FFFFFF; color: #3B12D9; }
+.nv-pj-btn-2:hover { background: #EEEAFE; }
+.nv-pj-centro-res { display: grid; gap: 8px; }
+.nv-pj-centro-res p { margin: 0; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.4; }
+.nv-pj-centro-res p[data-ok="si"] { background: #E3F6EC; color: #0B4F33; }
+.nv-pj-centro-res p[data-ok="no"] { background: #FFE8EC; color: #8A0C24; }
+.nv-pj-vibro { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 800; }
+.nv-pj-chico { min-height: 40px; min-width: 64px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #D5D2E4; background: #FFFFFF; color: #17132E; font: inherit; font-weight: 800; cursor: pointer; }
+.nv-pj-chico[aria-pressed="true"] { background: #17132E; border-color: #17132E; color: #FFD400; }
+.nv-pj-res .nv-pj-cuenta { font-size: 15.5px; color: #17132E; }
+.nv-pj-faltan { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.nv-pj-faltan:empty { display: none; }
+.nv-pj-faltan li { padding: 5px 10px; border-radius: 999px; background: #F1EFF8; border: 1px dashed #B6B0D0; font-size: 13px; font-weight: 700; color: #3A3556; }
+.nv-pj-wa { justify-self: start; }
+.nv-pj-res .nv-pj-btn-2 { justify-self: start; }
+.nv-pj-pie { margin: 0; text-align: center; font-weight: 800; }
+.nv-pj-pie a { color: #3B12D9; }
+
+@media (min-width: 720px) {
+  .nv-pj-cab h1 { font-size: 38px; }
+  .nv-pj-palancas { max-width: 520px; }
+}
+.nv-pj-quieta .nv-pj-estado i, .nv-pj-quieta * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .nv-pj-estado i { animation: none; }
+  .nv-pj-b > rect, .nv-pj-b > circle, .nv-pj-mando { transition: none; }
+}

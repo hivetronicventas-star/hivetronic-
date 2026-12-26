@@ -1,0 +1,74 @@
+/* novedades/con-que-anda.css — "¿Con qué anda?" (2026-12-26, idea: 8BitDo). Fichas, tarjetas y listados de gaming. Prefijo nv-cq-. */
+
+/* Ficha */
+.nv-cq { margin: 14px 0 4px; padding: 14px; border-radius: 16px; background: #17132E; color: #FFFFFF; font-family: 'Archivo', system-ui, sans-serif; min-width: 0;
+  background-image: radial-gradient(110% 80% at 100% 0%, rgba(123, 92, 255, .4), transparent 60%); box-shadow: inset 0 0 0 1px rgba(185, 174, 255, .22); }
+.nv-cq-cab h2 { margin: 0 0 4px; font-size: 21px; font-weight: 850; font-stretch: 110%; letter-spacing: -.01em; color: #FFFFFF; }
+.nv-cq-cab p { margin: 0; font-size: 14.5px; line-height: 1.4; color: #D9D5F2; }
+.nv-cq-cab strong { color: #FFD400; }
+.nv-cq-plats { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.nv-cq-plat {
+  position: relative; width: 100%; min-height: 64px; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 8px 4px 7px;
+  border-radius: 12px; border: 1.5px dashed rgba(185, 174, 255, .35); background: rgba(7, 5, 26, .55); color: #8F86B8; font: inherit; cursor: pointer;
+}
+.nv-cq-plat svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nv-cq-nom { font-size: 13px; font-weight: 850; font-stretch: 112%; letter-spacing: .01em; }
+.nv-cq-led { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #3E3866; }
+.nv-cq-plat[data-on="si"] { border-style: solid; border-color: rgba(255, 212, 0, .55); color: #FFFFFF; background: #241C52; }
+.nv-cq-plat[data-on="si"] svg { color: #FFD400; }
+.nv-cq-plat[data-on="si"] .nv-cq-led { background: #2BD67B; box-shadow: 0 0 8px #2BD67B; }
+.nv-cq-plat[aria-pressed="true"] { box-shadow: 0 0 0 2px #17132E, 0 0 0 4px #FFD400; }
+.nv-cq-plat:hover { color: #FFFFFF; }
+.nv-cq-plat:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+.nv-cq-det { margin-top: 12px; display: grid; gap: 8px; }
+.nv-cq-txt { margin: 0; font-size: 14.5px; line-height: 1.45; color: #E6E2FA; }
+.nv-cq-txt strong { color: #FFFFFF; }
+.nv-cq-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; font-stretch: 120%; color: #B9AEFF; }
+.nv-cq-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.nv-cq-item { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 8px 6px 6px; border-radius: 12px; background: #FFFFFF; color: #17132E; }
+.nv-cq-foto { display: block; width: 52px; height: 52px; border-radius: 9px; overflow: hidden; background: #F2F3F8; }
+.nv-cq-foto img, .nv-cq-foto svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.nv-cq-item-txt { display: grid; gap: 2px; min-width: 0; font-size: 13.5px; line-height: 1.25; }
+.nv-cq-item-txt a { color: #17132E; text-decoration: none; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nv-cq-item-txt strong { font-size: 15px; font-weight: 850; font-stretch: 115%; }
+.nv-cq-agregar { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 0; background: #FF2B4E; color: #FFFFFF; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
+a.nv-cq-agregar { background: #3B12D9; }
+.nv-cq-item :is(a, button):focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; }
+.nv-cq-wa { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #128C4A; color: #FFFFFF; font-weight: 800; font-size: 14.5px; text-decoration: none; }
+.nv-cq-wa:hover { background: #0B7039; }
+.nv-cq-wa:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+.nv-cq-con { margin: 12px 0 0; display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 10px; background: rgba(7, 5, 26, .55); font-size: 14px; }
+.nv-cq-con span { color: #B9AEFF; font-weight: 700; }
+.nv-cq-pie { margin: 10px 0 0; font-size: 12.5px; line-height: 1.35; color: #ADA5D6; }
+
+/* Acceso a "Probá tu joystick" */
+.nv-cq-probar-link { margin-top: 12px; display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; background: #3B12D9; color: #FFFFFF; text-decoration: none; min-width: 0; }
+.nv-cq-probar-link:hover { box-shadow: inset 0 0 0 1.5px #FFD400; }
+.nv-cq-probar-link:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+.nv-cq-probar-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: #17132E; color: #FFD400; }
+.nv-cq-probar-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nv-cq-probar-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.nv-cq-probar-txt strong { font-size: 15px; font-weight: 850; }
+.nv-cq-probar-txt small { font-size: 13px; line-height: 1.3; color: #E2DCFF; }
+.nv-cq-fl { flex: none; font-size: 28px; line-height: 1; color: #FFD400; }
+
+/* Tarjetas */
+.nv-cq-chip { margin: 2px 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; line-height: 1.2; color: #4A4566; }
+.nv-cq-chip span { font-weight: 700; margin-right: 2px; }
+.nv-cq-chip b { padding: 2px 6px; border-radius: 6px; background: #17132E; color: #FFD400; font-weight: 850; font-stretch: 112%; }
+
+/* Listados */
+.nv-cq-barra { margin: 0 0 14px; padding: 12px; border-radius: 14px; background: #17132E; color: #FFFFFF; font-family: 'Archivo', system-ui, sans-serif; min-width: 0; }
+.nv-cq-barra-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.nv-cq-barra h2 { margin: 0; font-size: 17px; font-weight: 850; font-stretch: 110%; color: #FFFFFF; }
+.nv-cq-probar { color: #FFD400; font-weight: 800; font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
+.nv-cq-chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; }
+.nv-cq-chips::-webkit-scrollbar { display: none; }
+.nv-cq-op { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 12px; border-radius: 999px; border: 1.5px solid rgba(185, 174, 255, .45); background: transparent; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.nv-cq-op svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nv-cq-op small { font-size: 12px; font-weight: 700; color: #B9AEFF; }
+.nv-cq-op[aria-pressed="true"] { background: #FFD400; border-color: #FFD400; color: #17132E; }
+.nv-cq-op[aria-pressed="true"] small { color: #17132E; }
+.nv-cq-barra :is(a, button):focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+.nv-cq-cuenta { margin: 8px 0 0; font-size: 13.5px; line-height: 1.35; color: #D9D5F2; }
+#vista.nv-cq-filtrando .grilla .tarjeta:not(.nv-cq-va) { display: none; }
