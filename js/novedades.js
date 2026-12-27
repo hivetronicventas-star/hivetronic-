@@ -51,7 +51,9 @@
     { nombre: 'senal-wifi', rutas: ['p'], v: '40c380a4c6', vcss: '4a3d034bb3' },
     { nombre: 'resolucion', rutas: ['p'], v: '695cd2892a', vcss: '258e3b1314' },
     { nombre: 'probar-joystick', rutas: [], pantallas: ['joystick'], v: 'bf300e38cc', vcss: 'cf2c40a2cf' },
-    { nombre: 'con-que-anda', rutas: ['c', 'buscar', 'todo', 'ofertas', 'p'], v: 'befd550fef', vcss: '7fe8d63bb9' }
+    { nombre: 'con-que-anda', rutas: ['c', 'buscar', 'todo', 'ofertas', 'p'], v: 'befd550fef', vcss: '7fe8d63bb9' },
+    { nombre: 'colores', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p', 'guardados'], v: '1427571653', vcss: '3161123357' },
+    { nombre: 'vista-rapida', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p', 'guardados'], v: '2902a0e03f', vcss: '709515168c' }
   ];
 
   const promesas = {};
