@@ -20,7 +20,7 @@
 .nv-vr-txt strong { font-size: 17px; font-weight: 850; font-stretch: 92%; font-variant-numeric: tabular-nums; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .nv-vr-txt small { font-size: 12.5px; font-weight: 700; color: #4A4566; overflow-wrap: anywhere; }
 .nv-vr-txt .nv-vr-agotado { color: #B4123A; }
-.nv-vr-precio { grid-column: 2; font-size: 15px; font-weight: 850; font-stretch: 105%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nv-vr-op .nv-vr-precio { grid-column: 2; font-size: 15px; font-weight: 850; font-stretch: 105%; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nv-vr-dif { grid-column: 1 / -1; justify-self: start; margin-top: 4px; font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: #4A4566; }
 .nv-vr-dif.nv-vr-menos { color: #0F7A3D; }
 .nv-vr-dif.nv-vr-viendo { padding: 3px 8px; border-radius: 999px; background: #3B12D9; color: #FFFFFF; letter-spacing: .02em; }

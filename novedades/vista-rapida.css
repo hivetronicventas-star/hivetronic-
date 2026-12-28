@@ -14,7 +14,8 @@
 .nv-vr-btn:active { transform: scale(.92); }
 
 /* Hoja */
-.nv-vr { position: fixed; inset: 0; z-index: 150; display: flex; align-items: flex-end; justify-content: center; }
+/* "body > .nv-vr": la hoja va directo en <body>; así no pisa a "Elegí tu versión" (novedades/versiones.css), que también usa .nv-vr */
+body > .nv-vr { position: fixed; inset: 0; z-index: 150; display: flex; align-items: flex-end; justify-content: center; }
 .nv-vr-fondo { position: absolute; inset: 0; background: rgba(11, 8, 32, .55); opacity: 0; transition: opacity .22s ease; }
 .nv-vr-hoja {
   position: relative; display: flex; flex-direction: column; width: 100%; max-height: min(90vh, 90dvh);
@@ -48,7 +49,7 @@
 .nv-vr-nav button:not(:disabled):hover, .nv-vr-x:hover { border-color: var(--nv-violeta, #3B12D9); color: var(--nv-violeta, #3B12D9); }
 .nv-vr-nav button:focus-visible, .nv-vr-x:focus-visible { outline: 3px solid var(--nv-violeta, #3B12D9); outline-offset: 2px; }
 
-.nv-vr-cuerpo { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.nv-vr-hoja .nv-vr-cuerpo { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 
 /* Fotos */
 .nv-vr-fotos { position: relative; background: color-mix(in srgb, var(--cat, #3B12D9) 7%, #F7F7FB); }
@@ -103,13 +104,13 @@
 
 /* Compu: ventana al centro, foto a la izquierda */
 @media (min-width: 900px) {
-  .nv-vr { align-items: center; padding: 24px; }
+  body > .nv-vr { align-items: center; padding: 24px; }
   .nv-vr-hoja { max-width: 860px; max-height: min(86vh, 640px); border-radius: 22px; transform: translateY(18px) scale(.98); opacity: 0; transition: transform .24s cubic-bezier(.2, .85, .25, 1), opacity .2s ease; }
   .nv-vr-entra .nv-vr-hoja { transform: none; opacity: 1; }
   .nv-vr-sale .nv-vr-hoja { transform: translateY(12px) scale(.98); opacity: 0; }
   .nv-vr-asa { display: none; }
   .nv-vr-top { touch-action: auto; padding-top: 6px; }
-  .nv-vr-cuerpo { display: grid; grid-template-columns: 1.05fr 1fr; align-items: start; }
+  .nv-vr-hoja .nv-vr-cuerpo { display: grid; grid-template-columns: 1.05fr 1fr; align-items: start; }
   .nv-vr-fotos { position: sticky; top: 0; height: 100%; min-height: 420px; }
   .nv-vr-foto { height: min(70vh, 520px); }
   .nv-vr-info { padding: 22px 24px 24px; }

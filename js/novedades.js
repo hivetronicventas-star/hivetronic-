@@ -34,11 +34,11 @@
     { nombre: 'dibujar-pixel', rutas: [], pantallas: ['pixel'], v: 'fb563c66ae', vcss: '93f9e607d8' },
     { nombre: 'a-cuantos-w', rutas: ['p'], v: '25ae4b7dc3', vcss: '10caf4dcb6' },
     { nombre: 'cuanto-entra', rutas: ['p'], v: '439fb1a295', vcss: '97e315c494' },
-    { nombre: 'guardados', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p'], pantallas: ['guardados'], v: '435ff4c68b', vcss: '33f8a33240' },
+    { nombre: 'guardados', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p', 'deslizar'], pantallas: ['guardados'], v: '435ff4c68b', vcss: '33f8a33240' },
     { nombre: 'comparar', rutas: ['p', 'guardados'], v: '688ecfe3c3', vcss: '25fdaec1da' },
     { nombre: 'comparar-tabla', rutas: [], pantallas: ['comparar'], v: '15608f3fe5', vcss: 'd5b8462326' },
     { nombre: 'regalos', rutas: [''], pantallas: ['regalos'], v: '3433f0fe8d', vcss: '5d2bd6470a' },
-    { nombre: 'versiones', rutas: ['p'], v: 'feac9ae9d5', vcss: '1b1db23836' },
+    { nombre: 'versiones', rutas: ['p'], v: 'feac9ae9d5', vcss: 'bfe3f6ecc4' },
     { nombre: 'salud-bateria', rutas: ['p'], v: '25d630f7a0', vcss: 'e02cce3602' },
     { nombre: 'probador', rutas: ['p'], pantallas: ['probador'], v: '2c7b27289c', vcss: 'e465f2941e' },
     { nombre: 'precio-unidad', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p'], v: '16a4abe29c', vcss: 'c98bd71c9c' },
@@ -53,7 +53,9 @@
     { nombre: 'probar-joystick', rutas: [], pantallas: ['joystick'], v: 'bf300e38cc', vcss: 'cf2c40a2cf' },
     { nombre: 'con-que-anda', rutas: ['c', 'buscar', 'todo', 'ofertas', 'p'], v: 'befd550fef', vcss: '7fe8d63bb9' },
     { nombre: 'colores', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p', 'guardados'], v: '1427571653', vcss: '3161123357' },
-    { nombre: 'vista-rapida', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p', 'guardados'], v: '2902a0e03f', vcss: '709515168c' }
+    { nombre: 'vista-rapida', rutas: ['', 'c', 'buscar', 'todo', 'ofertas', 'p', 'guardados'], v: '2902a0e03f', vcss: '0884eac772' },
+    { nombre: 'ambiente', rutas: ['p', 'deslizar'], v: '6709472072', vcss: 'b82b6db464' },
+    { nombre: 'deslizar', rutas: ['', 'c', 'buscar', 'todo', 'ofertas'], pantallas: ['deslizar'], v: 'e39f5e8e11', vcss: '9f57aaf837' }
   ];
 
   const promesas = {};

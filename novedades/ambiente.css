@@ -1,0 +1,38 @@
+/* novedades/ambiente.css — "Modo ambiente" (2026-12-28, idea: YouTube). Lo carga js/novedades.js en #/p/… */
+
+/* La luz: un canvas de 12×8 puntos, agrandado y difuminado detrás de la foto (se sale un poco del recuadro) */
+.ficha-galeria.nv-amb { isolation: isolate; }
+.nv-amb-luz {
+  position: absolute; z-index: -1; left: -16px; top: -16px; width: calc(100% + 32px); height: calc(100% + 32px);
+  border-radius: 34px; pointer-events: none; opacity: 0; filter: blur(22px) saturate(1.15);
+  transform: translateZ(0); transition: opacity .45s ease;
+}
+.nv-amb.nv-amb-lista > .nv-amb-luz { opacity: var(--nv-amb-op, .62); animation: nv-amb-respira 8s ease-in-out infinite; }
+.nv-amb > .nv-amb-luz.nv-amb-cambia { opacity: 0; animation: none; transition-duration: .25s; }
+@keyframes nv-amb-respira { 50% { transform: translateZ(0) scale(1.035); } }
+/* En pantallas grandes la foto es más grande: más difuminado y un poco más suave */
+@media (min-width: 900px) { .nv-amb-luz { --nv-amb-op: .5; filter: blur(46px) saturate(1.1); left: -24px; top: -24px; width: calc(100% + 48px); height: calc(100% + 48px); } }
+/* Con la luz, el recuadro se aclara (sin el lila de siempre) para que los colores se vean limpios */
+.ficha-galeria.nv-amb.nv-amb-lista:not(.nv-rx-on):not(.nv-al-on) { background: rgba(255, 255, 255, .5); }
+/* Con Rayos X o "Apagá la luz" prendidos, la luz se apaga */
+.nv-rx-on > .nv-amb-luz, .nv-al-on > .nv-amb-luz, .ficha-galeria:not(.nv-amb) > .nv-amb-luz { opacity: 0 !important; animation: none !important; }
+
+/* Botón: arriba a la derecha, debajo de la lupa (o de Rayos X si no hay lupa) */
+.nv-amb-boton {
+  position: absolute; top: 114px; right: 10px; z-index: 3; width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(255, 212, 0, .55);
+  background: rgba(23, 19, 46, .88); color: rgba(255, 255, 255, .72); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 4px 14px rgba(23, 19, 46, .25); transition: color .2s ease, box-shadow .3s ease;
+}
+.ficha-galeria:not(:has(.nv-gz-boton)) .nv-amb-boton { top: 62px; }
+.nv-amb-boton svg { width: 22px; height: 22px; }
+.nv-amb-boton[aria-pressed="true"] { color: #FFD400; box-shadow: 0 4px 14px rgba(23, 19, 46, .25), 0 0 0 3px rgba(255, 212, 0, .22); }
+.nv-amb-boton[aria-pressed="false"] svg path { opacity: .35; }
+.nv-amb-boton:hover { background: #17132E; border-color: #FFD400; }
+.nv-amb-boton:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; }
+.nv-rx-on .nv-amb-boton:focus-visible, .nv-al-on .nv-amb-boton:focus-visible { outline-color: #FFFFFF; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-amb.nv-amb-lista > .nv-amb-luz { animation: none; }
+  .nv-amb-luz { transition: none; }
+}
