@@ -1,0 +1,159 @@
+/* novedades/memoria.css — "¿Te alcanza la memoria?" (2026-12-29, idea: Google Store). Fichas de celulares. */
+.ficha-detalles > .nv-mem { grid-column: 1 / -1; padding: 16px; }
+.nv-mem {
+  display: grid; gap: 14px; min-width: 0; padding: 16px; color: #17132E;
+  background: #FFFFFF; border: 1px solid #E1E0EB; border-radius: 14px; font-family: 'Archivo', system-ui, sans-serif;
+}
+.nv-mem > * { min-width: 0; }
+.nv-mem-cab { display: flex; gap: 12px; align-items: center; }
+.nv-mem-ico {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: #3B12D9; color: #FFD400; box-shadow: 0 6px 16px rgba(59, 18, 217, .28);
+}
+.nv-mem h2 { margin: 0; font-size: 20px; font-weight: 800; }
+.nv-mem .nv-mem-cab p { margin: 3px 0 0; font-size: 15px; line-height: 1.4; color: #4A4566; }
+
+/* Los datos que pone la persona */
+.nv-mem-datos { display: grid; gap: 12px; }
+.nv-mem-uso { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; }
+.nv-mem-uso > label { grid-column: 1 / -1; font-size: 14px; font-weight: 800; color: #4A4566; }
+.nv-mem-n-fila { display: flex; align-items: baseline; gap: 6px; }
+.nv-mem-n {
+  width: 104px; min-height: 50px; padding: 0 10px; border: 1.5px solid #D5D2E4; border-radius: 12px; background: #F2F3F8;
+  font: inherit; font-size: 34px; font-weight: 900; font-stretch: 72%; font-variant-numeric: tabular-nums; color: #17132E;
+  -moz-appearance: textfield; appearance: textfield;
+}
+.nv-mem-n::-webkit-outer-spin-button, .nv-mem-n::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.nv-mem-n:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; }
+.nv-mem-gb { font-size: 18px; font-weight: 900; color: #3B12D9; }
+.nv-mem-r { width: 100%; min-width: 0; height: 44px; margin: 0; accent-color: #3B12D9; cursor: pointer; background: transparent; }
+.nv-mem-r:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; border-radius: 8px; }
+
+.nv-mem-donde { border-radius: 12px; background: #F2F3F8; }
+.nv-mem-donde summary {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; cursor: pointer; list-style: none;
+  font-size: 15px; font-weight: 800; color: #3B12D9;
+}
+.nv-mem-donde summary::-webkit-details-marker { display: none; }
+.nv-mem-donde summary::before { content: '?'; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #3B12D9; color: #FFFFFF; font-size: 13px; }
+.nv-mem-donde summary:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; border-radius: 12px; }
+.nv-mem-donde p { margin: 0; padding: 0 14px 10px; font-size: 14px; line-height: 1.45; color: #4A4566; max-width: none; }
+
+.nv-mem-chips { margin: 0; padding: 0; border: 0; min-width: 0; }
+.nv-mem-chips legend { padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 800; color: #4A4566; }
+.nv-mem-chips > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.nv-mem-chips label { position: relative; }
+.nv-mem-chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.nv-mem-chips span {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid #D5D2E4; background: #FFFFFF; font-size: 14px; font-weight: 750; color: #17132E;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.nv-mem-chips input:checked + span { background: #3B12D9; border-color: #3B12D9; color: #FFFFFF; }
+.nv-mem-chips input:focus-visible + span { outline: 3px solid #3B12D9; outline-offset: 2px; }
+
+/* El panel con los tanques */
+.nv-mem-panel {
+  position: relative; overflow: hidden; display: grid; gap: 12px; padding: 14px 12px 12px; border-radius: 14px; color: #FFFFFF;
+  background: radial-gradient(120% 80% at 100% 0%, rgba(59, 18, 217, .55), rgba(59, 18, 217, 0) 60%), linear-gradient(180deg, #1B1638, #110D26);
+  box-shadow: 0 10px 26px rgba(23, 19, 46, .2);
+}
+.nv-mem-panel::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 14px 14px;
+  -webkit-mask-image: linear-gradient(200deg, #000, transparent 80%); mask-image: linear-gradient(200deg, #000, transparent 80%);
+}
+.nv-mem-panel > * { position: relative; }
+.nv-mem .nv-mem-ritmo { margin: 0; font-size: 14.5px; line-height: 1.4; color: #E9E5FF; max-width: none; }
+.nv-mem-ritmo b { color: #FFD400; }
+.nv-mem-ritmo span { color: #B9AEFF; }
+
+.nv-mem-tanques { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 92px)); justify-content: center; gap: 8px; padding-top: 14px; }
+.nv-mem-uno { grid-template-columns: minmax(0, 150px); }
+.nv-mem-uno .nv-mem-tanque { max-width: 96px; }
+.nv-mem-col {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 8px 4px 8px;
+  border-radius: 12px; border: 1.5px solid transparent; text-align: center;
+}
+.nv-mem-esta { background: rgba(255, 255, 255, .06); }
+.nv-mem-rec { border-color: #FFD400; box-shadow: 0 0 18px rgba(255, 212, 0, .22); }
+.nv-mem-badge {
+  position: absolute; top: -11px; left: 50%; transform: translateX(-50%); padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  background: #FFD400; color: #17132E; font-size: 11.5px; font-weight: 900;
+}
+.nv-mem-tanque {
+  position: relative; overflow: hidden; width: 100%; max-width: 64px; height: 150px; margin-bottom: 6px;
+  border: 2px solid #CFC7FF; border-radius: 10px 10px 8px 8px; background: rgba(7, 5, 26, .65);
+}
+.nv-mem-tanque i { position: absolute; left: 3px; right: 3px; display: block; border-radius: 3px; transform: scaleY(0); transform-origin: bottom; }
+.nv-mem-hoy { bottom: 3px; height: calc((100% - 6px) * var(--h) / 100); background: #FFD400; box-shadow: 0 0 10px rgba(255, 212, 0, .45); }
+.nv-mem-crece {
+  bottom: calc(3px + (100% - 6px) * var(--b) / 100); height: calc((100% - 6px) * var(--h) / 100);
+  background: repeating-linear-gradient(135deg, rgba(255, 212, 0, .75) 0 3px, rgba(255, 212, 0, .2) 3px 6px);
+  border-top: 1px solid rgba(255, 212, 0, .9);
+}
+.nv-mem-crece b {
+  position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); font-size: 10.5px; font-weight: 900; line-height: 1; color: #FFFFFF;
+  text-shadow: 0 0 3px #110D26, 0 0 6px #110D26;
+}
+.nv-mem-fino b { display: none; }
+.nv-mem-linea { position: absolute; left: 0; right: 0; top: calc(3px + (100% - 6px) * .1); border-top: 2px dashed rgba(255, 143, 163, .9); }
+.nv-mem-lleno { border-color: #FF2B4E; box-shadow: 0 0 14px rgba(255, 43, 78, .55), inset 0 6px 10px rgba(255, 43, 78, .35); }
+.nv-mem-on .nv-mem-tanque i { transform: scaleY(1); transition: transform .55s cubic-bezier(.2, .7, .2, 1); }
+.nv-mem-on .nv-mem-tanque .nv-mem-crece { transition-delay: calc(.35s + var(--k) * .22s); }
+.nv-mem-quieta .nv-mem-tanque i { transition: none !important; }
+
+.nv-mem-cap { font-size: 19px; font-weight: 900; font-stretch: 78%; line-height: 1.05; color: #FFFFFF; }
+.nv-mem-dura { font-size: 12.5px; font-weight: 800; line-height: 1.2; color: #7CF0B0; }
+.nv-mem-corto .nv-mem-dura { color: #FFC46B; }
+.nv-mem-no .nv-mem-dura, .nv-mem-justo .nv-mem-dura { color: #FF9DB0; }
+.nv-mem-precio { font-size: 12px; font-weight: 700; color: #CFC7FF; font-variant-numeric: tabular-nums; }
+.nv-mem-viendo, .nv-mem-ver {
+  margin-top: 4px; display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 850; white-space: nowrap;
+}
+.nv-mem-viendo { background: rgba(255, 255, 255, .14); color: #FFFFFF; }
+.nv-mem-ver { position: relative; background: #FFFFFF; color: #3B12D9; text-decoration: none; }
+.nv-mem-ver::after { content: ''; position: absolute; inset: -8px -4px; }
+.nv-mem-ver:hover { background: #FFD400; color: #17132E; }
+.nv-mem-ver:focus-visible { outline: 3px solid #FFD400; outline-offset: 2px; }
+
+.nv-mem-ref { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 12px; font-weight: 700; color: #CFC7FF; }
+.nv-mem-ref li { display: inline-flex; align-items: center; gap: 6px; }
+.nv-mem-ref i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+.nv-mem-r-hoy { background: #FFD400; }
+.nv-mem-r-crece { background: repeating-linear-gradient(135deg, rgba(255, 212, 0, .85) 0 2px, rgba(255, 212, 0, .25) 2px 4px); }
+.nv-mem-r-linea { height: 0 !important; border-top: 2px dashed rgba(255, 143, 163, .9); }
+
+/* El resultado */
+.nv-mem .nv-mem-res { margin: 0; font-size: 15.5px; line-height: 1.5; color: #17132E; max-width: none; }
+.nv-mem-res strong { font-weight: 850; }
+.nv-mem-res a, .nv-mem-nota a { color: #3B12D9; font-weight: 800; }
+.nv-mem-res a:focus-visible, .nv-mem-nota a:focus-visible, .nv-mem-otros a:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; border-radius: 6px; }
+.nv-mem-otros:empty { display: none; }
+.nv-mem .nv-mem-otros-t { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: #4A4566; max-width: none; }
+.nv-mem-otros ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.nv-mem-otros li a {
+  display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center;
+  padding: 6px 10px 6px 6px; border: 1.5px solid #E1E0EB; border-radius: 12px; color: #17132E; text-decoration: none;
+}
+.nv-mem-otros li a:hover { border-color: #3B12D9; }
+.nv-mem-foto { grid-row: 1 / 3; width: 52px; height: 52px; border-radius: 9px; background: #F2F3F8; overflow: hidden; }
+.nv-mem-foto img, .nv-mem-foto svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.nv-mem-onom { font-size: 13.5px; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; align-self: end; }
+.nv-mem-odat { font-size: 13px; color: #4A4566; align-self: start; }
+.nv-mem-odat b { color: #3B12D9; }
+.nv-mem .nv-mem-nota { margin: 0; font-size: 13.5px; line-height: 1.5; color: #4A4566; max-width: none; }
+
+@media (min-width: 700px) {
+  .nv-mem, .ficha-detalles > .nv-mem { padding: 20px 24px; }
+  .nv-mem-datos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .nv-mem-uso { grid-column: 1; }
+  .nv-mem-donde { grid-column: 2; grid-row: 1; }
+  .nv-mem-panel { padding: 16px 18px 14px; }
+  .nv-mem-tanque { height: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-mem-tanque i, .nv-mem-chips span { transition: none !important; }
+}

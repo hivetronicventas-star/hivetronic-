@@ -1,0 +1,176 @@
+/* novedades/pasar-todo.css — "Pasá todo a tu celu nuevo" (2026-12-29, idea: Google Store). Fichas de celulares. */
+.ficha-detalles > .nv-pasa { grid-column: 1 / -1; padding: 16px; }
+.nv-pasa {
+  display: grid; gap: 14px; min-width: 0; padding: 16px; color: #17132E;
+  background: #FFFFFF; border: 1px solid #E1E0EB; border-radius: 14px; font-family: 'Archivo', system-ui, sans-serif;
+}
+.nv-pasa > * { min-width: 0; }
+.nv-pasa-cab { display: flex; gap: 12px; align-items: center; }
+.nv-pasa-ico {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: #3B12D9; color: #FFD400; box-shadow: 0 6px 16px rgba(59, 18, 217, .28);
+}
+.nv-pasa h2 { margin: 0; font-size: 20px; font-weight: 800; }
+.nv-pasa .nv-pasa-cab p { margin: 3px 0 0; font-size: 15px; line-height: 1.4; color: #4A4566; }
+
+/* La escena: los dos celus y tus cosas viajando */
+.nv-pasa-escena {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 78px minmax(0, 1fr) 78px; align-items: center; gap: 8px;
+  padding: 16px 14px; border-radius: 14px; color: #FFFFFF;
+  background: radial-gradient(90% 120% at 100% 50%, rgba(59, 18, 217, .6), rgba(59, 18, 217, 0) 65%), linear-gradient(180deg, #1B1638, #110D26);
+}
+.nv-pasa-escena::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.nv-pasa-cel {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 132px; padding: 18px 4px 10px;
+  border: 2.5px solid #CFC7FF; border-radius: 18px; background: linear-gradient(180deg, #241D4D, #120E2A); text-align: center;
+}
+.nv-pasa-cel::before { content: ''; position: absolute; top: 7px; left: 50%; width: 22px; height: 5px; margin-left: -11px; border-radius: 4px; background: rgba(207, 199, 255, .5); }
+.nv-pasa-cel small { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #B9AEFF; }
+.nv-pasa-cel b { font-size: 15px; font-weight: 900; font-stretch: 80%; line-height: 1.1; overflow-wrap: anywhere; }
+.nv-pasa-nuevo { border-color: #FFD400; box-shadow: 0 0 18px rgba(255, 212, 0, .25); }
+.nv-pasa-pc { margin-top: 4px; font-size: 24px; font-weight: 900; font-stretch: 72%; color: #FFD400; font-variant-numeric: tabular-nums; }
+.nv-pasa-fin .nv-pasa-nuevo { border-color: #7CF0B0; box-shadow: 0 0 22px rgba(124, 240, 176, .45); }
+.nv-pasa-fin .nv-pasa-pc { color: #7CF0B0; font-size: 21px; }
+
+.nv-pasa-camino { position: relative; height: 70px; }
+.nv-pasa-riel { position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed rgba(207, 199, 255, .45); }
+.nv-pasa-cosa { position: absolute; z-index: 1; left: 0; top: calc(50% - 14px); width: 100%; height: 28px; opacity: 0; }
+.nv-pasa-cosa svg {
+  width: 28px; height: 28px; padding: 5px; border-radius: 50%; background: #FFD400; box-shadow: 0 0 12px rgba(255, 212, 0, .55);
+  fill: none; stroke: #17132E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.nv-pasa-elegido .nv-pasa-cosa { animation: nv-pasa-viaja 3.2s linear infinite; animation-delay: calc(var(--i) * .8s); }
+.nv-pasa-fin .nv-pasa-cosa { animation: none; opacity: 0; }
+@keyframes nv-pasa-viaja {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  12% { opacity: 1; transform: translate(calc(12% - 3px), -8px) scale(1); }
+  50% { transform: translate(calc(50% - 14px), -20px) scale(1); }
+  88% { opacity: 1; transform: translate(calc(88% - 25px), -8px) scale(1); }
+  100% { opacity: 0; transform: translate(calc(100% - 28px), 0) scale(.6); }
+}
+/* Quieta (movimiento reducido): las cosas quedan en fila sobre el riel */
+.nv-pasa-quieta .nv-pasa-cosa, .nv-pasa-quieta.nv-pasa-elegido .nv-pasa-cosa {
+  animation: none; opacity: 1; transform: translateX(calc((100% - 28px) * var(--i) / 3));
+}
+.nv-pasa-quieta.nv-pasa-fin .nv-pasa-cosa { opacity: .35; }
+
+/* De qué celu venís */
+.nv-pasa-origen { margin: 0; padding: 0; border: 0; min-width: 0; }
+.nv-pasa-origen legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 800; color: #17132E; }
+.nv-pasa-origen > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.nv-pasa-origen label { position: relative; min-width: 0; }
+.nv-pasa-origen input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.nv-pasa-origen span {
+  display: grid; gap: 1px; min-height: 58px; padding: 9px 12px; border-radius: 12px; cursor: pointer; align-content: center;
+  border: 1.5px solid #D5D2E4; background: #FFFFFF; transition: border-color .15s ease, background-color .15s ease;
+}
+.nv-pasa-origen b { font-size: 14px; font-weight: 850; line-height: 1.2; }
+.nv-pasa-origen small { font-size: 12.5px; color: #6E6987; }
+.nv-pasa-origen input:checked + span { border-color: #3B12D9; background: #EEEAFE; box-shadow: inset 0 0 0 1px #3B12D9; }
+.nv-pasa-origen input:checked + span b { color: #3B12D9; }
+.nv-pasa-origen input:focus-visible + span { outline: 3px solid #3B12D9; outline-offset: 2px; }
+
+/* Los pasos */
+.nv-pasa-cuerpo { display: grid; gap: 12px; }
+.nv-pasa .nv-pasa-elegi, .nv-pasa .nv-pasa-ruta { margin: 0; font-size: 15px; line-height: 1.45; color: #4A4566; max-width: none; }
+.nv-pasa .nv-pasa-ruta { color: #17132E; }
+.nv-pasa-avance { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; font-size: 14px; font-weight: 700; color: #4A4566; }
+.nv-pasa-avance b { color: #17132E; }
+.nv-pasa-barra { position: relative; height: 10px; border-radius: 999px; background: #ECEAF5; overflow: hidden; }
+.nv-pasa-barra i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: linear-gradient(90deg, #3B12D9, #7B5BFF); transition: width .35s ease; }
+.nv-pasa-fin .nv-pasa-barra i { background: linear-gradient(90deg, #0A8754, #2BC47D); }
+
+.nv-pasa-etapas { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.nv-pasa-etapa { border: 1.5px solid #E1E0EB; border-radius: 14px; background: #FFFFFF; }
+.nv-pasa-etapa[open] { border-color: #CFC7FF; }
+.nv-pasa-etapa summary {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 12px; cursor: pointer; list-style: none; font-size: 16px; font-weight: 850;
+}
+.nv-pasa-etapa summary::-webkit-details-marker { display: none; }
+.nv-pasa-etapa summary:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; border-radius: 14px; }
+.nv-pasa-num {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #17132E; color: #FFD400; font-size: 14px; font-weight: 900;
+}
+.nv-pasa-etapa-ok .nv-pasa-num { background: #0A8754; color: transparent; position: relative; }
+.nv-pasa-etapa-ok .nv-pasa-num::after { content: ''; position: absolute; width: 11px; height: 6px; border: solid #FFFFFF; border-width: 0 0 2.5px 2.5px; transform: translateY(-2px) rotate(-45deg); }
+.nv-pasa-et { flex: 1; min-width: 0; }
+.nv-pasa-cuenta { flex: none; padding: 3px 9px; border-radius: 999px; background: #F2F3F8; font-size: 13px; font-weight: 800; color: #4A4566; font-variant-numeric: tabular-nums; }
+.nv-pasa-etapa summary::after {
+  content: ''; flex: none; width: 9px; height: 9px; margin: 0 4px 4px 2px; border: solid #6E6987; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s ease;
+}
+.nv-pasa-etapa[open] summary::after { transform: translateY(3px) rotate(-135deg); }
+.nv-pasa-etapa ul { list-style: none; margin: 0; padding: 0 10px 10px; display: grid; gap: 4px; }
+.nv-pasa-item label {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 6px; border-radius: 10px; cursor: pointer;
+}
+.nv-pasa-item label:hover { background: #F7F6FC; }
+.nv-pasa-item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.nv-pasa-tilde {
+  position: relative; width: 26px; height: 26px; margin-top: 1px; border-radius: 8px; border: 2px solid #BDB8D6; background: #FFFFFF;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.nv-pasa-item input:checked + .nv-pasa-tilde { background: #3B12D9; border-color: #3B12D9; }
+.nv-pasa-item input:checked + .nv-pasa-tilde::after {
+  content: ''; position: absolute; left: 6px; top: 6px; width: 10px; height: 5px; border: solid #FFFFFF; border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg);
+}
+.nv-pasa-item input:focus-visible + .nv-pasa-tilde { outline: 3px solid #3B12D9; outline-offset: 2px; }
+.nv-pasa-txt { display: grid; gap: 2px; min-width: 0; }
+.nv-pasa-txt b { font-size: 15px; font-weight: 800; line-height: 1.3; }
+.nv-pasa-txt small { font-size: 14px; line-height: 1.45; color: #4A4566; }
+.nv-pasa-ok .nv-pasa-txt b { color: #6E6987; text-decoration: line-through; text-decoration-color: rgba(59, 18, 217, .55); text-decoration-thickness: 2px; }
+.nv-pasa-link {
+  display: inline-flex; align-items: center; min-height: 40px; margin: 0 0 4px 42px; padding: 0 14px; border-radius: 999px;
+  background: #17132E; color: #FFFFFF; font-size: 14px; font-weight: 800; text-decoration: none;
+}
+.nv-pasa-link:hover { background: #3B12D9; }
+.nv-pasa-link:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; }
+
+/* El cable */
+.nv-pasa-cable { margin: 2px 10px 12px; padding: 12px; border-radius: 12px; background: #F2F3F8; font-size: 14px; line-height: 1.45; color: #17132E; }
+.nv-pasa .nv-pasa-cable p { margin: 0; font-size: 14px; line-height: 1.45; color: #17132E; max-width: none; }
+p.nv-pasa-cable { margin: 2px 10px 12px; }
+.nv-pasa-cable a { color: #3B12D9; font-weight: 800; }
+.nv-pasa-cable ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.nv-pasa-cable li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center;
+  padding: 6px 8px 6px 6px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E1E0EB;
+}
+.nv-pasa-prod { grid-row: 1 / 3; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; align-items: center; min-width: 0; color: #17132E; text-decoration: none; }
+.nv-pasa-foto { width: 48px; height: 48px; border-radius: 9px; background: #F2F3F8; overflow: hidden; }
+.nv-pasa-foto img, .nv-pasa-foto svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.nv-pasa-pnom { font-size: 13.5px; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nv-pasa-cable .nv-pasa-prod { font-weight: 700; }
+.nv-pasa-precio { justify-self: end; font-size: 14px; font-weight: 850; font-variant-numeric: tabular-nums; }
+.nv-pasa-agregar {
+  justify-self: end; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: #FF2B4E; color: #FFFFFF; font: inherit; font-size: 13.5px; font-weight: 850; cursor: pointer; text-decoration: none;
+}
+.nv-pasa-cable .nv-pasa-agregar { color: #FFFFFF; }
+.nv-pasa-agregar:hover { background: #D8133A; }
+.nv-pasa-agregar:focus-visible, .nv-pasa-prod:focus-visible, .nv-pasa-cable a:focus-visible, .nv-pasa-nota a:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; border-radius: 8px; }
+.nv-pasa .nv-pasa-chico { margin-top: 8px; font-size: 12.5px; color: #6E6987; }
+.nv-pasa .nv-pasa-nota { margin: 0; font-size: 13.5px; line-height: 1.5; color: #4A4566; max-width: none; }
+.nv-pasa-nota a { color: #3B12D9; font-weight: 800; }
+
+@media (min-width: 700px) {
+  .nv-pasa, .ficha-detalles > .nv-pasa { padding: 20px 24px; }
+  .nv-pasa-escena { grid-template-columns: 92px minmax(0, 1fr) 92px; padding: 18px 28px; }
+  .nv-pasa-cel { height: 150px; }
+  .nv-pasa-origen > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 980px) {
+  .nv-pasa { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; column-gap: 28px; align-items: start; }
+  .nv-pasa-cab { grid-column: 1 / -1; }
+  .nv-pasa-escena, .nv-pasa-origen { grid-column: 1; }
+  .nv-pasa-cuerpo { grid-column: 2; grid-row: 2 / span 2; }
+  .nv-pasa-origen > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-pasa-cosa { animation: none !important; opacity: 1; transform: translateX(calc((100% - 28px) * var(--i) / 3)); }
+  .nv-pasa-fin .nv-pasa-cosa { opacity: .35; }
+  .nv-pasa-barra i, .nv-pasa-tilde, .nv-pasa-origen span, .nv-pasa-etapa summary::after { transition: none !important; }
+}
