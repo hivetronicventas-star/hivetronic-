@@ -24,6 +24,9 @@ spec.json:
                                                     finos. Son las fracciones x0, y0, x1, y1 a encuadrar)
                                                    "sin_negro": true  (fotos ya transparentes con huecos rellenos de negro
                                                     puro, por ejemplo bajo una manija: los vuelve transparentes)
+                                                   "tarjeta_proporcion": true  (solo historia de producto con tarjeta: la tarjeta
+                                                    toma la proporción del encuadre, hasta 900 px de ancho, en vez de ser cuadrada;
+                                                    para fotos apaisadas como una caja vista de frente)
                                                    "al_borde": true  (solo post de producto: pega la foto al borde
                                                     derecho de la placa; para fotos que ya vienen cortadas a la derecha)
   En post + texto podés poner 3 productos: el primero va al centro y los otros dos a los costados (tapa de carrusel).
@@ -187,6 +190,18 @@ def bloque_producto(prod, centrado=True, tam_titulo=112):
     return f'<div style="display:flex;flex-direction:column;align-items:{ali};text-align:{"center" if centrado else "left"};gap:14px">{"".join(partes)}</div>'
 
 
+def medida_tarjeta(repo, ruta_rel, caja, ancho_max=900, alto_max=760):
+    """Ancho y alto de la tarjeta de historia con la proporción del encuadre."""
+    from PIL import Image
+    w, h = Image.open(os.path.join(repo, ruta_rel)).size
+    x0, y0, x1, y1 = caja
+    prop = ((x1 - x0) * w) / max(1, (y1 - y0) * h)
+    ancho, alto = ancho_max, ancho_max / prop
+    if alto > alto_max:
+        ancho, alto = alto_max * prop, alto_max
+    return int(round(ancho)), int(round(alto))
+
+
 def preparar_productos(spec, cat, repo, tmp):
     lista = []
     for item in spec.get("productos", []):
@@ -208,6 +223,7 @@ def preparar_productos(spec, cat, repo, tmp):
             "precio": precio_txt(p) if item.get("precio", True) else "",
             "tarjeta": bool(item.get("tarjeta")),
             "al_borde": bool(item.get("al_borde")),
+            "tarjeta_wh": medida_tarjeta(repo, ruta, item["tarjeta"]) if item.get("tarjeta") and item.get("tarjeta_proporcion") else None,
             "img": foto_tarjeta(repo, ruta, item["tarjeta"], tmp) if item.get("tarjeta") else recorte(repo, ruta, tmp, bool(item.get("sin_negro"))),
         })
     return lista
@@ -226,7 +242,8 @@ def html_historia(spec, prods):
     arriba = f'<div class="logo">{LOGO}Hivetronic</div>{chip}'
     if pl == "producto":
         p = prods[0]
-        foto = (f'<div class="tarjeta" style="width:660px;height:660px;border-radius:48px;margin:40px 0 50px">'
+        tw, th = p.get("tarjeta_wh") or (660, 660)
+        foto = (f'<div class="tarjeta" style="width:{tw}px;height:{th}px;border-radius:48px;margin:40px 0 50px">'
                 f'<img src="{p["img"]}"></div>' if p["tarjeta"] else
                 f'<div class="hexa" style="width:700px;height:780px">{HEXA}<img src="{p["img"]}"></div>')
         medio = (foto
