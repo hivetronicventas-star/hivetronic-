@@ -57,7 +57,9 @@
     { nombre: 'ambiente', rutas: ['p', 'deslizar'], v: '6709472072', vcss: 'b82b6db464' },
     { nombre: 'deslizar', rutas: ['', 'c', 'buscar', 'todo', 'ofertas'], pantallas: ['deslizar'], v: 'e39f5e8e11', vcss: '9f57aaf837' },
     { nombre: 'memoria', rutas: ['p'], v: '38876f7412', vcss: '5b139238e6' },
-    { nombre: 'pasar-todo', rutas: ['p'], v: 'b7d0b54eee', vcss: '72c6902018' }
+    { nombre: 'pasar-todo', rutas: ['p'], v: 'b7d0b54eee', vcss: '72c6902018' },
+    { nombre: 'probar-mouse', rutas: ['p'], pantallas: ['mouse'], v: 'a542d50d2f', vcss: 'd2efc98aba' },
+    { nombre: 'mouse-mano', rutas: ['p'], v: '0e73ad8ef3', vcss: '1c82323c6b' }
   ];
 
   const promesas = {};
