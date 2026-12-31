@@ -59,7 +59,9 @@
     { nombre: 'memoria', rutas: ['p'], v: '38876f7412', vcss: '5b139238e6' },
     { nombre: 'pasar-todo', rutas: ['p'], v: 'b7d0b54eee', vcss: '72c6902018' },
     { nombre: 'probar-mouse', rutas: ['p'], pantallas: ['mouse'], v: 'a542d50d2f', vcss: 'd2efc98aba' },
-    { nombre: 'mouse-mano', rutas: ['p'], v: '0e73ad8ef3', vcss: '1c82323c6b' }
+    { nombre: 'mouse-mano', rutas: ['p'], v: '0e73ad8ef3', vcss: '1c82323c6b' },
+    { nombre: 'duracion', rutas: ['p'], v: '03886f0584', vcss: 'd89dea4b81' },
+    { nombre: 'al-agua', rutas: ['p'], v: '5dfb9056ed', vcss: '437bf2ba7e' }
   ];
 
   const promesas = {};
