@@ -61,7 +61,9 @@
     { nombre: 'probar-mouse', rutas: ['p'], pantallas: ['mouse'], v: 'a542d50d2f', vcss: 'd2efc98aba' },
     { nombre: 'mouse-mano', rutas: ['p'], v: '0e73ad8ef3', vcss: '1c82323c6b' },
     { nombre: 'duracion', rutas: ['p'], v: '03886f0584', vcss: 'd89dea4b81' },
-    { nombre: 'al-agua', rutas: ['p'], v: '5dfb9056ed', vcss: '437bf2ba7e' }
+    { nombre: 'al-agua', rutas: ['p'], v: '5dfb9056ed', vcss: '437bf2ba7e' },
+    { nombre: 'microfono', rutas: ['p'], v: '9357480a4f', vcss: '7184ea773d' },
+    { nombre: 'camara-luz', rutas: ['p'], v: '60f1bc397d', vcss: '12f1eb6ea1' }
   ];
 
   const promesas = {};

@@ -1,0 +1,142 @@
+/* novedades/microfono.css — "¿Cómo se te escucha?" (2027-01-01, idea: Elgato). Fichas de micrófonos. */
+.nv-mic {
+  --nv-mic-si: #0B6E3A; --nv-mic-si-f: #E7F6EC;
+  --nv-mic-ojo: #7A4A00; --nv-mic-ojo-f: #FFF5C7;
+  --nv-mic-no: #B0102E; --nv-mic-no-f: #FFE9ED;
+  display: grid; gap: 14px; min-width: 0; margin-top: 20px; padding: 18px 16px 16px;
+  background: #FFFFFF; border: 1px solid #E1E0EB; border-radius: 14px; color: #17132E;
+  font-family: 'Archivo', system-ui, sans-serif;
+}
+.nv-mic > * { min-width: 0; }
+.nv-mic h2 { margin: 6px 0 0; font-size: 20px; font-weight: 850; font-stretch: 108%; letter-spacing: -.01em; color: #17132E; }
+.nv-mic-cab p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: #4A4566; }
+.nv-mic-cab .nv-mic-chip {
+  display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 3px 10px 3px 7px; border-radius: 999px;
+  background: #FFD400; color: #17132E; font-size: 12px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+}
+.nv-mic svg:not(.nv-mic-anillo) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nv-mic-chip svg { width: 16px; height: 16px; }
+
+/* El panel oscuro con el dial */
+.nv-mic-panel {
+  --nv-mic-luz: rgba(143, 123, 255, .0);
+  display: grid; gap: 12px; padding: 14px 12px 12px; border-radius: 14px; color: #F4F2FF;
+  background: radial-gradient(90% 70% at 50% 28%, var(--nv-mic-luz), rgba(59, 18, 217, 0) 70%), radial-gradient(120% 120% at 0% 0%, rgba(59, 18, 217, .5), rgba(59, 18, 217, 0) 62%), #0B0820;
+  box-shadow: inset 0 0 0 1px rgba(150, 130, 255, .25);
+}
+.nv-mic-panel.nv-mic-vivo-on[data-z="bajo"] { --nv-mic-luz: rgba(143, 123, 255, .22); }
+.nv-mic-panel.nv-mic-vivo-on[data-z="bien"] { --nv-mic-luz: rgba(255, 212, 0, .2); }
+.nv-mic-panel.nv-mic-vivo-on[data-z="fuerte"] { --nv-mic-luz: rgba(255, 138, 61, .24); }
+.nv-mic-panel.nv-mic-vivo-on[data-z="alto"] { --nv-mic-luz: rgba(255, 43, 78, .3); }
+.nv-mic-dial { position: relative; width: min(230px, 100%); aspect-ratio: 1; margin: 0 auto; }
+.nv-mic-anillo { display: block; width: 100%; height: 100%; }
+.nv-mic-led { stroke: rgba(220, 214, 255, .13); stroke-width: 7; stroke-linecap: round; transition: stroke .08s linear; }
+.nv-mic-led.nv-mic-z-bajo.on, .nv-mic-led.nv-mic-z-bajo.pk { stroke: #8F7BFF; }
+.nv-mic-led.nv-mic-z-bien.on, .nv-mic-led.nv-mic-z-bien.pk { stroke: #FFD400; }
+.nv-mic-led.nv-mic-z-fuerte.on, .nv-mic-led.nv-mic-z-fuerte.pk { stroke: #FF8A3D; }
+.nv-mic-led.nv-mic-z-alto.on, .nv-mic-led.nv-mic-z-alto.pk { stroke: #FF2B4E; }
+.nv-mic-led.pk { opacity: .75; }
+.nv-mic-anillo text { fill: rgba(220, 214, 255, .6); font: 800 11px 'Archivo', system-ui, sans-serif; font-stretch: 80%; text-anchor: middle; }
+.nv-mic-centro {
+  position: absolute; inset: 26% 22%; display: grid; place-content: center; justify-items: center; gap: 2px; text-align: center;
+  border-radius: 50%; background: radial-gradient(circle, rgba(23, 19, 46, .9) 55%, rgba(23, 19, 46, 0) 72%);
+}
+.nv-mic-db { font-size: 40px; font-weight: 900; font-stretch: 62%; line-height: 1; letter-spacing: .01em; font-variant-numeric: tabular-nums; color: #FFFFFF; }
+.nv-mic-est { font-size: 12px; font-weight: 900; font-stretch: 85%; letter-spacing: .14em; text-transform: uppercase; color: rgba(220, 214, 255, .8); }
+.nv-mic-panel[data-z="bien"].nv-mic-vivo-on .nv-mic-est { color: #FFD400; }
+.nv-mic-panel[data-z="fuerte"].nv-mic-vivo-on .nv-mic-est { color: #FFB27F; }
+.nv-mic-panel[data-z="alto"].nv-mic-vivo-on .nv-mic-est { color: #FF7A90; }
+.nv-mic-sat {
+  position: absolute; top: 4px; right: 0; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 900; letter-spacing: .12em;
+  color: rgba(220, 214, 255, .45); box-shadow: inset 0 0 0 1px rgba(220, 214, 255, .25); transition: background-color .1s linear, color .1s linear;
+}
+.nv-mic-satura .nv-mic-sat { background: #FF2B4E; color: #FFFFFF; box-shadow: 0 0 14px rgba(255, 43, 78, .7); }
+.nv-mic-lado { display: grid; gap: 10px; min-width: 0; }
+.nv-mic-hist { display: block; width: 100%; height: 56px; border-radius: 9px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(150, 130, 255, .2); }
+.nv-mic-leyenda { display: flex; justify-content: space-between; gap: 6px; margin: -4px 2px 0; font-size: 11.5px; font-weight: 800; font-stretch: 85%; letter-spacing: .06em; text-transform: uppercase; }
+.nv-mic-leyenda span { display: inline-flex; align-items: center; gap: 5px; color: rgba(220, 214, 255, .8); }
+.nv-mic-leyenda span::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
+.nv-mic-leyenda .nv-mic-z-bajo::before { background: #8F7BFF; }
+.nv-mic-leyenda .nv-mic-z-bien::before { background: #FFD400; }
+.nv-mic-leyenda .nv-mic-z-fuerte::before { background: #FF8A3D; }
+.nv-mic-leyenda .nv-mic-z-alto::before { background: #FF2B4E; }
+.nv-mic-ctrl { display: grid; gap: 8px; }
+.nv-mic-on {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px;
+  background: #FFD400; color: #17132E; font: 900 16px/1 'Archivo', system-ui, sans-serif; cursor: pointer;
+}
+.nv-mic-on svg { width: 20px; height: 20px; }
+.nv-mic-on[aria-pressed="true"] { background: transparent; color: #F4F2FF; box-shadow: inset 0 0 0 1.5px rgba(220, 214, 255, .55); }
+.nv-mic-on:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+.nv-mic-ent { display: grid; gap: 4px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(220, 214, 255, .8); }
+.nv-mic-ent[hidden] { display: none; }
+.nv-mic-ent select {
+  width: 100%; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(220, 214, 255, .35);
+  background: #17132E; color: #F4F2FF; font: 700 15px 'Archivo', system-ui, sans-serif; text-transform: none; letter-spacing: 0;
+}
+.nv-mic-ent select:focus-visible { outline: 3px solid #FFD400; outline-offset: 1px; }
+.nv-mic-linea { margin: 0; font-size: 13.5px; line-height: 1.4; color: rgba(220, 214, 255, .85); overflow-wrap: anywhere; }
+.nv-mic-linea.nv-mic-err { color: #FFB3C0; }
+
+/* Las pruebas */
+.nv-mic-pruebas { display: grid; gap: 10px; }
+.nv-mic-prueba { display: grid; gap: 8px; align-content: start; padding: 14px; border: 1px solid #E1E0EB; border-radius: 12px; background: #F8F7FC; min-width: 0; }
+.nv-mic-prueba h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16.5px; font-weight: 850; }
+.nv-mic-prueba h3 span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: #17132E; color: #FFD400; font-size: 14px; font-weight: 900; }
+.nv-mic-prueba > p { margin: 0; font-size: 14.5px; line-height: 1.4; color: #4A4566; }
+.nv-mic-ir {
+  position: relative; overflow: hidden; min-height: 46px; padding: 0 16px; border: 0; border-radius: 999px; background: #3B12D9; color: #FFFFFF;
+  font: 850 15.5px/1 'Archivo', system-ui, sans-serif; cursor: pointer;
+}
+.nv-mic-ir span { position: relative; z-index: 1; }
+.nv-mic-ir:disabled { cursor: default; background: #6E6A86; }
+.nv-mic-ir.nv-mic-corre { background: #17132E; }
+.nv-mic-ir:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; }
+.nv-mic-barra { position: absolute; inset: 0; display: block; }
+.nv-mic-barra i { position: absolute; inset: 0; display: block; background: #3B12D9; transform: scaleX(0); transform-origin: left center; }
+.nv-mic-res { display: grid; gap: 6px; padding: 12px; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E1E0EB; }
+.nv-mic-res[hidden], .nv-mic-margen[hidden] { display: none; }
+.nv-mic-res > p { margin: 0; font-size: 14.5px; line-height: 1.42; color: #2E2A48; }
+.nv-mic-ver { display: flex; align-items: center; gap: 8px; font-weight: 850; }
+.nv-mic-res > .nv-mic-ver { font-size: 16px; color: #17132E; }
+.nv-mic-ver i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+.nv-mic-ver i svg { width: 15px; height: 15px; stroke-width: 3; }
+[data-e="si"] .nv-mic-ver i { background: var(--nv-mic-si-f); color: var(--nv-mic-si); }
+[data-e="ojo"] .nv-mic-ver i { background: var(--nv-mic-ojo-f); color: var(--nv-mic-ojo); }
+[data-e="no"] .nv-mic-ver i { background: var(--nv-mic-no-f); color: var(--nv-mic-no); }
+.nv-mic-datos { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; }
+.nv-mic-datos div { flex: 1 1 80px; padding: 6px 8px; border-radius: 8px; background: #17132E; color: #F4F2FF; }
+.nv-mic-datos dt { font-size: 10.5px; font-weight: 800; font-stretch: 85%; letter-spacing: .1em; text-transform: uppercase; color: rgba(220, 214, 255, .75); }
+.nv-mic-datos dd { margin: 1px 0 0; font-size: 19px; font-weight: 900; font-stretch: 75%; font-variant-numeric: tabular-nums; color: #FFD400; }
+.nv-mic-onda { display: block; width: 100%; height: 54px; border-radius: 8px; background: #0B0820; }
+.nv-mic-oir {
+  justify-self: start; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #3B12D9; background: #FFFFFF; color: #3B12D9;
+  font: 850 15px/1 'Archivo', system-ui, sans-serif; cursor: pointer;
+}
+.nv-mic-oir[hidden] { display: none; }
+.nv-mic-oir[aria-pressed="true"] { background: #3B12D9; color: #FFFFFF; }
+.nv-mic-oir:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; }
+.nv-mic-margen { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: #17132E; color: #F4F2FF; }
+.nv-mic-margen p { margin: 0; font-size: 14.5px; line-height: 1.35; }
+.nv-mic-margen b { font-size: 22px; font-weight: 900; font-stretch: 75%; color: #FFD400; font-variant-numeric: tabular-nums; }
+.nv-mic-margen .nv-mic-ver { font-weight: 800; }
+.nv-mic-regla { position: relative; display: block; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .12); }
+.nv-mic-regla i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: linear-gradient(90deg, #FF2B4E, #FF8A3D 44%, #FFD400 67%); }
+.nv-mic-regla em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: rgba(255, 255, 255, .7); }
+
+/* Consejos y nota */
+.nv-mic-tips h3 { margin: 0 0 6px; font-size: 16px; font-weight: 850; }
+.nv-mic-tips ul { display: grid; gap: 6px; margin: 0; padding: 0 0 0 20px; font-size: 14.5px; line-height: 1.42; color: #2E2A48; }
+.nv-mic-nota { margin: 0; font-size: 13px; line-height: 1.45; color: #5C5878; }
+
+@media (min-width: 720px) {
+  .nv-mic { padding: 22px 22px 20px; }
+  .nv-mic-panel { grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 18px; padding: 16px 18px; }
+  .nv-mic-hist { height: 72px; }
+  .nv-mic-ctrl { grid-template-columns: auto minmax(0, 1fr); align-items: end; }
+  .nv-mic-pruebas { grid-template-columns: 1fr 1fr; }
+  .nv-mic-margen { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-mic-led, .nv-mic-sat { transition: none; }
+}
