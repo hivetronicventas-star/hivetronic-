@@ -1,0 +1,99 @@
+/* novedades/demora.css — "¿Se te atrasa el sonido?" (2027-01-02, idea: Razer HyperSpeed Wireless). Fichas de auriculares. */
+.nv-dm {
+  display: grid; gap: 14px; min-width: 0; margin-top: 20px; padding: 18px 16px 16px;
+  background: #FFFFFF; border: 1px solid #E1E0EB; border-radius: 14px; color: #17132E;
+  font-family: 'Archivo', system-ui, sans-serif;
+}
+.nv-dm > * { min-width: 0; }
+.nv-dm h2 { margin: 0; font-size: 20px; font-weight: 850; font-stretch: 108%; letter-spacing: -.01em; color: #17132E; }
+.nv-dm-cab p { margin: 4px 0 0; font-size: 15px; line-height: 1.4; color: #4A4566; }
+.nv-dm-ficha { margin: 0; padding: 10px 12px; border-radius: 12px; background: #FFF8CC; font-size: 14.5px; line-height: 1.4; color: #2E2A45; }
+.nv-dm-ficha b { color: #17132E; }
+.nv-dm-ficha a { color: #0B6B3A; font-weight: 800; }
+.nv-dm-ficha a:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; border-radius: 4px; }
+
+/* Conexiones */
+.nv-dm-ops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.nv-dm-op {
+  position: relative; display: grid; align-content: center; gap: 3px; min-height: 64px; margin: 0; padding: 10px 6px 8px;
+  border: 1.5px solid #D5D2E4; border-radius: 12px; background: #FFFFFF; cursor: pointer; text-align: center; color: #17132E;
+  font-family: 'Archivo', system-ui, sans-serif;
+}
+.nv-dm-op b { font-size: 14.5px; font-weight: 850; font-stretch: 88%; line-height: 1.1; }
+.nv-dm-op small { font-size: 12.5px; font-stretch: 90%; line-height: 1.2; color: #4A4566; }
+.nv-dm-op:hover { border-color: #3B12D9; }
+.nv-dm-op[aria-pressed="true"] { border-color: #3B12D9; background: #3B12D9; color: #FFFFFF; box-shadow: 0 4px 12px rgba(59, 18, 217, .28); }
+.nv-dm-op[aria-pressed="true"] small { color: #E6E0FF; }
+.nv-dm-op:focus-visible { outline: 3px solid #17132E; outline-offset: 2px; }
+.nv-dm-este {
+  position: absolute; top: -9px; left: 50%; transform: translateX(-50%); padding: 1px 7px; border-radius: 999px;
+  background: #FFD400; color: #17132E; font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+}
+
+/* Escena: la pelotita y la línea de tiempo */
+.nv-dm-escena {
+  position: relative; padding: 8px 6px 6px; border-radius: 12px; overflow: hidden;
+  background: radial-gradient(110% 80% at 50% 0%, rgba(59, 18, 217, .5), rgba(59, 18, 217, 0) 62%), #0B0820;
+  box-shadow: inset 0 0 0 1px rgba(150, 130, 255, .25);
+}
+.nv-dm-escena svg { display: block; width: 100%; height: auto; }
+.nv-dm-piso { stroke: rgba(225, 218, 255, .45); stroke-width: 3; stroke-linecap: round; }
+.nv-dm-piso.on { animation: nv-dm-piso .35s ease-out; }
+@keyframes nv-dm-piso { from { stroke: #FFD400; filter: drop-shadow(0 0 6px #FFD400); } to { stroke: rgba(225, 218, 255, .45); } }
+.nv-dm-bola { fill: #FFD400; filter: drop-shadow(0 0 8px rgba(255, 212, 0, .6)); }
+.nv-dm-ondas circle { fill: none; stroke: #B9A8FF; stroke-width: 2.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.nv-dm-ondas.on circle { animation: nv-dm-onda .6s ease-out; }
+.nv-dm-ondas.on circle + circle { animation-delay: .1s; }
+@keyframes nv-dm-onda { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+.nv-dm-rot { fill: rgba(225, 218, 255, .7); font: 800 9.5px 'Archivo', system-ui, sans-serif; font-stretch: 80%; letter-spacing: .14em; }
+.nv-dm-fila { fill: #E6E0FF; font: 800 11px 'Archivo', system-ui, sans-serif; font-stretch: 85%; letter-spacing: .08em; }
+.nv-dm-marca { stroke: rgba(225, 218, 255, .16); stroke-width: 1; }
+.nv-dm-num { fill: rgba(225, 218, 255, .72); font: 700 10px 'Archivo', system-ui, sans-serif; text-anchor: middle; }
+.nv-dm-umbral { stroke: #FF2B4E; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.nv-dm-umbral-t { fill: #FF8FA3; font: 800 9.5px 'Archivo', system-ui, sans-serif; font-stretch: 85%; }
+.nv-dm-ves { fill: #FFD400; }
+.nv-dm-oye { fill: #B9A8FF; }
+.nv-dm-tramo { stroke: rgba(255, 255, 255, .55); stroke-width: 1.5; stroke-dasharray: 2 3; fill: none; }
+.nv-dm-tarde .nv-dm-oye { fill: #FF5C77; }
+.nv-dm-ves.on, .nv-dm-oye.on { animation: nv-dm-marca .4s ease-out; }
+@keyframes nv-dm-marca { from { filter: drop-shadow(0 0 7px #FFFFFF) brightness(1.5); } to { filter: none; } }
+.nv-dm-ms {
+  position: absolute; top: 10px; right: 12px; margin: 0; color: #E6E0FF; font-size: 13px; font-weight: 800; letter-spacing: .04em;
+}
+.nv-dm-ms b { font-size: 26px; font-weight: 900; font-stretch: 80%; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.nv-dm-tarde .nv-dm-ms b { color: #FF8FA3; }
+
+/* Control de demora */
+.nv-dm-rango { display: grid; gap: 6px; font-size: 14.5px; font-weight: 700; color: #2E2A45; }
+.nv-dm-rango b { color: #3B12D9; font-variant-numeric: tabular-nums; }
+.nv-dm-rango input { width: 100%; height: 32px; margin: 0; accent-color: #3B12D9; cursor: pointer; }
+.nv-dm-rango input:focus-visible { outline: 3px solid #3B12D9; outline-offset: 2px; border-radius: 6px; }
+
+.nv-dm-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.nv-dm-play, .nv-dm-pad {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin: 0; padding: 0 16px;
+  border-radius: 999px; font: 800 16px/1.1 'Archivo', system-ui, sans-serif; cursor: pointer;
+}
+.nv-dm-play { flex: 1 1 140px; border: 0; background: #3B12D9; color: #FFFFFF; }
+.nv-dm-play svg { width: 20px; height: 20px; fill: currentColor; }
+.nv-dm-play .s, .nv-dm-play[aria-pressed="true"] .p { display: none; }
+.nv-dm-play[aria-pressed="true"] .s { display: inline; }
+.nv-dm-pad { flex: 1 1 150px; border: 1.5px solid #3B12D9; background: #FFFFFF; color: #3B12D9; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.nv-dm-pad.on { animation: nv-dm-pad .3s ease-out; }
+@keyframes nv-dm-pad { from { background: #FFD400; color: #17132E; border-color: #FFD400; } to { background: #FFFFFF; } }
+.nv-dm-play:hover { filter: brightness(1.08); }
+.nv-dm-play:focus-visible, .nv-dm-pad:focus-visible { outline: 3px solid #17132E; outline-offset: 2px; }
+.nv-dm-dice { margin: 0; min-height: 2.8em; font-size: 15.5px; line-height: 1.4; font-weight: 700; color: #17132E; }
+.nv-dm-nota { margin: 0; font-size: 13.5px; line-height: 1.4; color: #5B5677; }
+
+/* Movimiento reducido: la pelotita queda quieta y el golpe se ve con la luz del piso */
+.nv-dm-quieto .nv-dm-ondas.on circle { animation: nv-dm-onda-q .6s linear; }
+@keyframes nv-dm-onda-q { from { opacity: 1; transform: scale(1.6); } to { opacity: 0; transform: scale(1.6); } }
+@media (prefers-reduced-motion: reduce) {
+  .nv-dm-ondas.on circle { animation: nv-dm-onda-q .6s linear; }
+}
+
+@media (min-width: 720px) {
+  .nv-dm { padding: 22px 22px 20px; }
+  .nv-dm-escena svg { max-width: 560px; margin: 0 auto; }
+}

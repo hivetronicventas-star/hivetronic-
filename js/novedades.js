@@ -63,7 +63,9 @@
     { nombre: 'duracion', rutas: ['p'], v: '03886f0584', vcss: 'd89dea4b81' },
     { nombre: 'al-agua', rutas: ['p'], v: '5dfb9056ed', vcss: '437bf2ba7e' },
     { nombre: 'microfono', rutas: ['p'], v: '9357480a4f', vcss: '7184ea773d' },
-    { nombre: 'camara-luz', rutas: ['p'], v: '60f1bc397d', vcss: '12f1eb6ea1' }
+    { nombre: 'camara-luz', rutas: ['p'], v: '60f1bc397d', vcss: '12f1eb6ea1' },
+    { nombre: 'pasos-3d', rutas: ['p'], v: '75e2e230e7', vcss: '13314570f9' },
+    { nombre: 'demora', rutas: ['p'], v: '1590a71d06', vcss: 'd77ec0ece8' }
   ];
 
   const promesas = {};
