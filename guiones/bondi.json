@@ -1,0 +1,23 @@
+{"titulo":"Por qué al colectivo le decimos bondi","archivo":"bondi","voz":"tito","velocidad":1.0,"musica":true,
+"descripcion":"¿Por qué al colectivo le decimos \"bondi\"? 🚌 El abuelo Tito te lo cuenta: la palabra viajó desde los tranvías de Brasil hasta Buenos Aires.\n\n¿Qué línea te tomabas de pibe? Contame en los comentarios 👇\n\n(Tito es un personaje. La historia de la palabra es la explicación más aceptada.)\n\n#bondi #colectivo #lunfardo #buenosaires #argentina #historiaargentina #datoscuriosos #abuelotito",
+"escenas":[
+{"fondo":"ciudad","color":"celeste","color_clave":"rojo","personaje":{"quien":"tito","pose":"saluda","lado":"izq"},"lineas":[
+{"dice":"¿Sabés por qué al colectivo le decimos *bondi?*","muestra":[{"tipo":"cartel","texto":"¿Por qué bondi?","tam":64}]},
+{"dice":"Vení, sentate, que este abuelo te lo *cuenta.*","pose":"habla"}]},
+{"fondo":"cuadricula","color":"crema","color_clave":"azul","personaje":{"quien":"tito","pose":"habla","lado":"izq"},"lineas":[
+{"dice":"La palabra no nació acá. Vino de *Brasil.*","muestra":[{"tipo":"cartel","texto":"Vino de Brasil","color":"verde"}]},
+{"dice":"Allá, al tranvía le decían *bonde.*","pose":"senala","muestra":[{"tipo":"subcartel","texto":"Bonde = tranvía","color":"azul"}]}]},
+{"fondo":"rayos","color":"naranja","color_clave":"azul","personaje":{"quien":"tito","pose":"duda","lado":"der"},"lineas":[
+{"dice":"¿Y por qué bonde? Por una palabra inglesa: *bond.*","muestra":[{"tipo":"cartel","texto":"Bond"}]},
+{"dice":"Se la relaciona con los *boletos* que vendía la compañía del tranvía.","pose":"habla","muestra":[{"tipo":"subcartel","texto":"El boleto del tranvía","color":"rojo"}]}]},
+{"fondo":"ciudad","color":"violeta","color_clave":"amarillo","personaje":{"quien":"tito","pose":"senala","lado":"izq"},"lineas":[
+{"dice":"La palabra cruzó al Río de la Plata, y acá el tranvía pasó a ser el *bondi.*","muestra":[{"tipo":"cartel","texto":"Bonde → bondi"}]}]},
+{"fondo":"cuadricula","color":"menta","color_clave":"rojo","personaje":{"quien":"tito","pose":"habla","lado":"izq"},"lineas":[
+{"dice":"En mil novecientos veintiocho, unos *taxistas* porteños se quedaban sin pasajeros.","muestra":[{"tipo":"grande","texto":"1928","tam":150}]},
+{"dice":"Entonces empezaron a llevar a varios juntos. Así nació el *colectivo.*","pose":"festeja","muestra":[{"tipo":"cartel","texto":"Nace el colectivo","color":"amarillo"}]}]},
+{"fondo":"ciudad","color":"azul","color_clave":"rojo","personaje":{"quien":"tito","pose":"duda","lado":"der"},"lineas":[
+{"dice":"Con los años, el tranvía *desapareció* de las calles.","muestra":[{"tipo":"cartel","texto":"Chau, tranvía"}]},
+{"dice":"Pero el nombre no se bajó: se *subió* al colectivo.","pose":"festeja","muestra":[{"tipo":"subcartel","texto":"¡Y quedó bondi!","color":"verde"}]}]},
+{"fondo":"rayos","color":"amarillo","color_clave":"rojo","personaje":{"quien":"tito","pose":"saluda","lado":"izq"},"lineas":[
+{"dice":"¿Y vos, qué *línea* te tomabas de pibe? Contame en los *comentarios.*","muestra":[{"tipo":"botones"}]},
+{"dice":"Y seguime, que mañana cocinamos *pastelitos* *criollos.*","pose":"festeja"}]}]}
